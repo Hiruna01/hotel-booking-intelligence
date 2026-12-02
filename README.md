@@ -66,7 +66,7 @@ Fill in one booking in the sidebar. All three tabs score it.
 <!-- 📸 SCREENSHOT: cancellation-risk.png
      Cancellation Risk tab: probability / flag / risk band cards, the suggested action,
      "The decision math" and the "What would change the risk?" table.
-     Tip: the default booking (40%, HIGH, Medium band) shows every section well.
+     Tip: the default booking (37%, HIGH, Medium band) shows every section well.
      Save as docs/images/cancellation-risk.png -->
 ![Cancellation Risk tab](docs/images/cancellation-risk.png)
 
@@ -85,8 +85,9 @@ Fill in one booking in the sidebar. All three tabs score it.
   or the bundle's `features` list), never typed by hand.
 - **The segment model needs a price**, but a new booking doesn't have one yet, so it uses
   the price model's prediction and says so in the UI.
-- **The cancellation threshold is 0.32, not 0.5.** A missed cancellation costs about 2× a
-  false alarm, so flagging is worth it from p ≈ 1/(1+2) ≈ 0.33. The app shows this calculation.
+- **The cancellation threshold is 0.35, not 0.5.** A missed cancellation costs about 2× a
+  false alarm, so flagging is worth it from p ≈ 1/(1+2) ≈ 0.33; the cost sweep on real data
+  picked 0.35. The app shows this calculation.
 - **Explanations never crash the page.** If SHAP fails, the app shows a warning and keeps the predictions.
 
 ---
@@ -112,16 +113,23 @@ price: about €7 for mid-range rooms, about €17 above €200 a night.
 | Model (cross-validation, threshold 0.5) | ROC-AUC | F1 |
 |---|---|---|
 | Majority baseline | 0.500 | 0.000 |
-| Logistic regression (no leaky columns) | 0.855 | 0.578 |
+| Logistic regression | 0.855 | 0.578 |
 | Random forest (tuned) | 0.910 | 0.697 |
-| **Gradient boosting (tuned)** | **0.912** | **0.701** |
+| Gradient boosting (tuned) | 0.912 | 0.701 |
+| **Gradient boosting (tuned), parking removed: final model** | **0.900** | **0.682** |
 
-**On the test set at the cost-optimal threshold (0.32):** ROC-AUC **0.914**,
-recall **0.83** (catches 83% of cancellations), precision **0.65**.
-The full comparison of all 18 model variants is in [`reports/final_classification_leaderboard.csv`](reports/final_classification_leaderboard.csv).
+The rows above the final model were scored while `required_car_parking_spaces` was still a feature.
+It later turned out to leak the outcome (see [Key findings](#key-findings)), so those scores are slightly
+optimistic. They're kept because they show how the model was chosen.
+
+**On the test set at the cost-optimal threshold (0.35):** ROC-AUC **0.901**,
+recall **0.78** (catches 78% of cancellations), precision **0.66**.
+With the leaky parking column, the same model had scored 0.914 / 0.83 / 0.65. All of that difference
+came from bookings whose outcome the parking field gave away.
+The full comparison of all 19 model variants is in [`reports/final_classification_leaderboard.csv`](reports/final_classification_leaderboard.csv).
 
 <!-- 🖼️ IMAGE (optional): cost-sweep.png
-     The cost-vs-threshold curve from notebook 04 (section 5.1), showing why 0.32 was chosen.
+     The cost-vs-threshold curve from notebook 04 (section 5.1). The final model's sweep (section 8.2) picks 0.35.
      Save as docs/images/cost-sweep.png -->
 ![Cost of each threshold at different cost ratios](docs/images/cost-sweep.png)
 
@@ -151,9 +159,12 @@ K-Means with **k = 5** (silhouette 0.163, the best of k = 2–10). Isolation For
    room type), which is why tree models cut the linear model's error by more than half.
 2. **Data leakage was the biggest trap.** `reservation_status` gives the answer away, and
    `assigned_room_type` and `booking_changes` are only known after booking. All were removed from
-   the cancellation model.
-3. **A threshold is a business decision, not a default.** Moving from 0.5 to 0.32 raises recall
-   from 0.67 to 0.82 in cross-validation, which is the cheapest trade-off at a 2:1 cost ratio. Model probabilities matched the theoretical
+   the cancellation model. A third leak surfaced later through the app's what-if feature: adding a
+   parking space dropped any booking's risk to about 0%. None of the 7,290 bookings with parking was
+   ever cancelled, in either hotel or any year, so `required_car_parking_spaces` is recorded at check-in.
+   Removing it cost 0.013 ROC-AUC, and 0.901 is the honest score ([notebook 04, section 8](notebooks/04_classification_part_2.ipynb)).
+3. **A threshold is a business decision, not a default.** Moving from 0.5 to 0.35 raises recall
+   from 0.64 to 0.78 in cross-validation, which is the cheapest trade-off at a 2:1 cost ratio. Model probabilities matched the theoretical
    optimum closely, so they are well calibrated.
 4. **Guests form a spectrum, not crisp groups.** Silhouette scores are low (0.14–0.16) and DBSCAN
    found no density gaps. The 5 segments are useful categories for policy, not natural boundaries.
@@ -215,7 +226,7 @@ flowchart LR
 | [01 EDA & cleaning](notebooks/01_eda_cleaning.ipynb) | Data-quality audit, EDA, leakage removal, duplicates, feature engineering |
 | [02 Regression](notebooks/02_regression.ipynb) | Linear, polynomial, Ridge/Lasso/ElasticNet, KNN, SVR, trees, boosting; tuning; error analysis |
 | [03 Classification part 1](notebooks/03_classification_part_1.ipynb) | Logistic regression, Naive Bayes, KNN, SVM, decision tree, random forest, learning curve |
-| [04 Classification part 2](notebooks/04_classification_part_2.ipynb) | Gradient boosting, MLP, tuning, cost-based threshold, SHAP, final model |
+| [04 Classification part 2](notebooks/04_classification_part_2.ipynb) | Gradient boosting, MLP, tuning, cost-based threshold, SHAP, parking leak check, final model |
 | [05 Unsupervised](notebooks/05_unsupervised.ipynb) | PCA, K-Means, hierarchical, DBSCAN, Isolation Forest, segment profiles |
 
 ---
@@ -253,15 +264,15 @@ Point a new app at `app/streamlit_app.py` on the `main` branch, and choose **Pyt
 - **Year acts as a time proxy.** The models learned 2015–2017 price levels, so the app only accepts
   arrival dates in that period.
 - **Random, not time-based, train/test split.** Test scores are likely a bit optimistic for truly future bookings.
-- **Possible leak in `required_car_parking_spaces`.** None of the 7,290 bookings with a parking space
-  was ever cancelled, which suggests the field is recorded at arrival. The cancellation model still uses it;
-  the app leaves it out of the what-if suggestions.
+- **The price model still uses parking.** `required_car_parking_spaces` was removed from the cancellation
+  model as a leak. It doesn't give away the price, so the price model keeps it, but the field may only be
+  filled in at check-in.
 - **Price errors grow with price.** Expensive peak-season rooms, the ones with the most revenue at stake, are the hardest to predict.
 - **Explanations show patterns, not causes.** For example, non-refundable bookings cancelled *more*
   often in this data, so "require a non-refundable deposit" raises the predicted risk.
 
 **Next steps**
-- [ ] Retrain the cancellation model without `required_car_parking_spaces` and compare
+- [x] Retrain the cancellation model without `required_car_parking_spaces` and compare (notebook 04, section 8)
 - [ ] Time-based validation (train on 2015–2016, test on 2017)
 - [ ] Gaussian Mixture Model for soft segment membership
 - [ ] Calibrate the price model's uncertainty (prediction intervals instead of one MAE for all prices)
