@@ -11,11 +11,12 @@ Streamlit app with SHAP explanations and what-if analysis.
 ![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?logo=streamlit&logoColor=white)
 ![SHAP](https://img.shields.io/badge/explainability-SHAP-8A2BE2)
 
-**[▶️ Live demo](https://YOUR-APP-NAME.streamlit.app)** <!-- TODO: replace with your Streamlit Community Cloud URL after deploying -->
+**[▶️ Live demo](https://hotel-booking-intelligence-6obx7fqptmsscngjpbz2pm.streamlit.app/)** 
 
 <!-- 📸 SCREENSHOT: app-overview.png
      A full-width shot of the app with the sidebar form open and the Price Advisor tab showing.
      Save it as docs/images/app-overview.png -->
+
 ![Hotel Booking Intelligence app](docs/images/app-overview.png)
 
 ---
@@ -52,15 +53,16 @@ along with **why** the models decided what they did.
 
 Fill in one booking in the sidebar. All three tabs score it.
 
-| Tab | Question it answers | Model | Explanations shown |
-|---|---|---|---|
-| 💶 **Price Advisor** | What should this room cost per night? | Histogram gradient boosting (regression) | SHAP waterfall in €, comparison with similar past bookings |
-| ⚠️ **Cancellation Risk** | Will this guest cancel, and what should we do? | Histogram gradient boosting (classification) with a cost-tuned threshold | Decision math, what-if levers, SHAP waterfall |
-| 👥 **Guest Insights** | What type of guest is this, and is the booking unusual? | K-Means (5 segments) + Isolation Forest | Distance to every segment, rarity of each input |
+| Tab                              | Question it answers                                     | Model                                                                    | Explanations shown                                          |
+| -------------------------------- | ------------------------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------- |
+| 💶 **Price Advisor**       | What should this room cost per night?                   | Histogram gradient boosting (regression)                                 | SHAP waterfall in €, comparison with similar past bookings |
+| ⚠️ **Cancellation Risk** | Will this guest cancel, and what should we do?          | Histogram gradient boosting (classification) with a cost-tuned threshold | Decision math, what-if levers, SHAP waterfall               |
+| 👥 **Guest Insights**      | What type of guest is this, and is the booking unusual? | K-Means (5 segments) + Isolation Forest                                  | Distance to every segment, rarity of each input             |
 
 <!-- 📸 SCREENSHOT: price-advisor.png
      Price Advisor tab: the metric cards, the "Is this price reasonable?" histogram
      and the top of the SHAP waterfall. Save as docs/images/price-advisor.png -->
+
 ![Price Advisor tab](docs/images/price-advisor.png)
 
 <!-- 📸 SCREENSHOT: cancellation-risk.png
@@ -68,12 +70,14 @@ Fill in one booking in the sidebar. All three tabs score it.
      "The decision math" and the "What would change the risk?" table.
      Tip: the default booking (37%, HIGH, Medium band) shows every section well.
      Save as docs/images/cancellation-risk.png -->
+
 ![Cancellation Risk tab](docs/images/cancellation-risk.png)
 
 <!-- 📸 SCREENSHOT: guest-insights.png
      Guest Insights tab: segment name, fit and anomaly cards, plus the distance bars.
      Tip: the "long-lead non-refund group" test booking shows an Unusual (-1) flag with reasons.
      Save as docs/images/guest-insights.png -->
+
 ![Guest Insights tab](docs/images/guest-insights.png)
 
 ### Design choices in the app
@@ -98,11 +102,11 @@ All scores are on a held-out test set that was used once, at the very end.
 
 ### 💶 Price Advisor: predicting the nightly rate (ADR)
 
-| Model | MAE (€) | R² |
-|---|---|---|
-| Mean baseline (CV) | 38.83 | 0.00 |
-| Linear regression (CV) | 21.27 | 0.67 |
-| SVR, RBF kernel (CV, 20k sample) | 12.59 | 0.85 |
+| Model                                              | MAE (€)       | R²            |
+| -------------------------------------------------- | -------------- | -------------- |
+| Mean baseline (CV)                                 | 38.83          | 0.00           |
+| Linear regression (CV)                             | 21.27          | 0.67           |
+| SVR, RBF kernel (CV, 20k sample)                   | 12.59          | 0.85           |
 | **Tuned histogram gradient boosting (test)** | **9.04** | **0.92** |
 
 A suggested price is typically within about **€9** of the real rate. The error grows with
@@ -110,12 +114,12 @@ price: about €7 for mid-range rooms, about €17 above €200 a night.
 
 ### ⚠️ Cancellation Risk
 
-| Model (cross-validation, threshold 0.5) | ROC-AUC | F1 |
-|---|---|---|
-| Majority baseline | 0.500 | 0.000 |
-| Logistic regression | 0.855 | 0.578 |
-| Random forest (tuned) | 0.910 | 0.697 |
-| Gradient boosting (tuned) | 0.912 | 0.701 |
+| Model (cross-validation, threshold 0.5)                           | ROC-AUC         | F1              |
+| ----------------------------------------------------------------- | --------------- | --------------- |
+| Majority baseline                                                 | 0.500           | 0.000           |
+| Logistic regression                                               | 0.855           | 0.578           |
+| Random forest (tuned)                                             | 0.910           | 0.697           |
+| Gradient boosting (tuned)                                         | 0.912           | 0.701           |
 | **Gradient boosting (tuned), parking removed: final model** | **0.900** | **0.682** |
 
 The rows above the final model were scored while `required_car_parking_spaces` was still a feature.
@@ -131,6 +135,7 @@ The full comparison of all 19 model variants is in [`reports/final_classificatio
 <!-- 🖼️ IMAGE (optional): cost-sweep.png
      The cost-vs-threshold curve from notebook 04 (section 5.1). The final model's sweep (section 8.2) picks 0.35.
      Save as docs/images/cost-sweep.png -->
+
 ![Cost of each threshold at different cost ratios](docs/images/cost-sweep.png)
 
 ### 👥 Guest Insights
@@ -138,16 +143,17 @@ The full comparison of all 19 model variants is in [`reports/final_classificatio
 K-Means with **k = 5** (silhouette 0.163, the best of k = 2–10). Isolation Forest flags the
 **1% most unusual** bookings (864) for review.
 
-| Segment | Share | Typical booking | Cancel rate |
-|---|---|---|---|
-| Early-booked long-stay holidaymakers | 29% | Books ~115 days ahead, ~5.4 nights | 34% |
-| High-touch online leisure couples | 25% | Most special requests, online travel agents | 25% |
-| Premium families | 13% | Families, highest price (~€189/night) | 43% |
-| Last-minute business travellers | 20% | Books ~4 days ahead, weekday stays | 14% |
-| Weekend city getaways | 13% | Short stays, mostly weekend nights | 22% |
+| Segment                              | Share | Typical booking                             | Cancel rate |
+| ------------------------------------ | ----- | ------------------------------------------- | ----------- |
+| Early-booked long-stay holidaymakers | 29%   | Books ~115 days ahead, ~5.4 nights          | 34%         |
+| High-touch online leisure couples    | 25%   | Most special requests, online travel agents | 25%         |
+| Premium families                     | 13%   | Families, highest price (~€189/night)      | 43%         |
+| Last-minute business travellers      | 20%   | Books ~4 days ahead, weekday stays          | 14%         |
+| Weekend city getaways                | 13%   | Short stays, mostly weekend nights          | 22%         |
 
 <!-- 🖼️ IMAGE (optional): segments-pca.png
      The PCA scatter coloured by segment from notebook 05. Save as docs/images/segments-pca.png -->
+
 ![Guest segments on the first two principal components](docs/images/segments-pca.png)
 
 ---
@@ -221,13 +227,13 @@ flowchart LR
 └── requirements.txt              # exported for Streamlit Community Cloud
 ```
 
-| Notebook | What it covers |
-|---|---|
-| [01 EDA & cleaning](notebooks/01_eda_cleaning.ipynb) | Data-quality audit, EDA, leakage removal, duplicates, feature engineering |
-| [02 Regression](notebooks/02_regression.ipynb) | Linear, polynomial, Ridge/Lasso/ElasticNet, KNN, SVR, trees, boosting; tuning; error analysis |
-| [03 Classification part 1](notebooks/03_classification_part_1.ipynb) | Logistic regression, Naive Bayes, KNN, SVM, decision tree, random forest, learning curve |
-| [04 Classification part 2](notebooks/04_classification_part_2.ipynb) | Gradient boosting, MLP, tuning, cost-based threshold, SHAP, parking leak check, final model |
-| [05 Unsupervised](notebooks/05_unsupervised.ipynb) | PCA, K-Means, hierarchical, DBSCAN, Isolation Forest, segment profiles |
+| Notebook                                                            | What it covers                                                                                |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| [01 EDA &amp; cleaning](notebooks/01_eda_cleaning.ipynb)             | Data-quality audit, EDA, leakage removal, duplicates, feature engineering                     |
+| [02 Regression](notebooks/02_regression.ipynb)                       | Linear, polynomial, Ridge/Lasso/ElasticNet, KNN, SVR, trees, boosting; tuning; error analysis |
+| [03 Classification part 1](notebooks/03_classification_part_1.ipynb) | Logistic regression, Naive Bayes, KNN, SVM, decision tree, random forest, learning curve      |
+| [04 Classification part 2](notebooks/04_classification_part_2.ipynb) | Gradient boosting, MLP, tuning, cost-based threshold, SHAP, parking leak check, final model   |
+| [05 Unsupervised](notebooks/05_unsupervised.ipynb)                   | PCA, K-Means, hierarchical, DBSCAN, Isolation Forest, segment profiles                        |
 
 ---
 
@@ -261,6 +267,7 @@ Point a new app at `app/streamlit_app.py` on the `main` branch, and choose **Pyt
 ## Limitations and next steps
 
 **Limitations**
+
 - **Year acts as a time proxy.** The models learned 2015–2017 price levels, so the app only accepts
   arrival dates in that period.
 - **Random, not time-based, train/test split.** Test scores are likely a bit optimistic for truly future bookings.
@@ -272,7 +279,8 @@ Point a new app at `app/streamlit_app.py` on the `main` branch, and choose **Pyt
   often in this data, so "require a non-refundable deposit" raises the predicted risk.
 
 **Next steps**
-- [x] Retrain the cancellation model without `required_car_parking_spaces` and compare (notebook 04, section 8)
+
+- [X] Retrain the cancellation model without `required_car_parking_spaces` and compare (notebook 04, section 8)
 - [ ] Time-based validation (train on 2015–2016, test on 2017)
 - [ ] Gaussian Mixture Model for soft segment membership
 - [ ] Calibrate the price model's uncertainty (prediction intervals instead of one MAE for all prices)
@@ -294,6 +302,6 @@ Python · pandas · NumPy · scikit-learn · SHAP · Matplotlib · Seaborn · St
 
 ## Author
 
-**YOUR NAME** · [GitHub](https://github.com/Hiruna01) <!-- TODO: add your name, LinkedIn and portfolio links -->
+**Hiruna** · [GitHub](https://github.com/Hiruna01)
 
 <!-- TODO: add a LICENSE file (MIT is common for portfolio projects) and link it here -->
