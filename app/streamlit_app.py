@@ -38,7 +38,7 @@ DATA_DIR = ROOT / "data" / "clean"
 GITHUB_URL = "https://github.com/Hiruna01/hotel-booking-intelligence"
 
 PRICE_MAE, PRICE_R2 = 9.04, 0.92      # test-set scores from notebook 02
-CANCEL_PRECISION, CANCEL_RECALL = 0.66, 0.78  # test set at the saved threshold, notebook 04b
+CANCEL_PRECISION, CANCEL_RECALL = 0.66, 0.78  # test set at the saved threshold, notebook 04 (Section 8)
 SEGMENT_CLEAR_MARGIN = 0.20           # closest centre must be >=20% nearer than the runner-up
 RARE_SHARE = 0.05                     # an input shared by <5% of bookings counts as rare
 MIN_COMPARABLES = 30                  # fewer than this -> widen the comparison group
@@ -311,7 +311,7 @@ def what_if_scenarios(booking: pd.Series, deposit_choices: list[str], max_reques
 
     Parking is NOT a lever: the cancellation model no longer uses it. None of the
     7,290 training bookings with a parking space was cancelled (0.0% vs 30%), so the
-    field is most likely filled in at arrival and was dropped as leaky (notebook 04b).
+    field is most likely filled in at arrival and was dropped as leaky (notebook 04, Section 8).
     """
     scenarios = [(f"Deposit type → {dep}", {"deposit_type": dep})
                  for dep in deposit_choices if dep != booking["deposit_type"]]
@@ -480,7 +480,7 @@ with tab_cancel:
         f"- Act: we waste 1 unit if the guest comes, so the expected cost is 1 − p = **{cost_act:.2f}**.\n"
         f"- Don't act: we lose {ratio} units if they cancel, so the expected cost is {ratio} × p = **{cost_ignore:.2f}**.\n\n"
         f"Acting is cheaper whenever p > 1 / (1 + {ratio}) = **{break_even:.2f}**. For this booking, "
-        f"**{cheaper} is cheaper**. The cost sweep on real data (notebook 04b) found the best threshold at "
+        f"**{cheaper} is cheaper**. The cost sweep on real data (notebook 04, Section 8) found the best threshold at "
         f"{threshold:.2f}, close to this theory, and that is what the app uses."
     )
 
