@@ -1,13 +1,14 @@
 """Hotel Booking Intelligence: Streamlit app.
 
 One booking form in the sidebar feeds three saved models:
-  1. price_model.pkl   -> predicted ADR (average daily rate, EUR)
-  2. cancel_model.pkl  -> cancellation probability + SHAP explanation
+  1. price_model.pkl   -> predicted ADR (average daily rate, EUR) + SHAP + comparable bookings
+  2. cancel_model.pkl  -> cancellation probability, decision math, what-if levers, SHAP
   3. segment_model.pkl -> guest segment (KMeans) + anomaly check (IsolationForest)
 
 All feature engineering lives in src/_01_code/features.py, so a new booking is
 prepared exactly like the training rows. The app only collects raw inputs and
-hands each model its own columns.
+hands each model its own columns. What-if scenarios change the RAW inputs and
+go through the same clean_booking -> add_features path.
 
 Run locally:  uv run streamlit run app/streamlit_app.py
 """
@@ -36,6 +37,12 @@ MODELS_DIR = ROOT / "models"
 DATA_DIR = ROOT / "data" / "clean"
 GITHUB_URL = "https://github.com/Hiruna01/hotel-booking-intelligence"
 
+PRICE_MAE, PRICE_R2 = 9.04, 0.92      # test-set scores from notebook 02
+CANCEL_PRECISION, CANCEL_RECALL = 0.65, 0.83  # test set at the saved threshold, notebook 04
+SEGMENT_CLEAR_MARGIN = 0.20           # closest centre must be >=20% nearer than the runner-up
+RARE_SHARE = 0.05                     # an input shared by <5% of bookings counts as rare
+MIN_COMPARABLES = 30                  # fewer than this -> widen the comparison group
+
 MONTHS = ["January", "February", "March", "April", "May", "June", "July",
           "August", "September", "October", "November", "December"]
 
@@ -62,10 +69,19 @@ def load_models():
     return price_model, cancel_bundle, segment_bundle
 
 
+@st.cache_resource
+def load_training_data() -> pd.DataFrame:
+    """Cleaned training bookings, prepared with the same features.py functions as a new
+    booking. cache_resource shares ONE copy across all users (no copy per rerun), so
+    callers must treat it as read-only."""
+    df = pd.read_csv(DATA_DIR / "hotel_clean.csv", dtype={"agent": str})
+    return add_features(clean_booking(df))
+
+
 @st.cache_data
 def load_form_options():
     """Dropdown choices and defaults (mode / median) from the cleaned training data."""
-    df = pd.read_csv(DATA_DIR / "hotel_clean.csv", dtype={"agent": str})
+    df = load_training_data()
 
     cats = {}
     for col in CAT_FIELDS:
@@ -92,8 +108,9 @@ def load_segment_profiles():
 
 
 @st.cache_resource
-def get_tree_explainer(_model):
-    # Leading underscore tells Streamlit not to try hashing the model object.
+def get_tree_explainer(model_name: str, _model):
+    # Streamlit doesn't hash `_model` (leading underscore), so the cache key is the
+    # model's NAME. Without it, every model would share the first cached explainer.
     import shap
     return shap.TreeExplainer(_model)
 
@@ -105,6 +122,17 @@ def dataset_week_number(day: dt.date) -> int:
     45% of training rows; this rule matches all 793 arrival dates.)"""
     jan1_offset = (dt.date(day.year, 1, 1).weekday() + 1) % 7  # Sunday = 0
     return (day.timetuple().tm_yday - 1 + jan1_offset) // 7 + 1
+
+
+def pct(x: float) -> str:
+    """Percentage that never shows a misleading 0% or 100%."""
+    return "<1%" if x < 0.01 else ">99%" if x > 0.99 else f"{x:.0%}"
+
+
+def fmt_value(v) -> str:
+    if isinstance(v, (float, np.floating)):
+        return f"{v:.2f}".rstrip("0").rstrip(".")
+    return str(v)
 
 
 def booking_form(opts) -> dict:
@@ -196,21 +224,7 @@ def booking_form(opts) -> dict:
     }
 
 
-def risk_advice(p: float, threshold: float, deposit_type: str) -> tuple[str, str]:
-    """(band, suggested action) for a cancellation probability."""
-    if p < threshold:
-        return "Low", ("Send the standard confirmation. Count this room as occupied: "
-                       "don't overbook against this guest.")
-    if p < 0.6:
-        return "Medium", ("Send a reminder about 7 days before arrival and ask the guest to "
-                          "reconfirm. Offer an easy way to modify instead of cancel.")
-    if deposit_type == "No Deposit":
-        return "High", ("Require a deposit (or offer a non-refundable rate) to secure this booking. "
-                        "Until then, this room is a candidate to overbook against.")
-    return "High", ("A deposit is already secured, so revenue is protected. Safe to overbook "
-                    "against this room: it is likely to free up.")
-
-
+# ---------- Explanations ----------
 def readable_source_columns(prep) -> list[str]:
     """For each column the ColumnTransformer outputs, the raw input column it came from.
     e.g. 'cat__deposit_type_Non Refund' -> 'deposit_type', 'num__lead_time' -> 'lead_time'."""
@@ -225,7 +239,7 @@ def readable_source_columns(prep) -> list[str]:
     return sources
 
 
-def shap_waterfall(pipeline, X: pd.DataFrame, max_display: int = 12):
+def shap_waterfall(model_name: str, pipeline, X: pd.DataFrame, max_display: int = 12):
     """SHAP waterfall for one booking.
 
     TreeExplainer runs on the model step, applied to the row *after* the pipeline's
@@ -237,7 +251,7 @@ def shap_waterfall(pipeline, X: pd.DataFrame, max_display: int = 12):
 
     prep, model = pipeline.named_steps["prep"], pipeline.named_steps["model"]
     X_t = prep.transform(X)
-    explanation = get_tree_explainer(model)(X_t)
+    explanation = get_tree_explainer(model_name, model)(X_t)
 
     values, base = explanation.values[0], explanation.base_values[0]
     if values.ndim == 2:  # some SHAP versions return one column per class
@@ -257,6 +271,94 @@ def shap_waterfall(pipeline, X: pd.DataFrame, max_display: int = 12):
     return fig
 
 
+def comparable_adrs(train: pd.DataFrame, booking: pd.Series) -> tuple[np.ndarray, str]:
+    """Actual ADRs of past bookings like this one: same hotel, month and room type.
+    Falls back to any room type when there are too few to compare against."""
+    same = ((train["hotel"] == booking["hotel"])
+            & (train["arrival_date_month"] == booking["arrival_date_month"]))
+    same_room = same & (train["reserved_room_type"] == booking["reserved_room_type"])
+    where = f"{booking['hotel']}, {booking['arrival_date_month']}"
+    if same_room.sum() >= MIN_COMPARABLES:
+        return train.loc[same_room, "adr"].to_numpy(), f"{where}, room type {booking['reserved_room_type']}"
+    return (train.loc[same, "adr"].to_numpy(),
+            f"{where}, any room type (fewer than {MIN_COMPARABLES} past bookings had room "
+            f"type {booking['reserved_room_type']})")
+
+
+def comparable_price_chart(adrs: np.ndarray, predicted: float):
+    fig, ax = plt.subplots(figsize=(8, 3.2))
+    upper = max(np.percentile(adrs, 99.5), predicted + 2 * PRICE_MAE)
+    ax.hist(adrs, bins=40, range=(min(adrs.min(), 0), upper), color="#8c9bb0")
+    ax.axvspan(predicted - PRICE_MAE, predicted + PRICE_MAE, color="tab:orange", alpha=0.25,
+               label=f"typical error ±€{PRICE_MAE:.0f}")
+    ax.axvline(predicted, color="tab:orange", lw=2, label=f"this booking: €{predicted:.0f}")
+    ax.set_xlabel("Actual ADR of comparable past bookings (€ per night)")
+    ax.set_ylabel("Bookings")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(frameon=False)
+    fig.tight_layout()
+    return fig
+
+
+def cancel_probability(raw: pd.DataFrame, cancel_bundle) -> float:
+    """Score a RAW booking through the same path as the form: clean -> features -> model."""
+    row = add_features(clean_booking(raw))
+    return float(cancel_bundle["pipeline"].predict_proba(row[cancel_bundle["features"]])[0, 1])
+
+
+def what_if_scenarios(booking: pd.Series, deposit_choices: list[str], max_requests: int):
+    """Changes a hotel can influence, as edits to the raw form values.
+
+    Parking is deliberately NOT a lever: none of the 7,290 training bookings with a
+    parking space was cancelled (0.0% vs 30%), which suggests the field is filled in
+    at arrival. "Reserve parking -> risk drops to ~0%" would be misleading advice.
+    """
+    scenarios = [(f"Deposit type → {dep}", {"deposit_type": dep})
+                 for dep in deposit_choices if dep != booking["deposit_type"]]
+    if booking["total_of_special_requests"] < max_requests:
+        scenarios.append(("Guest makes 1 more special request",
+                          {"total_of_special_requests": booking["total_of_special_requests"] + 1}))
+    if booking["market_segment"] != "Direct":
+        scenarios.append(("Booked direct with the hotel (no agent)",
+                          {"market_segment": "Direct", "distribution_channel": "Direct", "agent": "Unknown"}))
+    return scenarios
+
+
+def risk_advice(p: float, threshold: float, deposit_type: str) -> tuple[str, str]:
+    """(band, suggested action) for a cancellation probability."""
+    if p < threshold:
+        return "Low", ("Send the standard confirmation. Count this room as occupied: "
+                       "don't overbook against this guest.")
+    if p < 0.6:
+        return "Medium", ("Send a reminder about 7 days before arrival and ask the guest to "
+                          "reconfirm. Offer an easy way to modify instead of cancel.")
+    if deposit_type == "No Deposit":
+        return "High", ("Require a deposit (or offer a non-refundable rate) to secure this booking. "
+                        "Until then, this room is a candidate to overbook against.")
+    return "High", ("A deposit is already secured, so revenue is protected. Safe to overbook "
+                    "against this room: it is likely to free up.")
+
+
+def input_rarity(train: pd.DataFrame, booking: pd.Series, num_cols, cat_cols) -> pd.DataFrame:
+    """How common each segment-model input is among past bookings.
+    Numbers: share of bookings at least this extreme (in the booking's direction).
+    Categories / yes-no: share of bookings with the same value."""
+    rows = []
+    for col in num_cols:
+        x, v = booking[col], train[col]
+        p_le, p_ge = (v <= x).mean(), (v >= x).mean()
+        share, sign = (p_ge, "≥") if p_ge <= p_le else (p_le, "≤")
+        rows.append({"Input": col, "This booking": fmt_value(x), "share": share,
+                     "How common": f"{pct(share)} of bookings are {sign} {fmt_value(x)}"})
+    for col in cat_cols:
+        share = (train[col] == booking[col]).mean()
+        rows.append({"Input": col, "This booking": fmt_value(booking[col]), "share": share,
+                     "How common": f"{pct(share)} of bookings have this value"})
+    out = pd.DataFrame(rows).sort_values("share").reset_index(drop=True)
+    out["Rare?"] = np.where(out["share"] < RARE_SHARE, "⚠️ rare", "")
+    return out
+
+
 # ---------- Page ----------
 st.title("🏨 Hotel Booking Intelligence")
 st.caption("Fill in a booking in the sidebar to get a price, a cancellation risk and a guest profile.")
@@ -274,6 +376,10 @@ Code and notebooks: [GitHub repo]({GITHUB_URL}).
   trends, so the date picker is limited to that period.
 - Train/test splits were random, not time-based, so test scores are likely a bit optimistic
   for truly future bookings.
+- Explanations (SHAP, what-ifs, rarity) describe patterns the models learned from the data,
+  not causes.
+- `required_car_parking_spaces` may leak the outcome: none of the 7,290 bookings with parking
+  was cancelled, so the field is probably recorded at arrival. The cancellation model still uses it.
 """
     )
 
@@ -284,6 +390,7 @@ for name, bundle in [("cancel", cancel_bundle), ("segment", segment_bundle)]:
                    f"but {sklearn.__version__} is installed. Predictions may be wrong.")
 
 opts = load_form_options()
+train = load_training_data()
 raw_row = pd.DataFrame([booking_form(opts)])
 
 try:
@@ -293,7 +400,8 @@ except ValueError as err:
     st.stop()
 
 # Each model gets ONLY the columns it was trained on.
-predicted_adr = float(price_model.predict(row[list(price_model.feature_names_in_)])[0])
+X_price = row[list(price_model.feature_names_in_)]
+predicted_adr = float(price_model.predict(X_price)[0])
 
 X_cancel = row[cancel_bundle["features"]]
 cancel_prob = float(cancel_bundle["pipeline"].predict_proba(X_cancel)[0, 1])
@@ -311,28 +419,100 @@ tab_price, tab_cancel, tab_guest = st.tabs(["💶 Price Advisor", "⚠️ Cancel
 # ---------- Tab 1: price ----------
 with tab_price:
     nights = int(row["total_nights"].iloc[0])
-    c1, c2 = st.columns(2)
+    adrs, compared_with = comparable_adrs(train, row.iloc[0])
+    share_below = float((adrs < predicted_adr).mean())
+
+    c1, c2, c3 = st.columns(3)
     c1.metric("Predicted ADR (per night)", f"€{predicted_adr:,.2f}")
     c2.metric(f"Estimated stay revenue ({nights} night{'s' if nights != 1 else ''})",
               f"€{predicted_adr * nights:,.2f}")
-    st.caption("Typical error ±€9 (test MAE 9.04, R² 0.92). ADR is the average daily rate for the room.")
+    c3.metric("Comparable bookings' median ADR", f"€{np.median(adrs):,.2f}")
+    st.caption(f"Typical error ±€{PRICE_MAE:.0f} (test MAE {PRICE_MAE}, R² {PRICE_R2}). "
+               "ADR is the average daily rate for the room.")
+
+    st.subheader("Is this price reasonable?")
+    st.markdown(f"The prediction is higher than **{pct(share_below)}** of {len(adrs):,} past bookings "
+                f"for {compared_with}.")
+    fig = comparable_price_chart(adrs, predicted_adr)
+    st.pyplot(fig)
+    plt.close(fig)
+    st.caption("Past bookings from all years (2015–2017), cancelled ones included, as in training. "
+               "A prediction far into either tail is worth a second look.")
+
+    st.subheader("Why this price?")
+    try:
+        fig = shap_waterfall("price", price_model, X_price)
+        st.pyplot(fig)
+        plt.close(fig)
+        st.caption("Bars are in **€ per night**. The model starts from the average prediction E[f(x)] "
+                   "and each input adds or removes euros to reach this booking's price f(x). "
+                   "One-hot columns are combined back into their original field.")
+    except Exception as err:  # explanation is a nice-to-have: never crash the page over it
+        st.warning(f"The SHAP explanation couldn't be drawn ({type(err).__name__}: {err}).")
 
 # ---------- Tab 2: cancellation ----------
 with tab_cancel:
     is_high = cancel_prob >= threshold
     band, action = risk_advice(cancel_prob, threshold, row["deposit_type"].iloc[0])
     c1, c2, c3 = st.columns(3)
-    shown_prob = "<1%" if cancel_prob < 0.01 else ">99%" if cancel_prob > 0.99 else f"{cancel_prob:.0%}"
-    c1.metric("Cancellation probability", shown_prob)
+    c1.metric("Cancellation probability", pct(cancel_prob))
     c2.metric("Flag", "HIGH" if is_high else "LOW")
     c3.metric("Risk band", band)
-    st.caption(f"HIGH means probability ≥ {threshold:.2f}. That threshold was tuned in notebook 04 "
-               f"so a missed cancellation costs {cancel_bundle['cost_ratio']}× a false alarm; it is not 0.5.")
+    st.caption(f"HIGH means probability ≥ {threshold:.2f}, not 0.5. On the test set, "
+               f"{CANCEL_PRECISION:.0%} of bookings flagged HIGH really cancelled, and the model "
+               f"caught {CANCEL_RECALL:.0%} of all cancellations.")
     (st.warning if is_high else st.success)(f"**Suggested action:** {action}")
 
+    # --- Decision math: why the threshold is where it is ---
+    st.subheader("The decision math")
+    ratio = cancel_bundle["cost_ratio"]
+    cost_act, cost_ignore = 1 - cancel_prob, ratio * cancel_prob
+    break_even = 1 / (1 + ratio)
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Expected cost if we act", f"{cost_act:.2f}")
+    c2.metric("Expected cost if we don't", f"{cost_ignore:.2f}")
+    c3.metric("Break-even probability", f"{break_even:.2f}")
+    cheaper = "acting" if cost_act < cost_ignore else "doing nothing"
+    st.markdown(
+        f"**1 unit** = the cost of one unneeded action (a reminder or deposit request to a guest who "
+        f"would have come anyway). A missed cancellation (an empty room) costs **{ratio} units**.\n\n"
+        f"- Act: we waste 1 unit if the guest comes, so the expected cost is 1 − p = **{cost_act:.2f}**.\n"
+        f"- Don't act: we lose {ratio} units if they cancel, so the expected cost is {ratio} × p = **{cost_ignore:.2f}**.\n\n"
+        f"Acting is cheaper whenever p > 1 / (1 + {ratio}) = **{break_even:.2f}**. For this booking, "
+        f"**{cheaper} is cheaper**. Notebook 04's cost sweep on real data found the best threshold at "
+        f"{threshold:.2f}, close to this theory, and that is what the app uses."
+    )
+
+    # --- What-if levers ---
+    st.subheader("What would change the risk?")
+    scenarios = what_if_scenarios(raw_row.iloc[0], opts["cats"]["deposit_type"]["choices"],
+                                  opts["nums"]["total_of_special_requests"]["max"])
+    what_if = pd.DataFrame([
+        {"What if…": label, "Probability": 100 * p, "Change": 100 * (p - cancel_prob),
+         "Flag": "HIGH" if p >= threshold else "LOW"}
+        for label, changes in scenarios
+        for p in [cancel_probability(raw_row.assign(**changes), cancel_bundle)]
+    ]).sort_values("Change")
+    st.dataframe(
+        what_if, hide_index=True, width="stretch",
+        column_config={
+            "Probability": st.column_config.NumberColumn(format="%.0f%%"),
+            "Change": st.column_config.NumberColumn("Change (percentage points)", format="%+.0f"),
+        },
+    )
+    st.caption(
+        f"Each row rescores this booking (now {pct(cancel_prob)}) with one change. These are patterns "
+        "the model learned, **not causes**. For example, in this dataset non-refundable bookings "
+        "cancelled far more often, so asking for a non-refundable deposit makes the score go *up*. "
+        "Use these to see what drives the score, not as guaranteed effects. Parking is left out on "
+        "purpose: no past booking with a parking space was ever cancelled, which suggests that field "
+        "is only filled in once the guest arrives."
+    )
+
+    # --- SHAP ---
     st.subheader("Why this prediction?")
     try:
-        fig = shap_waterfall(cancel_bundle["pipeline"], X_cancel)
+        fig = shap_waterfall("cancel", cancel_bundle["pipeline"], X_cancel)
         st.pyplot(fig)
         plt.close(fig)
         st.caption("Each bar shows how much one input pushes this booking's score (in log-odds) "
@@ -345,10 +525,21 @@ with tab_cancel:
 with tab_guest:
     profiles = load_segment_profiles()
     profile = profiles.set_index("cluster").loc[cluster]
+    names = segment_bundle["cluster_names"]
 
-    c1, c2 = st.columns(2)
-    c1.metric("Guest segment", segment_bundle["cluster_names"][cluster])
-    c2.metric("Isolation Forest", "Unusual (-1)" if anomaly == -1 else "Normal (1)")
+    distances = segment_bundle["kmeans"].transform(Z)[0]
+    order = np.argsort(distances)
+    nearest, runner_up = int(order[0]), int(order[1])
+    margin = 1 - distances[nearest] / distances[runner_up]
+    clear_fit = margin >= SEGMENT_CLEAR_MARGIN
+
+    st.caption("Guest segment")  # a heading, not a metric card: long names get cut off in cards
+    st.subheader(names[cluster])
+    c2, c3 = st.columns(2)
+    c2.metric("Segment fit", "Clear" if clear_fit else "Borderline",
+              help=f"Clear when the nearest segment centre is at least {SEGMENT_CLEAR_MARGIN:.0%} "
+                   "closer than the runner-up.")
+    c3.metric("Isolation Forest", "Unusual (-1)" if anomaly == -1 else "Normal (1)")
 
     st.info(f"Segment inputs use the **predicted** ADR (€{predicted_adr:,.2f}) from the price model, "
             "because a new booking has no actual price yet.")
@@ -358,8 +549,46 @@ with tab_guest:
         f"{profile['guests']:.1f} guests, paying about €{profile['adr']:.0f} per night. "
         f"{profile['cancel_rate']:.0%} of them cancelled."
     )
-    st.caption(f"Anomaly score {anomaly_score:+.3f}: below 0 means unusual. The Isolation Forest "
-               "was set to flag the most unusual 1% of training bookings.")
+
+    # --- Distance to every segment ---
+    st.subheader("How close is this guest to each segment?")
+    if clear_fit:
+        st.markdown(f"A **clear fit**: {names[nearest]} is {margin:.0%} closer than the runner-up, "
+                    f"{names[runner_up]}.")
+    else:
+        st.markdown(f"**Borderline** between **{names[nearest]}** and **{names[runner_up]}** "
+                    f"(only {margin:.0%} apart). Small changes to the booking could switch the segment.")
+    dist_table = pd.DataFrame({"Segment": [names[i] for i in order],
+                               "Distance": distances[order]})
+    st.dataframe(
+        dist_table, hide_index=True, width="stretch",
+        column_config={"Distance": st.column_config.ProgressColumn(
+            "Distance to segment centre (smaller = more similar)", format="%.2f",
+            min_value=0.0, max_value=float(distances.max()))},
+    )
+    st.caption("Distances are measured on the model's scaled inputs, the same space KMeans used "
+               "to assign the segment.")
+
+    # --- What makes this booking (un)usual ---
+    st.subheader("What's unusual about this booking?")
+    rarity = input_rarity(train, X_segment.iloc[0],
+                          segment_bundle["num_cols"] + segment_bundle["log_cols"],
+                          segment_bundle["bin_cols"] + segment_bundle["cat_cols"])
+    rare = rarity[rarity["share"] < RARE_SHARE]
+    if anomaly == -1 and len(rare):
+        st.warning("**Flagged as unusual.** Rarest inputs: " + "; ".join(
+            f"{r['Input']} = {r['This booking']} ({r['How common']})" for _, r in rare.head(3).iterrows()))
+    elif anomaly == -1:
+        st.warning("**Flagged as unusual**, but no single input is rare. It's the *combination* "
+                   "of inputs that past bookings rarely had.")
+    else:
+        st.success(f"**Normal booking** (anomaly score {anomaly_score:+.3f}; below 0 would be unusual).")
+    st.dataframe(rarity[["Input", "This booking", "How common", "Rare?"]],
+                 hide_index=True, width="stretch")
+    st.caption("These are the segment model's inputs, rarest first, compared with all past bookings "
+               "(adr is compared with actual past prices). The Isolation Forest flags the most unusual "
+               "1% of training bookings and judges inputs *together*, so this single-input table "
+               "explains most flags but not all.")
 
     st.subheader("All segments")
     highlight = "background-color: rgba(255, 193, 7, 0.35)"
