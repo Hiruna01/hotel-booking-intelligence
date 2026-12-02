@@ -273,8 +273,11 @@ def shap_waterfall(model_name: str, pipeline, X: pd.DataFrame, max_display: int 
 
 def comparable_adrs(train: pd.DataFrame, booking: pd.Series) -> tuple[np.ndarray, str]:
     """Actual ADRs of past bookings like this one: same hotel, month and room type.
-    Falls back to any room type when there are too few to compare against."""
-    same = ((train["hotel"] == booking["hotel"])
+    Falls back to any room type when there are too few to compare against.
+    Only paid bookings (adr > 0), matching the rows the price model was trained on
+    in notebook 02 (free/complimentary stays were excluded there)."""
+    same = ((train["adr"] > 0)
+            & (train["hotel"] == booking["hotel"])
             & (train["arrival_date_month"] == booking["arrival_date_month"]))
     same_room = same & (train["reserved_room_type"] == booking["reserved_room_type"])
     where = f"{booking['hotel']}, {booking['arrival_date_month']}"
@@ -366,7 +369,7 @@ st.caption("Fill in a booking in the sidebar to get a price, a cancellation risk
 with st.expander("About this project"):
     st.markdown(
         f"""
-Three models trained on ~119k bookings from two Portuguese hotels (2015–2017):
+Three models trained on ~86k cleaned bookings (119k raw, minus duplicates) from two Portuguese hotels (2015–2017):
 a gradient-boosted **price model** for the nightly rate, a cost-tuned **cancellation
 classifier**, and **KMeans + Isolation Forest** to profile guests and flag unusual bookings.
 Code and notebooks: [GitHub repo]({GITHUB_URL}).
@@ -436,8 +439,9 @@ with tab_price:
     fig = comparable_price_chart(adrs, predicted_adr)
     st.pyplot(fig)
     plt.close(fig)
-    st.caption("Past bookings from all years (2015–2017), cancelled ones included, as in training. "
-               "A prediction far into either tail is worth a second look.")
+    st.caption("Paid past bookings (ADR > 0) from all years (2015–2017), cancelled ones included: the "
+               "same kind of rows the price model was trained on. A prediction far into either tail "
+               "is worth a second look.")
 
     st.subheader("Why this price?")
     try:
