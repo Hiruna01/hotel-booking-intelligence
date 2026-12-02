@@ -1,0 +1,6 @@
+cluster,segment,share,lead_time_median,nights,guests,adr,special_requests,weekend_ratio,family,repeat_guest,city_hotel,cancel_rate,top_channel
+0,Early-booked long-stay holidaymakers,0.294,115.0,5.366,1.885,87.796,0.221,0.249,0.024,0.006,0.563,0.341,Online TA
+1,High-touch online leisure couples,0.25,70.0,3.726,2.076,113.689,1.649,0.214,0.079,0.013,0.701,0.252,Online TA
+2,Premium families,0.126,66.0,4.072,3.211,188.567,0.633,0.241,0.541,0.006,0.552,0.428,Online TA
+3,Last-minute business travellers,0.204,4.0,1.832,1.59,83.902,0.382,0.041,0.021,0.119,0.563,0.144,Online TA
+4,Weekend city getaways,0.126,16.0,2.055,1.822,96.422,0.53,0.789,0.045,0.052,0.688,0.224,Online TA

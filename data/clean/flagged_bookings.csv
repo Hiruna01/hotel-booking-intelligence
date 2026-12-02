@@ -1,0 +1,865 @@
+booking_row,total_nights,total_guests,weekend_ratio,total_of_special_requests,adr,is_family,is_repeated_guest,has_prev_cancel,lead_time,market_segment,deposit_type,cluster,hotel,anomaly_score,reason,segment
+15398,1,1,0.0,0,94.5,0,1,1,8,Groups,Non Refund,3,Resort Hotel,-0.6815798856083655,"group non-refund, prior cancellation, repeat guest",Last-minute business travellers
+52145,2,2,0.5,0,62.0,0,0,1,374,Groups,Non Refund,0,City Hotel,-0.6807968401760496,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52144,2,2,0.5,0,62.0,0,0,1,367,Groups,Non Refund,0,City Hotel,-0.6807968401760496,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52143,2,2,0.5,0,62.0,0,0,1,360,Groups,Non Refund,0,City Hotel,-0.6807968401760496,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52142,2,2,0.5,0,62.0,0,0,1,353,Groups,Non Refund,0,City Hotel,-0.6807968401760496,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52141,2,2,0.5,0,62.0,0,0,1,346,Groups,Non Refund,0,City Hotel,-0.6807968401760496,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52140,2,2,0.5,0,62.0,0,0,1,339,Groups,Non Refund,0,City Hotel,-0.6807968401760496,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52139,2,2,0.5,0,62.0,0,0,1,332,Groups,Non Refund,0,City Hotel,-0.6807968401760496,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52138,2,2,0.5,0,62.0,0,0,1,325,Groups,Non Refund,0,City Hotel,-0.6807968401760496,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52137,2,2,0.5,0,62.0,0,0,1,318,Groups,Non Refund,0,City Hotel,-0.6798762275396222,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52136,2,2,0.5,0,62.0,0,0,1,311,Groups,Non Refund,0,City Hotel,-0.6798762275396222,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52133,2,2,0.5,0,62.0,0,0,1,290,Groups,Non Refund,0,City Hotel,-0.6789568598085416,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52132,2,2,0.5,0,62.0,0,0,1,283,Groups,Non Refund,0,City Hotel,-0.6789568598085416,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52135,2,2,0.5,0,62.0,0,0,1,304,Groups,Non Refund,0,City Hotel,-0.6789568598085416,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52134,2,2,0.5,0,62.0,0,0,1,297,Groups,Non Refund,0,City Hotel,-0.6789568598085416,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52122,2,2,0.0,0,62.0,0,0,1,377,Groups,Non Refund,0,City Hotel,-0.6786057950158242,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52120,2,2,0.0,0,62.0,0,0,1,363,Groups,Non Refund,0,City Hotel,-0.677869880658586,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52119,2,2,0.0,0,62.0,0,0,1,356,Groups,Non Refund,0,City Hotel,-0.677869880658586,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52118,2,2,0.0,0,62.0,0,0,1,349,Groups,Non Refund,0,City Hotel,-0.677869880658586,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52117,2,2,0.0,0,62.0,0,0,1,342,Groups,Non Refund,0,City Hotel,-0.677869880658586,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52116,2,2,0.0,0,62.0,0,0,1,335,Groups,Non Refund,0,City Hotel,-0.677869880658586,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52115,2,2,0.0,0,62.0,0,0,1,328,Groups,Non Refund,0,City Hotel,-0.677869880658586,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+86140,1,5,0.0,1,270.0,1,1,0,0,Offline TA/TO,No Deposit,2,City Hotel,-0.6775582586933746,repeat guest,Premium families
+52114,2,2,0.0,0,62.0,0,0,1,321,Groups,Non Refund,0,City Hotel,-0.6769532260251326,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52113,2,2,0.0,0,62.0,0,0,1,314,Groups,Non Refund,0,City Hotel,-0.6769532260251326,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+19671,14,3,0.2857142857142857,2,217.14,1,0,1,85,Direct,No Deposit,2,Resort Hotel,-0.6764626839962905,"prior cancellation, very long stay",Premium families
+52112,2,2,0.0,0,62.0,0,0,1,307,Groups,Non Refund,0,City Hotel,-0.6760378109447868,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52111,2,2,0.0,0,62.0,0,0,1,300,Groups,Non Refund,0,City Hotel,-0.6760378109447868,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52110,2,2,0.0,0,62.0,0,0,1,293,Groups,Non Refund,0,City Hotel,-0.6760378109447868,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52109,2,2,0.0,0,62.0,0,0,1,286,Groups,Non Refund,0,City Hotel,-0.6760378109447868,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+65603,1,2,0.0,3,0.0,0,1,1,1,Complementary,No Deposit,3,City Hotel,-0.6739570574060394,"prior cancellation, repeat guest",Last-minute business travellers
+61557,1,1,1.0,0,45.0,0,1,1,2,Offline TA/TO,No Deposit,4,City Hotel,-0.6728822336197453,"prior cancellation, repeat guest",Weekend city getaways
+54038,1,1,0.0,3,0.0,0,1,1,2,Complementary,No Deposit,3,City Hotel,-0.672392427198082,"prior cancellation, repeat guest",Last-minute business travellers
+52778,2,1,1.0,0,90.0,0,1,1,5,Corporate,Non Refund,4,City Hotel,-0.6689589497526813,"prior cancellation, repeat guest",Weekend city getaways
+12796,1,3,1.0,1,99.0,0,1,0,9,Groups,Refundable,4,Resort Hotel,-0.6679171688763205,repeat guest,Weekend city getaways
+22489,13,3,0.3076923076923077,1,200.73,1,1,0,173,Offline TA/TO,No Deposit,2,Resort Hotel,-0.6671101235492867,"very long stay, repeat guest",Premium families
+77995,1,2,1.0,4,126.0,0,1,0,0,Direct,No Deposit,4,City Hotel,-0.666908669929599,repeat guest,Weekend city getaways
+52777,2,2,1.0,0,100.0,0,1,1,5,Corporate,Non Refund,4,City Hotel,-0.6648500469236368,"prior cancellation, repeat guest",Weekend city getaways
+19283,1,2,1.0,0,70.0,0,1,0,0,Direct,Refundable,4,Resort Hotel,-0.6640583921989034,repeat guest,Weekend city getaways
+19285,1,2,1.0,0,70.0,0,1,0,0,Direct,Refundable,4,Resort Hotel,-0.6640583921989034,repeat guest,Weekend city getaways
+13260,14,1,0.2857142857142857,0,48.5,0,0,1,277,Groups,Non Refund,0,Resort Hotel,-0.6640420951221461,"group non-refund, prior cancellation, very long stay",Early-booked long-stay holidaymakers
+65595,2,2,1.0,4,0.0,0,1,1,2,Complementary,No Deposit,4,City Hotel,-0.6618347408120226,"prior cancellation, repeat guest",Weekend city getaways
+58112,3,1,0.3333333333333333,0,106.0,0,0,1,304,Corporate,Non Refund,0,City Hotel,-0.660348329821164,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+11574,30,1,0.3,2,0.0,0,1,0,24,Complementary,No Deposit,0,Resort Hotel,-0.6600305776250912,"very long stay, repeat guest",Early-booked long-stay holidaymakers
+2401,23,1,0.30434782608695654,0,36.0,0,0,0,114,Groups,Non Refund,0,Resort Hotel,-0.6597651556421342,"group non-refund, very long stay",Early-booked long-stay holidaymakers
+54043,1,1,1.0,3,0.0,0,1,1,3,Complementary,No Deposit,4,City Hotel,-0.6593183521198208,"prior cancellation, repeat guest",Weekend city getaways
+68488,1,4,1.0,2,174.0,1,1,0,10,Online TA,No Deposit,2,City Hotel,-0.6591567682495008,repeat guest,Premium families
+65605,1,1,1.0,3,0.0,0,1,1,5,Complementary,No Deposit,4,City Hotel,-0.6586935201404084,"prior cancellation, repeat guest",Weekend city getaways
+26737,1,4,1.0,0,85.0,1,1,0,0,Direct,No Deposit,4,Resort Hotel,-0.6586627902142546,repeat guest,Weekend city getaways
+73533,2,4,0.5,4,451.5,1,0,0,81,Direct,No Deposit,2,City Hotel,-0.6580913181368692,very high price,Premium families
+52302,2,3,0.5,0,84.0,0,0,1,283,Groups,Non Refund,0,City Hotel,-0.6579511658781602,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+22096,14,4,0.2857142857142857,3,318.0,1,1,0,82,Direct,No Deposit,2,Resort Hotel,-0.6575414916848554,"very high price, very long stay, repeat guest",Premium families
+54041,1,2,1.0,3,0.0,0,1,1,3,Complementary,No Deposit,4,City Hotel,-0.6573727894020956,"prior cancellation, repeat guest",Weekend city getaways
+61555,1,1,0.0,0,65.0,0,1,1,0,Offline TA/TO,No Deposit,3,City Hotel,-0.657344659257439,"prior cancellation, repeat guest",Last-minute business travellers
+52935,1,1,1.0,0,170.0,0,0,1,19,Groups,Non Refund,4,City Hotel,-0.6572071766440287,"group non-refund, prior cancellation",Weekend city getaways
+11577,3,1,0.3333333333333333,3,7.0,0,1,1,26,Corporate,No Deposit,1,Resort Hotel,-0.6562944267137879,"prior cancellation, repeat guest",High-touch online leisure couples
+53199,2,1,0.0,0,98.1,0,1,1,1,Offline TA/TO,Non Refund,3,City Hotel,-0.6562513912325186,"prior cancellation, repeat guest",Last-minute business travellers
+13259,14,2,0.2857142857142857,0,78.5,0,0,1,277,Groups,Non Refund,0,Resort Hotel,-0.6561182749624201,"group non-refund, prior cancellation, very long stay",Early-booked long-stay holidaymakers
+52288,2,1,0.5,0,60.0,0,0,1,311,Groups,Non Refund,0,City Hotel,-0.6555700404801745,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52292,2,1,0.5,0,60.0,0,0,1,323,Groups,Non Refund,0,City Hotel,-0.6555700404801745,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52282,2,1,0.5,0,60.0,0,0,1,297,Groups,Non Refund,0,City Hotel,-0.6555700404801745,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52286,2,1,0.5,0,60.0,0,0,1,304,Groups,Non Refund,0,City Hotel,-0.6555700404801745,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+13258,14,2,0.2857142857142857,0,88.0,0,0,1,277,Groups,Non Refund,0,Resort Hotel,-0.6555084161684918,"group non-refund, prior cancellation, very long stay",Early-booked long-stay holidaymakers
+52275,2,1,0.5,0,60.0,0,0,1,283,Groups,Non Refund,0,City Hotel,-0.6553483031294235,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52276,2,1,0.5,0,60.0,0,0,1,283,Groups,Non Refund,0,City Hotel,-0.6553483031294235,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52272,2,1,0.5,0,60.0,0,0,1,276,Groups,Non Refund,0,City Hotel,-0.6553483031294235,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+53897,4,1,0.25,0,110.0,0,1,1,3,Offline TA/TO,No Deposit,3,City Hotel,-0.6551195083939537,"prior cancellation, repeat guest",Last-minute business travellers
+11331,4,4,0.25,2,108.33,1,0,1,217,Offline TA/TO,No Deposit,2,Resort Hotel,-0.654250153896327,prior cancellation,Premium families
+52147,2,2,1.0,0,60.0,0,0,1,359,Groups,Non Refund,4,City Hotel,-0.6535121562089752,"group non-refund, prior cancellation, very long lead time",Weekend city getaways
+14456,1,4,0.0,1,67.5,1,1,0,6,Direct,No Deposit,3,Resort Hotel,-0.6528377021346073,repeat guest,Last-minute business travellers
+55671,2,1,1.0,0,70.0,0,0,1,115,Groups,Non Refund,4,City Hotel,-0.652682960359766,"group non-refund, prior cancellation",Weekend city getaways
+52355,3,2,0.6666666666666666,0,86.0,0,0,1,221,Groups,Non Refund,0,City Hotel,-0.6524834004287337,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52354,3,2,0.6666666666666666,0,86.0,0,0,1,200,Groups,Non Refund,0,City Hotel,-0.6520878368954942,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+54761,2,1,1.0,0,65.0,0,0,1,72,Groups,Non Refund,4,City Hotel,-0.6515621998140605,"group non-refund, prior cancellation",Weekend city getaways
+13629,1,1,1.0,0,50.0,0,1,1,0,Corporate,No Deposit,4,Resort Hotel,-0.6507767304338654,"prior cancellation, repeat guest",Weekend city getaways
+13632,1,1,1.0,0,50.0,0,1,1,0,Corporate,No Deposit,4,Resort Hotel,-0.6507767304338654,"prior cancellation, repeat guest",Weekend city getaways
+52460,2,1,1.0,1,65.0,0,1,1,3,Corporate,No Deposit,4,City Hotel,-0.6507764657681814,"prior cancellation, repeat guest",Weekend city getaways
+52301,2,3,0.0,0,84.0,0,0,1,278,Groups,Non Refund,0,City Hotel,-0.650451697163422,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+53198,2,2,0.0,0,102.6,0,1,1,1,Offline TA/TO,Non Refund,3,City Hotel,-0.6502826507828408,"prior cancellation, repeat guest",Last-minute business travellers
+52353,3,2,0.6666666666666666,0,86.0,0,0,1,179,Groups,Non Refund,0,City Hotel,-0.6501478556659115,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+58099,1,1,0.0,0,106.0,0,1,0,3,Corporate,Non Refund,3,City Hotel,-0.649736875890999,repeat guest,Last-minute business travellers
+21328,1,3,0.0,1,176.0,1,1,0,0,Direct,No Deposit,3,Resort Hotel,-0.6494943944226657,repeat guest,Last-minute business travellers
+52352,3,2,0.6666666666666666,0,86.0,0,0,1,165,Groups,Non Refund,0,City Hotel,-0.6493090441573135,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52833,3,1,0.0,0,80.0,0,1,1,19,Offline TA/TO,Non Refund,3,City Hotel,-0.6491678770803893,"prior cancellation, repeat guest",Last-minute business travellers
+26734,1,4,0.0,0,51.0,1,0,0,17,Groups,Non Refund,3,Resort Hotel,-0.6490501131326355,group non-refund,Last-minute business travellers
+52351,3,2,0.6666666666666666,0,86.0,0,0,1,151,Groups,Non Refund,0,City Hotel,-0.6487456758415107,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52284,2,1,0.0,0,60.0,0,0,1,299,Groups,Non Refund,0,City Hotel,-0.6485761248589258,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52294,2,1,0.0,0,60.0,0,0,1,327,Groups,Non Refund,0,City Hotel,-0.6485761248589258,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52280,2,1,0.0,0,60.0,0,0,1,294,Groups,Non Refund,0,City Hotel,-0.6485761248589258,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52296,2,1,0.0,0,60.0,0,0,1,334,Groups,Non Refund,0,City Hotel,-0.6485761248589258,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52298,2,1,0.0,0,60.0,0,0,1,341,Groups,Non Refund,0,City Hotel,-0.6485761248589258,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52290,2,1,0.0,0,60.0,0,0,1,313,Groups,Non Refund,0,City Hotel,-0.6485761248589258,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52278,2,1,0.0,0,60.0,0,0,1,292,Groups,Non Refund,0,City Hotel,-0.6485761248589258,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52300,2,1,0.0,0,60.0,0,0,1,355,Groups,Non Refund,0,City Hotel,-0.6485761248589258,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+74574,1,1,1.0,3,65.0,0,1,0,0,Offline TA/TO,No Deposit,4,City Hotel,-0.6483806206860999,repeat guest,Weekend city getaways
+52274,2,1,0.0,0,60.0,0,0,1,278,Groups,Non Refund,0,City Hotel,-0.6483567531018192,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52273,2,1,0.0,0,60.0,0,0,1,278,Groups,Non Refund,0,City Hotel,-0.6483567531018192,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+53985,3,4,0.6666666666666666,2,158.4,1,0,1,292,Online TA,No Deposit,2,City Hotel,-0.6474729167184541,prior cancellation,Premium families
+52936,1,1,0.0,0,250.0,0,0,1,20,Groups,Non Refund,3,City Hotel,-0.647061719849757,"group non-refund, prior cancellation",Last-minute business travellers
+52386,3,1,0.6666666666666666,0,60.0,0,0,1,414,Groups,Non Refund,0,City Hotel,-0.646590406424684,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52281,2,2,0.5,0,62.0,0,0,1,297,Groups,Non Refund,0,City Hotel,-0.6460965984728967,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52291,2,2,0.5,0,62.0,0,0,1,323,Groups,Non Refund,0,City Hotel,-0.6460965984728967,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52287,2,2,0.5,0,62.0,0,0,1,311,Groups,Non Refund,0,City Hotel,-0.6460965984728967,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52285,2,2,0.5,0,62.0,0,0,1,304,Groups,Non Refund,0,City Hotel,-0.6460965984728967,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+54760,2,2,1.0,0,90.0,0,0,1,72,Groups,Non Refund,4,City Hotel,-0.6459859480818165,"group non-refund, prior cancellation",Weekend city getaways
+52934,1,1,0.0,0,170.0,0,0,1,343,Groups,Non Refund,0,City Hotel,-0.645943034279761,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52719,1,1,0.0,0,170.0,0,0,1,344,Groups,Non Refund,0,City Hotel,-0.645943034279761,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52267,2,2,0.5,0,62.0,0,0,1,283,Groups,Non Refund,0,City Hotel,-0.645878065380735,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52265,2,2,0.5,0,62.0,0,0,1,276,Groups,Non Refund,0,City Hotel,-0.6458327525427648,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52384,2,1,0.5,0,60.0,0,0,1,379,Groups,Non Refund,0,City Hotel,-0.6458075130279907,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52382,2,1,0.5,0,60.0,0,0,1,358,Groups,Non Refund,0,City Hotel,-0.6458075130279907,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+13854,1,1,0.0,0,42.0,0,1,1,0,Corporate,No Deposit,3,Resort Hotel,-0.6456578733201133,"prior cancellation, repeat guest",Last-minute business travellers
+58097,2,1,0.0,0,106.0,0,1,0,5,Corporate,Non Refund,3,City Hotel,-0.6456004183074028,repeat guest,Last-minute business travellers
+58108,2,1,0.0,0,106.0,0,1,0,7,Corporate,Non Refund,3,City Hotel,-0.6453820530412072,repeat guest,Last-minute business travellers
+52245,4,2,0.5,0,62.0,0,0,1,260,Groups,Non Refund,0,City Hotel,-0.6450751917968788,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+55567,1,1,0.0,2,0.0,0,1,0,1,Complementary,No Deposit,3,City Hotel,-0.6450154485874827,repeat guest,Last-minute business travellers
+21993,3,2,0.3333333333333333,3,76.67,0,1,1,186,Direct,No Deposit,1,Resort Hotel,-0.6449765610568707,"prior cancellation, repeat guest",High-touch online leisure couples
+65596,1,1,0.0,4,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6447948522662905,"prior cancellation, repeat guest",Last-minute business travellers
+52473,2,1,1.0,0,65.0,0,1,1,2,Corporate,No Deposit,4,City Hotel,-0.6444998890708626,"prior cancellation, repeat guest",Weekend city getaways
+52605,6,2,0.3333333333333333,0,170.0,0,0,1,342,Groups,Non Refund,0,City Hotel,-0.6441499468380322,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52269,3,2,0.6666666666666666,0,170.0,0,0,1,344,Groups,Non Refund,0,City Hotel,-0.6441154002085905,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+4197,1,2,1.0,0,8.0,0,0,0,9,Groups,Non Refund,4,Resort Hotel,-0.642929961752944,group non-refund,Weekend city getaways
+52385,3,2,0.6666666666666666,0,62.0,0,0,1,414,Groups,Non Refund,0,City Hotel,-0.6424197959686431,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+53308,1,2,1.0,0,126.0,0,1,1,3,Online TA,No Deposit,4,City Hotel,-0.6420243647981114,"prior cancellation, repeat guest",Weekend city getaways
+52834,3,2,0.0,0,90.0,0,1,1,19,Offline TA/TO,Non Refund,3,City Hotel,-0.641998059238701,"prior cancellation, repeat guest",Last-minute business travellers
+52776,2,1,1.0,0,90.0,0,0,1,6,Corporate,Non Refund,4,City Hotel,-0.6412403535346346,prior cancellation,Weekend city getaways
+52458,1,1,0.0,1,65.0,0,1,1,0,Corporate,No Deposit,3,City Hotel,-0.6409485640248549,"prior cancellation, repeat guest",Last-minute business travellers
+52381,2,2,0.5,0,62.0,0,0,1,358,Groups,Non Refund,0,City Hotel,-0.64088848462302,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52383,2,2,0.5,0,62.0,0,0,1,379,Groups,Non Refund,0,City Hotel,-0.64088848462302,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+11541,7,2,0.2857142857142857,0,36.05,0,0,1,274,Groups,Non Refund,0,Resort Hotel,-0.6404710125847182,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52148,2,2,0.5,0,62.8,0,0,1,365,Groups,Non Refund,0,City Hotel,-0.6404550149012136,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+55564,1,3,0.0,1,0.0,1,1,0,9,Complementary,No Deposit,3,City Hotel,-0.6404152757971895,repeat guest,Last-minute business travellers
+52486,8,1,0.25,0,65.0,0,1,1,7,Corporate,No Deposit,0,City Hotel,-0.6403527893445693,"prior cancellation, repeat guest",Early-booked long-stay holidaymakers
+55068,2,1,1.0,2,101.0,0,1,1,13,Online TA,No Deposit,4,City Hotel,-0.6403071304471288,"prior cancellation, repeat guest",Weekend city getaways
+56161,1,1,0.0,1,0.0,0,1,0,1,Complementary,No Deposit,3,City Hotel,-0.6399987727358778,repeat guest,Last-minute business travellers
+52717,5,2,0.4,0,170.0,0,0,1,343,Groups,Non Refund,0,City Hotel,-0.6399558265427935,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52718,5,2,0.4,0,170.0,0,0,1,343,Groups,Non Refund,0,City Hotel,-0.6399558265427935,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+24509,3,2,0.3333333333333333,4,44.0,0,1,0,2,Direct,No Deposit,1,Resort Hotel,-0.6398332256199158,repeat guest,High-touch online leisure couples
+11302,3,1,0.0,0,33.3,0,0,1,259,Groups,Non Refund,0,Resort Hotel,-0.6395957181572844,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+48844,2,5,0.0,1,315.0,1,0,0,11,Corporate,No Deposit,2,City Hotel,-0.6395029576486219,very high price,Premium families
+12688,3,1,0.3333333333333333,0,19.0,0,0,1,247,Groups,Non Refund,0,Resort Hotel,-0.639450087597914,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52297,2,2,0.0,0,62.0,0,0,1,341,Groups,Non Refund,0,City Hotel,-0.6393176385599612,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52295,2,2,0.0,0,62.0,0,0,1,334,Groups,Non Refund,0,City Hotel,-0.6393176385599612,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52283,2,2,0.0,0,62.0,0,0,1,299,Groups,Non Refund,0,City Hotel,-0.6393176385599612,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52299,2,2,0.0,0,62.0,0,0,1,355,Groups,Non Refund,0,City Hotel,-0.6393176385599612,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52277,2,2,0.0,0,62.0,0,0,1,292,Groups,Non Refund,0,City Hotel,-0.6393176385599612,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52279,2,2,0.0,0,62.0,0,0,1,294,Groups,Non Refund,0,City Hotel,-0.6393176385599612,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52289,2,2,0.0,0,62.0,0,0,1,313,Groups,Non Refund,0,City Hotel,-0.6393176385599612,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52293,2,2,0.0,0,62.0,0,0,1,327,Groups,Non Refund,0,City Hotel,-0.6393176385599612,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52227,1,2,0.0,0,60.0,0,0,1,326,Groups,Non Refund,0,City Hotel,-0.6391533426830835,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52266,2,2,0.0,0,62.0,0,0,1,278,Groups,Non Refund,0,City Hotel,-0.6391013983556973,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52264,2,2,0.0,0,62.0,0,0,1,271,Groups,Non Refund,0,City Hotel,-0.6391013983556973,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+55763,7,1,0.2857142857142857,0,79.43,0,0,1,97,Groups,Non Refund,0,City Hotel,-0.6390945142356775,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+11367,10,3,0.2,3,211.2,0,1,1,192,Direct,No Deposit,1,Resort Hotel,-0.6389888680376207,"prior cancellation, very long stay, repeat guest",High-touch online leisure couples
+32266,1,2,0.0,1,245.0,0,1,0,0,Online TA,Non Refund,3,Resort Hotel,-0.6388105037350642,repeat guest,Last-minute business travellers
+52775,2,2,1.0,0,100.0,0,0,1,6,Corporate,Non Refund,4,City Hotel,-0.6387114491467495,prior cancellation,Weekend city getaways
+53488,1,1,0.0,1,67.0,0,1,1,2,Corporate,No Deposit,3,City Hotel,-0.6386249218438309,"prior cancellation, repeat guest",Last-minute business travellers
+12525,10,3,0.4,1,66.0,1,1,0,41,Direct,No Deposit,0,Resort Hotel,-0.6385255798903271,"very long stay, repeat guest",Early-booked long-stay holidaymakers
+52590,1,2,0.0,0,60.0,0,0,1,239,Groups,Non Refund,0,City Hotel,-0.6382890427786706,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+11334,6,2,0.16666666666666666,0,38.0,0,0,1,222,Groups,Non Refund,0,Resort Hotel,-0.638219693178578,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+26776,3,4,0.3333333333333333,4,95.33,1,0,0,1,Direct,No Deposit,1,Resort Hotel,-0.6381970186912992,other,High-touch online leisure couples
+55669,1,2,0.0,0,65.0,0,0,1,278,Groups,Non Refund,0,City Hotel,-0.6377417820970854,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+55670,1,2,0.0,0,65.0,0,0,1,272,Groups,Non Refund,0,City Hotel,-0.6377417820970854,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+54485,1,1,1.0,0,65.0,0,1,1,37,Corporate,No Deposit,4,City Hotel,-0.6376092724686414,"prior cancellation, repeat guest",Weekend city getaways
+61563,1,1,1.0,3,65.0,0,1,1,0,Offline TA/TO,No Deposit,4,City Hotel,-0.6375329107756839,"prior cancellation, repeat guest",Weekend city getaways
+61560,1,1,1.0,3,65.0,0,1,1,0,Offline TA/TO,No Deposit,4,City Hotel,-0.6375329107756839,"prior cancellation, repeat guest",Weekend city getaways
+55672,2,2,0.5,0,100.0,0,0,1,305,Groups,Non Refund,0,City Hotel,-0.6374881112184354,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+11600,3,2,0.6666666666666666,2,45.0,1,1,0,0,Direct,No Deposit,4,Resort Hotel,-0.6374212985639226,repeat guest,Weekend city getaways
+54484,1,1,1.0,0,65.0,0,1,1,45,Corporate,No Deposit,4,City Hotel,-0.6373936100951931,"prior cancellation, repeat guest",Weekend city getaways
+54486,1,1,1.0,0,65.0,0,1,1,51,Corporate,No Deposit,4,City Hotel,-0.6373936100951931,"prior cancellation, repeat guest",Weekend city getaways
+54874,1,1,1.0,0,65.0,0,1,1,45,Corporate,No Deposit,4,City Hotel,-0.6373936100951931,"prior cancellation, repeat guest",Weekend city getaways
+19978,1,2,0.0,1,117.0,1,1,0,1,Direct,No Deposit,3,Resort Hotel,-0.6372851595380601,repeat guest,Last-minute business travellers
+52466,3,1,0.6666666666666666,0,65.0,0,1,1,2,Corporate,No Deposit,4,City Hotel,-0.6372181455280127,"prior cancellation, repeat guest",Weekend city getaways
+65606,1,2,0.0,3,0.0,0,1,1,4,Complementary,No Deposit,1,City Hotel,-0.6371823748173155,"prior cancellation, repeat guest",High-touch online leisure couples
+11333,6,2,0.16666666666666666,0,49.95,0,0,1,222,Groups,Non Refund,0,Resort Hotel,-0.6371217314437078,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+11332,6,2,0.16666666666666666,0,49.95,0,0,1,222,Groups,Non Refund,0,Resort Hotel,-0.6371217314437078,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+32843,11,3,0.36363636363636365,3,196.2,1,0,0,201,Direct,No Deposit,1,Resort Hotel,-0.6370736647791496,very long stay,High-touch online leisure couples
+53702,3,1,0.0,2,120.0,0,1,1,8,Online TA,No Deposit,1,City Hotel,-0.6370232971974923,"prior cancellation, repeat guest",High-touch online leisure couples
+65615,1,1,0.0,3,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6368838603245423,"prior cancellation, repeat guest",Last-minute business travellers
+65612,1,1,0.0,3,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6368838603245423,"prior cancellation, repeat guest",Last-minute business travellers
+65614,1,1,0.0,3,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6368838603245423,"prior cancellation, repeat guest",Last-minute business travellers
+65604,1,1,0.0,3,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6368838603245423,"prior cancellation, repeat guest",Last-minute business travellers
+54042,1,1,0.0,3,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6368838603245423,"prior cancellation, repeat guest",Last-minute business travellers
+65609,1,1,0.0,3,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6368838603245423,"prior cancellation, repeat guest",Last-minute business travellers
+11576,1,1,0.0,3,0.0,0,1,1,1,Complementary,No Deposit,3,Resort Hotel,-0.6367322533558701,"prior cancellation, repeat guest",Last-minute business travellers
+65611,1,1,0.0,3,0.0,0,1,1,1,Complementary,No Deposit,3,City Hotel,-0.6367322533558701,"prior cancellation, repeat guest",Last-minute business travellers
+54040,1,1,0.0,3,0.0,0,1,1,1,Complementary,No Deposit,3,City Hotel,-0.6367322533558701,"prior cancellation, repeat guest",Last-minute business travellers
+65613,1,1,0.0,3,0.0,0,1,1,1,Complementary,No Deposit,3,City Hotel,-0.6367322533558701,"prior cancellation, repeat guest",Last-minute business travellers
+65610,1,1,0.0,3,0.0,0,1,1,1,Complementary,No Deposit,3,City Hotel,-0.6367322533558701,"prior cancellation, repeat guest",Last-minute business travellers
+54046,1,1,1.0,1,0.0,0,1,1,5,Complementary,No Deposit,4,City Hotel,-0.6366289870149988,"prior cancellation, repeat guest",Weekend city getaways
+52336,2,1,0.0,0,80.0,0,0,1,336,Offline TA/TO,Non Refund,0,City Hotel,-0.6365530293761952,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52338,2,1,0.0,0,80.0,0,0,1,364,Offline TA/TO,Non Refund,0,City Hotel,-0.6365530293761952,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+54488,1,1,1.0,0,65.0,0,1,1,86,Corporate,No Deposit,4,City Hotel,-0.6363454118980088,"prior cancellation, repeat guest",Weekend city getaways
+71186,1,4,1.0,2,0.0,1,1,0,3,Complementary,No Deposit,4,City Hotel,-0.6363106895007614,repeat guest,Weekend city getaways
+54045,1,1,0.0,3,0.0,0,1,1,2,Complementary,No Deposit,3,City Hotel,-0.6357560380625688,"prior cancellation, repeat guest",Last-minute business travellers
+54048,1,1,1.0,1,0.0,0,1,1,6,Complementary,No Deposit,4,City Hotel,-0.6356631068895822,"prior cancellation, repeat guest",Weekend city getaways
+52534,3,2,0.3333333333333333,0,62.8,0,0,1,395,Groups,Non Refund,0,City Hotel,-0.6356462524780216,"group non-refund, prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52198,1,1,0.0,0,6.0,0,0,1,164,Groups,Non Refund,0,City Hotel,-0.6354512897179575,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52459,3,1,0.3333333333333333,0,65.0,0,1,1,0,Corporate,No Deposit,3,City Hotel,-0.6354254110187518,"prior cancellation, repeat guest",Last-minute business travellers
+52337,2,1,0.0,0,80.0,0,0,1,288,Offline TA/TO,Non Refund,0,City Hotel,-0.6354253955106883,prior cancellation,Early-booked long-stay holidaymakers
+11451,2,1,0.5,0,39.0,0,1,1,3,Corporate,No Deposit,3,Resort Hotel,-0.6353793928393416,"prior cancellation, repeat guest",Last-minute business travellers
+85195,4,4,0.0,3,200.0,1,0,0,125,Direct,No Deposit,2,City Hotel,-0.6353242873513847,other,Premium families
+53659,4,1,0.25,1,120.0,0,1,1,9,Online TA,No Deposit,3,City Hotel,-0.6352695443108245,"prior cancellation, repeat guest",Last-minute business travellers
+11516,14,2,0.2857142857142857,4,143.5,0,1,1,108,Direct,No Deposit,1,Resort Hotel,-0.6351231072049737,"prior cancellation, very long stay, repeat guest",High-touch online leisure couples
+11321,10,2,0.2,1,55.68,0,1,1,202,Offline TA/TO,No Deposit,0,Resort Hotel,-0.6351069878889924,"prior cancellation, very long stay, repeat guest",Early-booked long-stay holidaymakers
+52335,2,1,0.0,0,80.0,0,0,1,260,Offline TA/TO,Non Refund,0,City Hotel,-0.6349956207900788,prior cancellation,Early-booked long-stay holidaymakers
+11572,5,1,0.2,2,2.4,0,1,0,8,Complementary,No Deposit,3,Resort Hotel,-0.6349368782979354,repeat guest,Last-minute business travellers
+11933,1,2,0.0,0,80.0,0,0,1,245,Groups,Non Refund,0,Resort Hotel,-0.6349354024344104,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+53773,4,5,0.5,1,196.0,1,0,1,16,Online TA,No Deposit,2,City Hotel,-0.6348588617930492,prior cancellation,Premium families
+54324,2,1,0.0,0,70.0,0,0,1,137,Groups,Non Refund,0,City Hotel,-0.6347695711511288,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+11512,13,2,0.3076923076923077,4,147.0,0,1,1,157,Direct,No Deposit,1,Resort Hotel,-0.63475518364185,"prior cancellation, very long stay, repeat guest",High-touch online leisure couples
+14322,5,2,0.4,0,128.0,0,0,1,287,Groups,Non Refund,0,Resort Hotel,-0.6347198062573826,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+11301,3,2,0.0,0,40.05,0,0,1,259,Groups,Non Refund,0,Resort Hotel,-0.6345892743174877,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52196,3,2,0.3333333333333333,0,60.0,0,0,1,241,Groups,Non Refund,0,City Hotel,-0.6344403483729592,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52445,4,1,0.5,0,65.0,0,1,1,3,Corporate,No Deposit,3,City Hotel,-0.6343472576411829,"prior cancellation, repeat guest",Last-minute business travellers
+52653,3,2,0.3333333333333333,0,62.8,0,0,1,262,Groups,Non Refund,0,City Hotel,-0.6340983003479195,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+58225,3,3,0.0,2,75.0,0,0,0,48,Groups,Non Refund,1,City Hotel,-0.6340910973396882,group non-refund,High-touch online leisure couples
+52344,1,2,0.0,0,120.0,0,0,1,261,Offline TA/TO,Non Refund,0,City Hotel,-0.6340858293888338,prior cancellation,Early-booked long-stay holidaymakers
+52343,1,2,0.0,0,120.0,0,0,1,233,Offline TA/TO,Non Refund,0,City Hotel,-0.6340858293888338,prior cancellation,Early-booked long-stay holidaymakers
+32493,1,4,1.0,2,245.0,1,1,0,1,Direct,No Deposit,2,Resort Hotel,-0.6340186910052102,repeat guest,Premium families
+53462,3,2,0.6666666666666666,0,62.0,0,0,1,8,Groups,Non Refund,4,City Hotel,-0.6337058391536288,"group non-refund, prior cancellation",Weekend city getaways
+53461,3,2,0.6666666666666666,0,62.0,0,0,1,8,Groups,Non Refund,4,City Hotel,-0.6337058391536288,"group non-refund, prior cancellation",Weekend city getaways
+53044,3,1,0.6666666666666666,0,110.0,0,0,1,18,Groups,Non Refund,4,City Hotel,-0.6329776797641918,"group non-refund, prior cancellation",Weekend city getaways
+15581,1,1,1.0,2,35.0,0,1,0,0,Corporate,No Deposit,4,Resort Hotel,-0.6328207266193556,repeat guest,Weekend city getaways
+11355,4,2,0.25,0,89.2,0,0,1,265,Groups,Non Refund,0,Resort Hotel,-0.6327878765152172,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+11356,4,2,0.25,0,89.2,0,0,1,265,Groups,Non Refund,0,Resort Hotel,-0.6327878765152172,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+15570,1,1,1.0,0,35.1,0,1,0,0,Direct,No Deposit,4,Resort Hotel,-0.6326991898734481,repeat guest,Weekend city getaways
+65607,1,2,0.0,3,0.0,0,1,1,15,Complementary,No Deposit,1,City Hotel,-0.6326477254752138,"prior cancellation, repeat guest",High-touch online leisure couples
+63658,4,4,0.25,2,173.95,1,0,0,102,Online TA,Non Refund,2,City Hotel,-0.6325474861939804,other,Premium families
+52219,1,2,0.0,0,60.0,0,0,1,164,Groups,Non Refund,0,City Hotel,-0.6324918440209956,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+78454,3,3,0.6666666666666666,3,180.0,1,0,0,75,Direct,No Deposit,1,City Hotel,-0.6324914002500345,other,High-touch online leisure couples
+55600,2,2,0.0,0,135.0,0,0,1,218,Groups,Non Refund,0,City Hotel,-0.6324456414650936,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+55601,2,2,0.0,0,135.0,0,0,1,223,Groups,Non Refund,0,City Hotel,-0.6324456414650936,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+53043,4,1,0.5,0,110.0,0,0,1,17,Groups,Non Refund,4,City Hotel,-0.6323569056954137,"group non-refund, prior cancellation",Weekend city getaways
+52462,3,1,0.6666666666666666,0,65.0,0,1,1,4,Corporate,No Deposit,4,City Hotel,-0.632330176217921,"prior cancellation, repeat guest",Weekend city getaways
+21382,14,2,0.2857142857142857,1,126.66,0,1,0,328,Direct,No Deposit,0,Resort Hotel,-0.6320670305279732,"very long stay, very long lead time, repeat guest",Early-booked long-stay holidaymakers
+78455,3,3,0.6666666666666666,3,171.0,1,0,0,75,Direct,No Deposit,1,City Hotel,-0.6320636099590721,other,High-touch online leisure couples
+14142,11,2,0.36363636363636365,0,62.9,0,1,1,215,Offline TA/TO,No Deposit,0,Resort Hotel,-0.6319809460355722,"prior cancellation, very long stay, repeat guest",Early-booked long-stay holidaymakers
+55761,3,2,0.0,0,65.0,0,0,1,203,Groups,Non Refund,0,City Hotel,-0.6317694775179429,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+58096,1,1,1.0,0,106.0,0,0,0,66,Corporate,Non Refund,4,City Hotel,-0.6316543011992866,other,Weekend city getaways
+12687,3,2,0.3333333333333333,0,81.0,0,0,1,247,Groups,Non Refund,0,Resort Hotel,-0.6315215570985601,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+55493,1,1,1.0,3,80.0,0,1,1,3,Corporate,No Deposit,4,City Hotel,-0.6314200027903002,"prior cancellation, repeat guest",Weekend city getaways
+32561,2,3,0.5,0,250.0,1,0,0,0,Offline TA/TO,No Deposit,2,Resort Hotel,-0.6313641528800744,other,Premium families
+55069,2,2,1.0,2,107.0,0,1,1,13,Online TA,No Deposit,4,City Hotel,-0.631338855141401,"prior cancellation, repeat guest",Weekend city getaways
+11368,8,3,0.25,3,210.5,0,1,1,249,Direct,No Deposit,1,Resort Hotel,-0.6313010245156403,"prior cancellation, repeat guest",High-touch online leisure couples
+55259,1,1,0.0,0,75.0,0,0,1,86,Groups,Non Refund,3,City Hotel,-0.6312594803577591,"group non-refund, prior cancellation",Last-minute business travellers
+55261,1,1,0.0,0,75.0,0,0,1,85,Groups,Non Refund,3,City Hotel,-0.6312594803577591,"group non-refund, prior cancellation",Last-minute business travellers
+53555,1,1,0.0,0,67.0,0,1,1,0,Corporate,No Deposit,3,City Hotel,-0.6311066850281631,"prior cancellation, repeat guest",Last-minute business travellers
+54950,3,3,0.3333333333333333,3,110.8,1,0,1,42,Online TA,No Deposit,1,City Hotel,-0.6310607272240883,prior cancellation,High-touch online leisure couples
+52450,3,1,0.3333333333333333,0,66.0,0,1,1,3,Corporate,No Deposit,3,City Hotel,-0.6310473517383599,"prior cancellation, repeat guest",Last-minute business travellers
+21689,1,1,1.0,0,56.0,0,1,0,0,Direct,No Deposit,4,Resort Hotel,-0.6310058112655349,repeat guest,Weekend city getaways
+27704,1,3,1.0,0,42.5,1,0,0,2,Offline TA/TO,No Deposit,4,Resort Hotel,-0.6309580269679506,other,Weekend city getaways
+52395,3,2,0.3333333333333333,0,90.0,0,0,1,224,Groups,Non Refund,0,City Hotel,-0.6301335508729577,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+11309,2,2,1.0,0,50.0,0,0,1,275,Offline TA/TO,Non Refund,4,Resort Hotel,-0.629971550563279,prior cancellation,Weekend city getaways
+11308,2,2,1.0,0,50.0,0,0,1,275,Offline TA/TO,Non Refund,4,Resort Hotel,-0.629971550563279,prior cancellation,Weekend city getaways
+52200,2,2,0.0,0,109.0,0,0,1,364,Offline TA/TO,Non Refund,0,City Hotel,-0.6298362086718288,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52199,2,2,0.0,0,109.0,0,0,1,336,Offline TA/TO,Non Refund,0,City Hotel,-0.6298362086718288,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+11864,9,4,0.3333333333333333,1,199.0,1,0,1,256,Online TA,No Deposit,2,Resort Hotel,-0.6296804869991938,prior cancellation,Premium families
+22883,1,1,1.0,0,70.2,0,1,0,0,Corporate,No Deposit,4,Resort Hotel,-0.6296295837326991,repeat guest,Weekend city getaways
+56117,2,2,0.0,0,75.0,0,0,1,68,Groups,Non Refund,0,City Hotel,-0.6295676001179512,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+55762,3,2,0.0,0,65.0,0,0,1,188,Groups,Non Refund,0,City Hotel,-0.6294805231744017,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+61562,1,1,0.0,3,65.0,0,1,1,54,Offline TA/TO,No Deposit,1,City Hotel,-0.6293764206521876,"prior cancellation, repeat guest",High-touch online leisure couples
+57692,1,1,1.0,0,106.0,0,0,0,185,Corporate,Non Refund,4,City Hotel,-0.6293616045149291,other,Weekend city getaways
+11428,2,2,0.0,0,121.5,0,0,1,166,Groups,Non Refund,0,Resort Hotel,-0.6292931141763091,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+11427,2,2,0.0,0,121.5,0,0,1,166,Groups,Non Refund,0,Resort Hotel,-0.6292931141763091,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+52938,1,1,0.0,0,170.0,0,0,1,21,Groups,Non Refund,3,City Hotel,-0.6292722153915238,"group non-refund, prior cancellation",Last-minute business travellers
+52937,1,1,0.0,0,170.0,0,0,1,21,Groups,Non Refund,3,City Hotel,-0.6292722153915238,"group non-refund, prior cancellation",Last-minute business travellers
+52333,2,2,0.0,0,101.5,0,0,1,336,Offline TA/TO,Non Refund,0,City Hotel,-0.6290160735512914,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52334,2,2,0.0,0,101.5,0,0,1,364,Offline TA/TO,Non Refund,0,City Hotel,-0.6290160735512914,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+53612,2,2,0.5,0,62.0,0,0,1,8,Groups,Non Refund,4,City Hotel,-0.6290081884395108,"group non-refund, prior cancellation",Weekend city getaways
+14827,2,2,0.0,0,50.0,0,0,1,86,Groups,Non Refund,0,Resort Hotel,-0.6289637273149192,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+55289,5,2,0.0,0,96.0,0,0,1,82,Groups,Non Refund,0,City Hotel,-0.6289005606412826,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+11417,1,1,0.0,0,48.0,0,1,1,3,Corporate,No Deposit,3,Resort Hotel,-0.6288678787414997,"prior cancellation, repeat guest",Last-minute business travellers
+52220,3,2,0.3333333333333333,0,60.0,0,0,1,153,Groups,Non Refund,0,City Hotel,-0.6288664137721951,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+55258,1,2,0.0,0,85.0,0,0,1,86,Groups,Non Refund,0,City Hotel,-0.6286317957179696,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+55260,1,2,0.0,0,85.0,0,0,1,85,Groups,Non Refund,0,City Hotel,-0.6286317957179696,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+11502,8,3,0.25,3,173.21,0,0,1,155,Offline TA/TO,No Deposit,1,Resort Hotel,-0.6285950641743838,prior cancellation,High-touch online leisure couples
+54693,1,1,0.0,0,91.0,0,1,1,361,Online TA,No Deposit,0,City Hotel,-0.628587823776375,"prior cancellation, very long lead time, repeat guest",Early-booked long-stay holidaymakers
+52933,5,1,0.4,0,170.0,0,1,1,3,Groups,No Deposit,3,City Hotel,-0.6283775662742457,"prior cancellation, repeat guest",Last-minute business travellers
+33932,2,5,1.0,0,153.0,1,0,0,0,Online TA,No Deposit,2,City Hotel,-0.6283535311536346,other,Premium families
+11370,4,1,0.5,4,29.0,0,1,1,241,Direct,No Deposit,1,Resort Hotel,-0.6282680214568773,"prior cancellation, repeat guest",High-touch online leisure couples
+54190,5,4,0.0,0,153.0,1,0,1,87,Online TA,No Deposit,2,City Hotel,-0.6281523062102936,prior cancellation,Premium families
+52332,2,2,0.0,0,101.5,0,0,1,301,Offline TA/TO,Non Refund,0,City Hotel,-0.6279017911682829,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+13686,4,4,0.5,3,187.6,1,1,0,24,Corporate,No Deposit,2,Resort Hotel,-0.6278449892053554,repeat guest,Premium families
+14907,1,1,1.0,0,61.0,0,1,0,0,Offline TA/TO,No Deposit,4,Resort Hotel,-0.6277174242743596,repeat guest,Weekend city getaways
+14813,3,2,0.3333333333333333,0,79.0,0,0,1,92,Groups,Non Refund,0,Resort Hotel,-0.6274700429035859,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+31710,3,4,0.0,2,198.0,1,0,0,160,Direct,No Deposit,2,Resort Hotel,-0.6273443422823617,other,Premium families
+53557,1,1,0.0,0,65.0,0,1,1,1,Corporate,No Deposit,3,City Hotel,-0.6273314089999332,"prior cancellation, repeat guest",Last-minute business travellers
+33170,7,3,0.2857142857142857,3,184.54,1,0,0,215,Direct,No Deposit,1,Resort Hotel,-0.627170324610107,other,High-touch online leisure couples
+55623,4,2,0.0,0,100.0,0,0,1,130,Groups,Non Refund,0,City Hotel,-0.6271668000593932,"group non-refund, prior cancellation",Early-booked long-stay holidaymakers
+1435,9,3,0.2222222222222222,3,166.0,1,0,0,52,Direct,No Deposit,1,Resort Hotel,-0.6270761756839935,other,High-touch online leisure couples
+53690,3,4,0.6666666666666666,1,169.2,1,0,1,56,Online TA,No Deposit,2,City Hotel,-0.6269108835088096,prior cancellation,Premium families
+61558,1,1,1.0,2,45.0,0,1,1,0,Offline TA/TO,No Deposit,4,City Hotel,-0.6267769534719214,"prior cancellation, repeat guest",Weekend city getaways
+24512,2,2,0.0,5,63.0,0,1,0,24,Direct,No Deposit,1,Resort Hotel,-0.6266523607136874,repeat guest,High-touch online leisure couples
+20516,6,4,0.16666666666666666,3,104.0,1,0,0,182,Direct,No Deposit,1,Resort Hotel,-0.6264537920602683,other,High-touch online leisure couples
+33483,14,3,0.2857142857142857,3,87.75,1,0,0,379,Offline TA/TO,No Deposit,1,Resort Hotel,-0.626448930853774,"very long stay, very long lead time",High-touch online leisure couples
+11511,11,2,0.2727272727272727,4,112.5,0,1,1,128,Direct,No Deposit,1,Resort Hotel,-0.6264063388171183,"prior cancellation, very long stay, repeat guest",High-touch online leisure couples
+52716,2,2,0.5,2,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6260441435194243,"prior cancellation, repeat guest",Last-minute business travellers
+11607,2,2,0.0,3,0.0,0,1,0,31,Complementary,No Deposit,1,Resort Hotel,-0.6260130399243039,repeat guest,High-touch online leisure couples
+26550,1,1,1.0,0,76.0,0,1,1,7,Online TA,No Deposit,4,Resort Hotel,-0.6258179529129712,"prior cancellation, repeat guest",Weekend city getaways
+56798,2,4,0.5,2,166.0,1,0,0,2,Direct,No Deposit,2,City Hotel,-0.6255208616215453,other,Premium families
+23810,1,2,1.0,1,66.0,0,1,0,1,Direct,No Deposit,4,Resort Hotel,-0.6255027700926027,repeat guest,Weekend city getaways
+32849,10,4,0.3,1,264.6,1,0,0,273,Direct,No Deposit,2,Resort Hotel,-0.6251888227983563,very long stay,Premium families
+11517,10,2,0.4,4,184.0,0,1,1,142,Direct,No Deposit,1,Resort Hotel,-0.625161464032483,"prior cancellation, very long stay, repeat guest",High-touch online leisure couples
+11396,7,3,0.2857142857142857,2,119.7,1,0,1,177,Offline TA/TO,No Deposit,1,Resort Hotel,-0.6251288071667283,prior cancellation,High-touch online leisure couples
+18548,1,2,1.0,0,85.0,0,1,0,0,Direct,No Deposit,4,Resort Hotel,-0.6251278725574585,repeat guest,Weekend city getaways
+52102,2,2,0.0,0,62.0,0,1,1,258,Groups,No Deposit,0,City Hotel,-0.6250531458417332,"prior cancellation, repeat guest",Early-booked long-stay holidaymakers
+54044,3,1,0.3333333333333333,1,0.0,0,1,1,2,Complementary,No Deposit,3,City Hotel,-0.6245273832169326,"prior cancellation, repeat guest",Last-minute business travellers
+20335,9,2,0.2222222222222222,0,151.56,0,1,0,211,Direct,No Deposit,0,Resort Hotel,-0.624074051817892,repeat guest,Early-booked long-stay holidaymakers
+53614,2,3,0.5,1,145.0,0,0,1,2,Offline TA/TO,No Deposit,4,City Hotel,-0.6239083896224129,prior cancellation,Weekend city getaways
+19251,1,3,1.0,0,99.0,0,0,0,9,Groups,Refundable,4,Resort Hotel,-0.6236714020367198,other,Weekend city getaways
+56100,2,3,0.0,2,83.0,1,1,1,2,Corporate,No Deposit,3,City Hotel,-0.6236154968994523,"prior cancellation, repeat guest",Last-minute business travellers
+33017,3,4,0.3333333333333333,4,310.0,1,0,0,33,Online TA,No Deposit,2,Resort Hotel,-0.6234537884684347,very high price,Premium families
+52214,1,1,0.0,0,55.0,0,0,1,335,Offline TA/TO,Non Refund,0,City Hotel,-0.6234072151124781,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52710,2,1,0.5,1,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6233065757025903,"prior cancellation, repeat guest",Last-minute business travellers
+11397,4,1,0.25,0,60.0,0,1,0,169,Groups,Refundable,0,Resort Hotel,-0.6232372669728199,repeat guest,Early-booked long-stay holidaymakers
+11897,14,2,0.2857142857142857,2,110.5,0,0,1,239,Offline TA/TO,No Deposit,0,Resort Hotel,-0.6229972022704209,"prior cancellation, very long stay",Early-booked long-stay holidaymakers
+55621,3,3,0.0,2,152.2,0,0,1,61,Offline TA/TO,No Deposit,1,City Hotel,-0.6226551903189795,prior cancellation,High-touch online leisure couples
+15043,1,1,1.0,0,75.0,0,1,0,3,Corporate,No Deposit,4,Resort Hotel,-0.6225753278367835,repeat guest,Weekend city getaways
+58198,1,1,0.0,1,65.0,0,0,0,3,Groups,Non Refund,3,City Hotel,-0.622550722869454,group non-refund,Last-minute business travellers
+2402,23,1,0.30434782608695654,0,36.0,0,0,0,114,Groups,Non Refund,0,Resort Hotel,-0.6224759077263395,"group non-refund, very long stay",Early-booked long-stay holidaymakers
+84183,2,3,0.5,3,0.0,1,0,0,14,Direct,No Deposit,1,City Hotel,-0.6221526340921631,zero price (not complementary),High-touch online leisure couples
+54097,1,2,0.0,0,290.0,0,1,0,0,Offline TA/TO,No Deposit,2,City Hotel,-0.6220637036412671,repeat guest,Premium families
+33328,1,3,0.0,2,204.0,1,0,0,29,Offline TA/TO,No Deposit,2,Resort Hotel,-0.6218626978007833,other,Premium families
+33421,3,4,0.0,2,200.0,1,0,0,2,Direct,No Deposit,2,Resort Hotel,-0.6214060871672613,other,Premium families
+51237,13,3,0.3076923076923077,3,112.0,1,0,0,84,Direct,No Deposit,1,City Hotel,-0.6213252626797858,very long stay,High-touch online leisure couples
+11158,3,1,0.3333333333333333,0,34.4,0,0,1,0,Offline TA/TO,No Deposit,3,Resort Hotel,-0.6212728322221484,prior cancellation,Last-minute business travellers
+35664,1,1,1.0,0,170.0,0,0,0,89,Groups,Non Refund,4,City Hotel,-0.6208036045584103,group non-refund,Weekend city getaways
+35667,1,1,1.0,0,170.0,0,0,0,90,Groups,Non Refund,4,City Hotel,-0.6208036045584103,group non-refund,Weekend city getaways
+34430,1,3,1.0,3,90.0,1,0,0,3,Online TA,No Deposit,4,City Hotel,-0.6207295528777991,other,Weekend city getaways
+22986,9,2,0.3333333333333333,3,125.5,0,1,0,168,Direct,No Deposit,1,Resort Hotel,-0.6206129971142738,repeat guest,High-touch online leisure couples
+54605,22,2,0.2727272727272727,0,91.09,0,1,0,0,Online TA,No Deposit,0,City Hotel,-0.6205834779351657,"very long stay, repeat guest",Early-booked long-stay holidaymakers
+11510,10,2,0.2,4,112.5,0,1,1,127,Direct,No Deposit,1,Resort Hotel,-0.6204476964501078,"prior cancellation, very long stay, repeat guest",High-touch online leisure couples
+26715,1,2,1.0,2,45.0,0,1,0,0,Direct,No Deposit,4,Resort Hotel,-0.6202455530996228,repeat guest,Weekend city getaways
+65601,2,2,0.0,2,0.0,0,1,1,1,Complementary,No Deposit,3,City Hotel,-0.6201410914167472,"prior cancellation, repeat guest",Last-minute business travellers
+52213,1,1,0.0,0,75.0,0,0,1,335,Offline TA/TO,Non Refund,0,City Hotel,-0.6200387656066803,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+3666,2,1,0.0,0,60.0,0,0,0,0,Groups,Non Refund,3,Resort Hotel,-0.6199274109213142,group non-refund,Last-minute business travellers
+32344,4,3,0.25,3,245.0,1,0,0,0,Online TA,No Deposit,2,Resort Hotel,-0.6199025369518715,other,Premium families
+55243,3,4,0.3333333333333333,1,193.67,1,0,1,136,Online TA,No Deposit,2,City Hotel,-0.6198948802718348,prior cancellation,Premium families
+19270,1,2,1.0,0,76.0,0,0,0,9,Groups,Refundable,4,Resort Hotel,-0.6198914788110579,other,Weekend city getaways
+54189,5,4,0.2,1,159.3,1,0,1,72,Online TA,No Deposit,2,City Hotel,-0.6198209416032668,prior cancellation,Premium families
+53752,3,4,0.3333333333333333,1,159.3,1,0,1,32,Online TA,No Deposit,2,City Hotel,-0.6196303808674932,prior cancellation,Premium families
+21368,1,4,1.0,0,231.0,1,1,0,0,Direct,No Deposit,2,Resort Hotel,-0.6196298424107749,repeat guest,Premium families
+55318,2,1,0.0,0,0.0,0,1,1,6,Offline TA/TO,No Deposit,3,City Hotel,-0.6195681788252808,"prior cancellation, zero price (not complementary), repeat guest",Last-minute business travellers
+53309,2,1,0.0,0,100.0,0,1,1,1,Offline TA/TO,No Deposit,3,City Hotel,-0.6194817500091993,"prior cancellation, repeat guest",Last-minute business travellers
+84699,1,3,0.0,4,95.0,1,1,0,3,Corporate,No Deposit,1,City Hotel,-0.6194046121919414,repeat guest,High-touch online leisure couples
+314,14,12,0.2857142857142857,1,133.16,1,0,0,55,Offline TA/TO,No Deposit,2,Resort Hotel,-0.6193667926084538,"very long stay, large party",Premium families
+52893,3,4,0.3333333333333333,0,165.0,1,0,1,30,Online TA,No Deposit,2,City Hotel,-0.6190850436014119,prior cancellation,Premium families
+55114,1,2,0.0,0,12.0,0,1,1,2,Groups,No Deposit,3,City Hotel,-0.619020928683212,"prior cancellation, repeat guest",Last-minute business travellers
+54596,5,2,0.2,1,117.0,0,1,1,54,Online TA,No Deposit,1,City Hotel,-0.6190025343523359,"prior cancellation, repeat guest",High-touch online leisure couples
+65600,2,1,0.0,2,0.0,0,1,1,1,Complementary,No Deposit,3,City Hotel,-0.6189388755817924,"prior cancellation, repeat guest",Last-minute business travellers
+21926,14,3,0.2857142857142857,3,251.43,0,1,0,250,Direct,No Deposit,2,Resort Hotel,-0.6188952340993343,"very long stay, repeat guest",Premium families
+65599,1,1,0.0,2,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6188930484129489,"prior cancellation, repeat guest",Last-minute business travellers
+65597,1,1,0.0,2,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6188930484129489,"prior cancellation, repeat guest",Last-minute business travellers
+52447,4,1,0.0,0,65.0,0,1,1,13,Corporate,No Deposit,3,City Hotel,-0.6188746562652528,"prior cancellation, repeat guest",Last-minute business travellers
+75882,1,1,0.0,1,0.0,0,1,1,26,Complementary,No Deposit,3,City Hotel,-0.6188071541750245,"prior cancellation, repeat guest",Last-minute business travellers
+19274,1,2,1.0,0,70.0,0,0,0,9,Groups,Refundable,4,Resort Hotel,-0.6187753817857836,other,Weekend city getaways
+19267,1,2,1.0,0,70.0,0,0,0,9,Groups,Refundable,4,Resort Hotel,-0.6187753817857836,other,Weekend city getaways
+18013,2,1,0.5,0,54.5,0,0,0,4,Groups,Non Refund,4,Resort Hotel,-0.6187237743852326,group non-refund,Weekend city getaways
+8566,7,3,0.2857142857142857,0,10.0,1,0,0,162,Groups,Refundable,0,Resort Hotel,-0.6186584920537875,other,Early-booked long-stay holidaymakers
+52709,1,2,0.0,1,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6186285037663145,"prior cancellation, repeat guest",Last-minute business travellers
+52707,1,2,0.0,1,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6186285037663145,"prior cancellation, repeat guest",Last-minute business travellers
+52705,1,2,0.0,1,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6186285037663145,"prior cancellation, repeat guest",Last-minute business travellers
+52703,1,2,0.0,1,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6186285037663145,"prior cancellation, repeat guest",Last-minute business travellers
+52702,1,2,0.0,1,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6186285037663145,"prior cancellation, repeat guest",Last-minute business travellers
+52699,1,2,0.0,1,0.0,0,1,1,1,Complementary,No Deposit,3,City Hotel,-0.6182158004032158,"prior cancellation, repeat guest",Last-minute business travellers
+52708,2,1,0.0,1,0.0,0,1,1,1,Complementary,No Deposit,3,City Hotel,-0.6181301960242177,"prior cancellation, repeat guest",Last-minute business travellers
+19233,1,1,1.0,0,70.0,0,0,0,9,Groups,Refundable,4,Resort Hotel,-0.618128506192567,other,Weekend city getaways
+52704,1,1,0.0,1,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6180844287312297,"prior cancellation, repeat guest",Last-minute business travellers
+52711,1,1,0.0,1,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6180844287312297,"prior cancellation, repeat guest",Last-minute business travellers
+52713,1,1,0.0,1,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6180844287312297,"prior cancellation, repeat guest",Last-minute business travellers
+52714,1,1,0.0,1,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6180844287312297,"prior cancellation, repeat guest",Last-minute business travellers
+65608,1,1,0.0,1,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6180844287312297,"prior cancellation, repeat guest",Last-minute business travellers
+52706,1,1,0.0,1,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6180844287312297,"prior cancellation, repeat guest",Last-minute business travellers
+54759,2,1,0.0,0,80.0,0,0,1,333,Offline TA/TO,Non Refund,0,City Hotel,-0.618033443952605,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+14137,2,3,1.0,0,86.0,1,1,0,82,Groups,No Deposit,4,Resort Hotel,-0.6179152001169592,repeat guest,Weekend city getaways
+65602,1,1,0.0,2,0.0,0,1,1,4,Complementary,No Deposit,3,City Hotel,-0.617796698913817,"prior cancellation, repeat guest",Last-minute business travellers
+52832,2,2,1.0,0,12.0,0,1,1,191,Groups,No Deposit,4,City Hotel,-0.6177487048715063,"prior cancellation, repeat guest",Weekend city getaways
+52712,1,1,0.0,1,0.0,0,1,1,1,Complementary,No Deposit,3,City Hotel,-0.6176656591756587,"prior cancellation, repeat guest",Last-minute business travellers
+11300,7,2,0.2857142857142857,0,90.95,0,1,1,202,Offline TA/TO,No Deposit,0,Resort Hotel,-0.6176640250411368,"prior cancellation, repeat guest",Early-booked long-stay holidaymakers
+14570,1,1,1.0,0,60.0,0,1,0,5,Offline TA/TO,No Deposit,4,Resort Hotel,-0.6176129700289764,repeat guest,Weekend city getaways
+54217,3,1,0.0,0,75.0,0,0,1,444,Offline TA/TO,Non Refund,0,City Hotel,-0.6175731471304697,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+54037,1,2,0.0,2,0.0,0,1,1,4,Complementary,No Deposit,3,City Hotel,-0.6175678503450084,"prior cancellation, repeat guest",Last-minute business travellers
+75253,1,1,0.0,2,0.0,0,1,1,2,Complementary,No Deposit,3,City Hotel,-0.6175255090200286,"prior cancellation, repeat guest",Last-minute business travellers
+53522,1,1,0.0,0,67.0,0,1,1,6,Corporate,No Deposit,3,City Hotel,-0.6175241966131539,"prior cancellation, repeat guest",Last-minute business travellers
+58101,2,1,0.5,0,106.0,0,0,0,87,Corporate,Non Refund,0,City Hotel,-0.6174108927153333,other,Early-booked long-stay holidaymakers
+52184,5,1,0.4,0,80.0,0,0,1,329,Offline TA/TO,Non Refund,0,City Hotel,-0.6172773746813309,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+58133,1,2,1.0,0,135.0,0,1,0,0,Corporate,No Deposit,4,City Hotel,-0.6171173764884614,repeat guest,Weekend city getaways
+61091,2,1,0.0,4,89.0,0,1,1,50,Corporate,No Deposit,1,City Hotel,-0.6170461624825543,"prior cancellation, repeat guest",High-touch online leisure couples
+54487,1,1,0.0,0,65.0,0,1,1,75,Corporate,No Deposit,3,City Hotel,-0.61699492801275,"prior cancellation, repeat guest",Last-minute business travellers
+56127,2,2,1.0,0,121.0,0,0,1,177,Offline TA/TO,Non Refund,4,City Hotel,-0.6169443379202978,prior cancellation,Weekend city getaways
+13525,1,1,1.0,0,13.0,0,1,0,0,Corporate,No Deposit,4,Resort Hotel,-0.6169249117810974,repeat guest,Weekend city getaways
+52944,1,2,1.0,0,72.0,0,1,1,12,Offline TA/TO,No Deposit,4,City Hotel,-0.6169082063136286,"prior cancellation, repeat guest",Weekend city getaways
+61081,1,1,1.0,2,95.0,0,1,1,0,Corporate,No Deposit,4,City Hotel,-0.6166472631842956,"prior cancellation, repeat guest",Weekend city getaways
+52700,1,1,0.0,0,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6165732950749927,"prior cancellation, repeat guest",Last-minute business travellers
+54039,1,1,0.0,0,0.0,0,1,1,0,Complementary,No Deposit,3,City Hotel,-0.6165732950749927,"prior cancellation, repeat guest",Last-minute business travellers
+8570,7,4,0.2857142857142857,0,99.0,1,0,0,162,Groups,Refundable,2,Resort Hotel,-0.6164923152431159,other,Premium families
+34847,3,4,0.6666666666666666,3,165.0,1,0,0,16,Online TA,No Deposit,2,City Hotel,-0.6163496528879223,other,Premium families
+54458,1,3,0.0,2,75.0,1,1,1,1,Direct,No Deposit,3,City Hotel,-0.6163289072355762,"prior cancellation, repeat guest",Last-minute business travellers
+55782,3,3,0.6666666666666666,0,125.0,0,0,1,205,Offline TA/TO,Non Refund,0,City Hotel,-0.6163090150234424,prior cancellation,Early-booked long-stay holidaymakers
+65598,2,1,0.0,2,0.0,0,1,1,49,Complementary,No Deposit,1,City Hotel,-0.6158623891655324,"prior cancellation, repeat guest",High-touch online leisure couples
+11614,1,4,1.0,0,153.0,1,0,0,0,Online TA,No Deposit,4,Resort Hotel,-0.6158348889197701,other,Weekend city getaways
+66948,3,1,0.0,1,0.0,0,1,1,6,Complementary,No Deposit,3,City Hotel,-0.6157873244354896,"prior cancellation, repeat guest",Last-minute business travellers
+54047,1,1,0.0,1,0.0,0,1,1,5,Complementary,No Deposit,3,City Hotel,-0.6157271427139739,"prior cancellation, repeat guest",Last-minute business travellers
+52701,1,2,0.0,1,0.0,0,1,1,4,Complementary,No Deposit,3,City Hotel,-0.6157136446026605,"prior cancellation, repeat guest",Last-minute business travellers
+52415,1,1,0.0,1,0.0,0,1,0,2,Complementary,No Deposit,3,City Hotel,-0.6156693632083119,repeat guest,Last-minute business travellers
+56826,1,1,0.0,0,70.0,0,0,0,0,Corporate,Non Refund,3,City Hotel,-0.615587213019225,other,Last-minute business travellers
+26716,1,2,0.0,0,36.0,0,0,0,2,Groups,Non Refund,3,Resort Hotel,-0.6155489245095299,group non-refund,Last-minute business travellers
+21046,1,2,0.0,3,119.7,0,1,1,1,Corporate,No Deposit,1,Resort Hotel,-0.6153884276934332,"prior cancellation, repeat guest",High-touch online leisure couples
+15470,4,1,0.25,1,34.4,0,1,0,0,Offline TA/TO,No Deposit,3,Resort Hotel,-0.6152974716639918,repeat guest,Last-minute business travellers
+61561,1,1,0.0,3,65.0,0,1,1,0,Offline TA/TO,No Deposit,3,City Hotel,-0.6151181576821054,"prior cancellation, repeat guest",Last-minute business travellers
+52865,2,3,1.0,2,190.19,0,0,1,11,Online TA,No Deposit,4,City Hotel,-0.6150735903707605,prior cancellation,Weekend city getaways
+12574,7,3,0.2857142857142857,3,153.0,1,0,0,12,Direct,No Deposit,1,Resort Hotel,-0.6149376842038023,other,High-touch online leisure couples
+26717,1,2,0.0,0,36.0,0,0,0,3,Groups,Non Refund,3,Resort Hotel,-0.6148183002688218,group non-refund,Last-minute business travellers
+75881,1,1,0.0,1,0.0,0,1,1,14,Complementary,No Deposit,3,City Hotel,-0.6147249644753181,"prior cancellation, repeat guest",Last-minute business travellers
+21516,7,2,0.2857142857142857,1,179.4,0,1,0,214,Direct,No Deposit,0,Resort Hotel,-0.6147224160785023,repeat guest,Early-booked long-stay holidaymakers
+11527,4,1,0.25,0,35.0,0,1,0,6,Corporate,No Deposit,3,Resort Hotel,-0.6146899371053034,repeat guest,Last-minute business travellers
+57562,1,5,1.0,3,226.0,1,0,0,4,Direct,No Deposit,2,City Hotel,-0.6144654518884473,other,Premium families
+25619,2,1,0.0,3,75.0,0,1,0,2,Direct,No Deposit,3,Resort Hotel,-0.6143750635258128,repeat guest,Last-minute business travellers
+53376,1,1,0.0,0,145.0,0,0,0,1,Direct,Non Refund,3,City Hotel,-0.6143569321273158,other,Last-minute business travellers
+35269,4,4,0.25,4,174.0,1,0,0,13,Online TA,No Deposit,1,City Hotel,-0.6141882085943267,other,High-touch online leisure couples
+2021,2,55,1.0,0,0.0,0,0,0,338,Direct,No Deposit,2,Resort Hotel,-0.6140861007481088,"zero price (not complementary), very long lead time, large party",Premium families
+56260,2,1,0.0,1,0.0,0,1,1,13,Complementary,No Deposit,3,City Hotel,-0.6140588541436306,"prior cancellation, repeat guest",Last-minute business travellers
+28859,4,3,0.5,4,85.5,1,0,0,61,Offline TA/TO,No Deposit,1,Resort Hotel,-0.6140221905326915,other,High-touch online leisure couples
+18015,2,1,0.5,0,54.5,0,0,0,13,Groups,Non Refund,4,Resort Hotel,-0.613932307780041,group non-refund,Weekend city getaways
+7358,1,1,0.0,0,32.0,0,0,0,17,Groups,Non Refund,3,Resort Hotel,-0.6139247833820796,group non-refund,Last-minute business travellers
+55491,4,1,0.25,3,79.0,0,1,1,7,Corporate,No Deposit,1,City Hotel,-0.6138758679502401,"prior cancellation, repeat guest",High-touch online leisure couples
+52724,1,2,0.0,0,152.0,0,1,0,0,Corporate,No Deposit,3,City Hotel,-0.6138327607437954,repeat guest,Last-minute business travellers
+30750,7,3,0.2857142857142857,3,99.24,1,0,0,275,Direct,No Deposit,1,Resort Hotel,-0.6136959648606838,other,High-touch online leisure couples
+4403,5,1,0.4,0,6.0,0,0,0,225,Groups,Non Refund,0,Resort Hotel,-0.613684943667054,group non-refund,Early-booked long-stay holidaymakers
+55562,1,3,1.0,1,0.0,1,1,0,14,Complementary,No Deposit,4,City Hotel,-0.6135962633469408,repeat guest,Weekend city getaways
+59502,1,1,0.0,0,0.0,0,1,1,12,Complementary,No Deposit,3,City Hotel,-0.6135628871521366,"prior cancellation, repeat guest",Last-minute business travellers
+12686,10,1,0.3,1,49.3,0,0,1,200,Offline TA/TO,No Deposit,0,Resort Hotel,-0.6131841138681173,"prior cancellation, very long stay",Early-booked long-stay holidaymakers
+55474,2,1,0.0,0,0.0,0,1,1,11,Complementary,No Deposit,3,City Hotel,-0.6130623967150024,"prior cancellation, repeat guest",Last-minute business travellers
+3359,21,2,0.2857142857142857,0,82.0,0,0,0,162,Groups,Non Refund,0,Resort Hotel,-0.6130468364925953,"group non-refund, very long stay",Early-booked long-stay holidaymakers
+54505,7,4,0.2857142857142857,3,189.49,1,0,0,16,Online TA,No Deposit,2,City Hotel,-0.6130256257760012,other,Premium families
+18354,7,2,0.2857142857142857,1,0.0,0,1,0,140,Groups,No Deposit,0,Resort Hotel,-0.6130227670143303,"zero price (not complementary), repeat guest",Early-booked long-stay holidaymakers
+11357,7,2,0.2857142857142857,0,55.68,0,1,1,93,Offline TA/TO,No Deposit,0,Resort Hotel,-0.6130105687658759,"prior cancellation, repeat guest",Early-booked long-stay holidaymakers
+25109,2,1,0.5,1,39.0,0,1,0,2,Direct,No Deposit,3,Resort Hotel,-0.6128461321640891,repeat guest,Last-minute business travellers
+54794,1,1,1.0,2,65.0,0,1,1,3,Corporate,No Deposit,4,City Hotel,-0.6127902056912029,"prior cancellation, repeat guest",Weekend city getaways
+34134,3,4,0.3333333333333333,3,162.0,1,0,0,4,Online TA,No Deposit,2,City Hotel,-0.6127902040084198,other,Premium families
+54363,2,1,0.0,0,95.0,0,0,1,16,Corporate,Non Refund,3,City Hotel,-0.6126516113601976,prior cancellation,Last-minute business travellers
+55665,3,1,0.0,0,110.0,0,0,1,178,Offline TA/TO,Non Refund,0,City Hotel,-0.6123984825943537,prior cancellation,Early-booked long-stay holidaymakers
+52715,1,2,0.0,1,0.0,0,1,1,9,Complementary,No Deposit,3,City Hotel,-0.6122163944576315,"prior cancellation, repeat guest",Last-minute business travellers
+61556,1,1,0.0,3,65.0,0,1,1,1,Offline TA/TO,No Deposit,3,City Hotel,-0.6121269857843898,"prior cancellation, repeat guest",Last-minute business travellers
+54270,1,4,0.0,3,224.0,1,0,0,24,Online TA,No Deposit,2,City Hotel,-0.6119385432320489,other,Premium families
+15882,3,1,0.3333333333333333,0,77.0,0,1,0,0,Corporate,No Deposit,3,Resort Hotel,-0.6119091779185946,repeat guest,Last-minute business travellers
+44446,2,2,0.5,0,147.0,0,0,0,215,Groups,Non Refund,0,City Hotel,-0.6118351328885819,group non-refund,Early-booked long-stay holidaymakers
+63859,1,5,1.0,3,267.0,1,0,0,11,Direct,No Deposit,2,City Hotel,-0.6115956808023986,other,Premium families
+66713,6,3,0.16666666666666666,3,53.4,1,0,0,120,Direct,No Deposit,1,City Hotel,-0.611511329337353,other,High-touch online leisure couples
+11426,8,2,0.25,1,0.0,0,1,0,252,Complementary,No Deposit,0,Resort Hotel,-0.6114789562033943,repeat guest,Early-booked long-stay holidaymakers
+62757,1,3,1.0,4,143.1,1,0,0,120,Online TA,No Deposit,1,City Hotel,-0.6113836442207393,other,High-touch online leisure couples
+82057,2,2,1.0,4,99.0,0,0,0,121,Direct,No Deposit,1,City Hotel,-0.6113399557701957,other,High-touch online leisure couples
+53650,3,4,0.0,2,196.0,1,0,0,0,Online TA,No Deposit,2,City Hotel,-0.6112678917378469,other,Premium families
+19292,5,4,0.2,0,0.0,1,0,0,5,Corporate,No Deposit,0,Resort Hotel,-0.6112482298446438,zero price (not complementary),Early-booked long-stay holidaymakers
+65335,5,1,0.2,0,106.0,0,0,0,150,Corporate,Non Refund,0,City Hotel,-0.6111140449769719,other,Early-booked long-stay holidaymakers
+2662,4,3,0.0,2,63.0,1,0,0,37,Corporate,No Deposit,1,Resort Hotel,-0.6109859399851125,other,High-touch online leisure couples
+54599,2,1,0.0,0,90.0,0,0,1,34,Offline TA/TO,Non Refund,3,City Hotel,-0.6109619530596496,prior cancellation,Last-minute business travellers
+45007,3,1,0.3333333333333333,0,106.0,0,0,0,297,Corporate,Non Refund,0,City Hotel,-0.610870648554399,other,Early-booked long-stay holidaymakers
+44913,3,1,0.3333333333333333,0,106.0,0,0,0,290,Corporate,Non Refund,0,City Hotel,-0.610870648554399,other,Early-booked long-stay holidaymakers
+44739,3,1,0.3333333333333333,0,106.0,0,0,0,283,Corporate,Non Refund,0,City Hotel,-0.610870648554399,other,Early-booked long-stay holidaymakers
+44584,3,1,0.3333333333333333,0,106.0,0,0,0,276,Corporate,Non Refund,0,City Hotel,-0.610870648554399,other,Early-booked long-stay holidaymakers
+55558,1,4,0.0,4,0.0,0,1,0,4,Complementary,No Deposit,1,City Hotel,-0.6108532190271453,repeat guest,High-touch online leisure couples
+54325,3,2,0.0,0,111.0,0,1,1,1,Groups,No Deposit,3,City Hotel,-0.6106028617956683,"prior cancellation, repeat guest",Last-minute business travellers
+73254,1,3,1.0,2,65.0,0,0,0,44,Groups,No Deposit,4,City Hotel,-0.6105647581410977,other,Weekend city getaways
+58823,1,2,0.0,2,6.0,1,0,0,130,Complementary,No Deposit,1,City Hotel,-0.6105489028620369,other,High-touch online leisure couples
+22095,6,4,0.3333333333333333,2,271.0,1,1,0,9,Direct,No Deposit,2,Resort Hotel,-0.6105467428296227,repeat guest,Premium families
+44462,1,1,0.0,0,137.0,0,0,0,216,Corporate,Non Refund,0,City Hotel,-0.6105205724705528,other,Early-booked long-stay holidaymakers
+71801,2,4,0.0,3,100.0,1,1,0,6,Direct,No Deposit,1,City Hotel,-0.6104670584448402,repeat guest,High-touch online leisure couples
+44268,3,1,0.3333333333333333,0,106.0,0,0,0,262,Corporate,Non Refund,0,City Hotel,-0.6104574816206159,other,Early-booked long-stay holidaymakers
+44451,3,1,0.3333333333333333,0,106.0,0,0,0,269,Corporate,Non Refund,0,City Hotel,-0.6104574816206159,other,Early-booked long-stay holidaymakers
+15311,1,3,1.0,2,48.0,1,0,0,0,Online TA,No Deposit,4,Resort Hotel,-0.6104414273778261,other,Weekend city getaways
+14235,1,1,1.0,0,42.0,0,1,0,0,Corporate,No Deposit,4,Resort Hotel,-0.6102849200590047,repeat guest,Weekend city getaways
+14243,1,1,1.0,0,42.0,0,1,0,0,Corporate,No Deposit,4,Resort Hotel,-0.6102849200590047,repeat guest,Weekend city getaways
+54157,1,1,0.0,0,0.0,0,1,0,2,Complementary,No Deposit,3,City Hotel,-0.6102653965246673,repeat guest,Last-minute business travellers
+52998,1,1,0.0,0,0.0,0,1,0,2,Complementary,No Deposit,3,City Hotel,-0.6102653965246673,repeat guest,Last-minute business travellers
+43602,1,1,1.0,0,115.0,0,0,0,67,Groups,Non Refund,4,City Hotel,-0.6102023441986502,group non-refund,Weekend city getaways
+15068,3,2,0.3333333333333333,3,60.87,0,1,0,297,Direct,No Deposit,1,Resort Hotel,-0.6101545391611615,repeat guest,High-touch online leisure couples
+11866,10,3,0.4,2,182.2,1,0,0,136,Direct,No Deposit,2,Resort Hotel,-0.6101325617430163,very long stay,Premium families
+11867,10,3,0.4,2,182.2,1,0,0,136,Direct,No Deposit,2,Resort Hotel,-0.6101325617430163,very long stay,Premium families
+52426,2,2,0.0,0,0.0,0,1,1,11,Complementary,No Deposit,3,City Hotel,-0.6100426952731857,"prior cancellation, repeat guest",Last-minute business travellers
+66976,4,1,0.25,0,106.0,0,0,0,178,Corporate,Non Refund,0,City Hotel,-0.6100406811615182,other,Early-booked long-stay holidaymakers
+74628,3,3,0.0,3,152.46,0,1,0,1,Online TA,No Deposit,1,City Hotel,-0.6100076999320944,repeat guest,High-touch online leisure couples
+11540,7,2,0.2857142857142857,0,54.99,0,0,1,267,Offline TA/TO,Non Refund,0,Resort Hotel,-0.6099844522592541,prior cancellation,Early-booked long-stay holidaymakers
+11539,7,2,0.2857142857142857,0,54.99,0,0,1,260,Offline TA/TO,Non Refund,0,Resort Hotel,-0.6099844522592541,prior cancellation,Early-booked long-stay holidaymakers
+11538,7,2,0.2857142857142857,0,58.95,0,0,1,253,Offline TA/TO,Non Refund,0,Resort Hotel,-0.6099844522592541,prior cancellation,Early-booked long-stay holidaymakers
+58098,3,1,0.3333333333333333,0,106.0,0,0,0,73,Corporate,Non Refund,0,City Hotel,-0.6099211679470693,other,Early-booked long-stay holidaymakers
+55496,2,1,0.5,3,80.0,0,1,1,17,Corporate,No Deposit,1,City Hotel,-0.6098010561851795,"prior cancellation, repeat guest",High-touch online leisure couples
+5595,14,3,0.2857142857142857,1,217.14,1,0,0,85,Direct,No Deposit,2,Resort Hotel,-0.6097599050882285,very long stay,Premium families
+54758,2,2,0.0,0,90.0,0,0,1,333,Offline TA/TO,Non Refund,0,City Hotel,-0.6097169437700014,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+26346,1,3,1.0,0,0.0,1,0,0,5,Offline TA/TO,No Deposit,4,Resort Hotel,-0.6097168558451216,zero price (not complementary),Weekend city getaways
+73697,4,3,0.5,3,125.8,0,1,0,5,Online TA,No Deposit,1,City Hotel,-0.6096992162020481,repeat guest,High-touch online leisure couples
+15028,2,3,1.0,2,26.0,1,0,0,46,Offline TA/TO,No Deposit,4,Resort Hotel,-0.6096952212364375,other,Weekend city getaways
+66564,3,1,0.0,0,106.0,0,0,0,172,Corporate,Non Refund,0,City Hotel,-0.6096277830952086,other,Early-booked long-stay holidaymakers
+19238,1,2,1.0,0,76.0,0,0,0,9,Groups,Refundable,4,Resort Hotel,-0.6095190365381291,other,Weekend city getaways
+52183,5,2,0.4,0,90.0,0,0,1,329,Offline TA/TO,Non Refund,0,City Hotel,-0.6094137308818786,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+58100,3,1,0.0,0,106.0,0,0,0,81,Corporate,Non Refund,0,City Hotel,-0.6093842650545261,other,Early-booked long-stay holidaymakers
+52392,2,2,0.0,0,48.0,0,0,1,207,Offline TA/TO,Non Refund,0,City Hotel,-0.6093263092648835,prior cancellation,Early-booked long-stay holidaymakers
+64846,4,1,0.25,0,106.0,0,0,0,143,Corporate,Non Refund,0,City Hotel,-0.6093052251004878,other,Early-booked long-stay holidaymakers
+58102,3,1,0.3333333333333333,0,106.0,0,0,0,94,Corporate,Non Refund,0,City Hotel,-0.6092905940091583,other,Early-booked long-stay holidaymakers
+13628,1,1,1.0,0,39.0,0,1,0,3,Corporate,No Deposit,4,Resort Hotel,-0.6092801043856148,repeat guest,Weekend city getaways
+18016,2,1,0.5,0,54.5,0,0,0,25,Groups,Non Refund,4,Resort Hotel,-0.6091730784078531,group non-refund,Weekend city getaways
+18014,2,1,0.5,0,54.5,0,0,0,19,Groups,Non Refund,4,Resort Hotel,-0.6091730784078531,group non-refund,Weekend city getaways
+18011,2,1,0.5,0,54.5,0,0,0,25,Groups,Non Refund,4,Resort Hotel,-0.6091730784078531,group non-refund,Weekend city getaways
+18012,2,1,0.5,0,54.5,0,0,0,19,Groups,Non Refund,4,Resort Hotel,-0.6091730784078531,group non-refund,Weekend city getaways
+69044,2,2,0.5,2,95.0,0,1,0,11,Direct,No Deposit,1,City Hotel,-0.6091477560477584,repeat guest,High-touch online leisure couples
+11430,3,2,0.0,0,36.0,0,0,1,244,Offline TA/TO,Non Refund,0,Resort Hotel,-0.6090236785521767,prior cancellation,Early-booked long-stay holidaymakers
+11429,3,2,0.0,0,36.0,0,0,1,244,Offline TA/TO,Non Refund,0,Resort Hotel,-0.6090236785521767,prior cancellation,Early-booked long-stay holidaymakers
+25620,1,1,0.0,3,43.0,0,1,0,1,Online TA,No Deposit,3,Resort Hotel,-0.6089141350996327,repeat guest,Last-minute business travellers
+44139,3,1,0.3333333333333333,0,106.0,0,0,0,255,Corporate,Non Refund,0,City Hotel,-0.60889138908663,other,Early-booked long-stay holidaymakers
+44000,3,1,0.3333333333333333,0,106.0,0,0,0,248,Corporate,Non Refund,0,City Hotel,-0.60889138908663,other,Early-booked long-stay holidaymakers
+55497,1,1,0.0,3,95.0,0,1,1,1,Corporate,No Deposit,3,City Hotel,-0.6088729975236674,"prior cancellation, repeat guest",Last-minute business travellers
+14140,2,2,1.0,0,66.0,0,1,1,82,Groups,No Deposit,4,Resort Hotel,-0.6088723855904328,"prior cancellation, repeat guest",Weekend city getaways
+22315,4,3,0.5,3,199.0,1,0,0,2,Online TA,No Deposit,1,Resort Hotel,-0.6087221482888051,other,High-touch online leisure couples
+52388,2,2,0.0,0,48.0,0,0,1,195,Offline TA/TO,Non Refund,0,City Hotel,-0.608708230192423,prior cancellation,Early-booked long-stay holidaymakers
+54924,2,1,0.0,0,90.0,0,0,1,25,Offline TA/TO,Non Refund,3,City Hotel,-0.6085902302991665,prior cancellation,Last-minute business travellers
+52212,1,2,0.0,0,85.0,0,0,1,335,Offline TA/TO,Non Refund,0,City Hotel,-0.6085333398857742,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+32150,5,3,0.4,3,299.0,1,0,0,22,Online TA,No Deposit,2,Resort Hotel,-0.6085208893540921,other,Premium families
+71947,2,1,0.5,0,75.0,0,0,0,215,Groups,Non Refund,0,City Hotel,-0.6084864330134474,group non-refund,Early-booked long-stay holidaymakers
+19231,1,2,1.0,0,70.0,0,0,0,9,Groups,Refundable,4,Resort Hotel,-0.608421614800968,other,Weekend city getaways
+19262,1,2,1.0,0,70.0,0,0,0,9,Groups,Refundable,4,Resort Hotel,-0.608421614800968,other,Weekend city getaways
+19261,1,2,1.0,0,70.0,0,0,0,9,Groups,Refundable,4,Resort Hotel,-0.608421614800968,other,Weekend city getaways
+14141,2,2,1.0,0,86.0,0,1,1,82,Groups,No Deposit,4,Resort Hotel,-0.6084106793585424,"prior cancellation, repeat guest",Weekend city getaways
+82053,1,4,0.0,0,295.0,1,0,0,5,Direct,No Deposit,2,City Hotel,-0.608408757478467,other,Premium families
+43781,3,1,0.3333333333333333,0,106.0,0,0,0,241,Corporate,Non Refund,0,City Hotel,-0.6084070524862617,other,Early-booked long-stay holidaymakers
+43611,3,1,0.3333333333333333,0,106.0,0,0,0,234,Corporate,Non Refund,0,City Hotel,-0.6084070524862617,other,Early-booked long-stay holidaymakers
+43463,3,1,0.3333333333333333,0,106.0,0,0,0,227,Corporate,Non Refund,0,City Hotel,-0.6084070524862617,other,Early-booked long-stay holidaymakers
+19264,1,2,1.0,0,72.0,0,0,0,9,Groups,Refundable,4,Resort Hotel,-0.6082158247424307,other,Weekend city getaways
+39709,3,4,0.6666666666666666,0,171.9,1,0,0,132,Direct,No Deposit,2,City Hotel,-0.6081991698373163,other,Premium families
+12222,14,3,0.2857142857142857,2,123.68,1,0,0,164,Offline TA/TO,No Deposit,0,Resort Hotel,-0.6081742562440862,very long stay,Early-booked long-stay holidaymakers
+26087,1,3,0.0,0,93.0,1,1,0,0,Online TA,No Deposit,3,Resort Hotel,-0.6081628449519164,repeat guest,Last-minute business travellers
+58903,3,3,0.3333333333333333,2,67.5,1,0,0,0,Offline TA/TO,No Deposit,3,City Hotel,-0.6080706926011513,other,Last-minute business travellers
+63737,1,4,0.0,2,156.95,1,0,0,44,Direct,No Deposit,2,City Hotel,-0.6080556743433763,other,Premium families
+1005,5,3,0.4,2,222.2,1,0,0,21,Direct,No Deposit,2,Resort Hotel,-0.6080477165516026,other,Premium families
+62240,2,4,0.0,2,0.0,1,1,0,4,Complementary,No Deposit,1,City Hotel,-0.6080203373552492,repeat guest,High-touch online leisure couples
+42558,3,1,0.3333333333333333,0,106.0,0,0,0,192,Corporate,Non Refund,0,City Hotel,-0.6079955518241122,other,Early-booked long-stay holidaymakers
+42903,3,1,0.3333333333333333,0,106.0,0,0,0,206,Corporate,Non Refund,0,City Hotel,-0.6079955518241122,other,Early-booked long-stay holidaymakers
+42728,3,1,0.3333333333333333,0,106.0,0,0,0,199,Corporate,Non Refund,0,City Hotel,-0.6079955518241122,other,Early-booked long-stay holidaymakers
+41497,3,1,0.3333333333333333,0,106.0,0,0,0,157,Corporate,Non Refund,0,City Hotel,-0.607891987127536,other,Early-booked long-stay holidaymakers
+34431,1,4,1.0,0,153.0,1,0,0,10,Online TA,No Deposit,4,City Hotel,-0.6078087202940591,other,Weekend city getaways
+55494,1,1,0.0,3,80.0,0,1,1,1,Corporate,No Deposit,3,City Hotel,-0.6077939072804741,"prior cancellation, repeat guest",Last-minute business travellers
+22061,3,3,0.3333333333333333,2,241.0,1,0,0,119,Direct,No Deposit,2,Resort Hotel,-0.6077014601371806,other,Premium families
+43577,2,2,1.0,0,96.0,0,0,0,283,Groups,Non Refund,4,City Hotel,-0.6076660159511089,group non-refund,Weekend city getaways
+43263,3,1,0.3333333333333333,0,106.0,0,0,0,220,Corporate,Non Refund,0,City Hotel,-0.6075843294835146,other,Early-booked long-stay holidaymakers
+43075,3,1,0.3333333333333333,0,106.0,0,0,0,213,Corporate,Non Refund,0,City Hotel,-0.6075843294835146,other,Early-booked long-stay holidaymakers
+18351,9,2,0.4444444444444444,0,70.05,0,0,0,30,Groups,Non Refund,0,Resort Hotel,-0.6075671350682107,group non-refund,Early-booked long-stay holidaymakers
+7986,7,3,0.2857142857142857,0,120.0,1,0,0,124,Groups,Non Refund,0,Resort Hotel,-0.6075436625152808,group non-refund,Early-booked long-stay holidaymakers
+26521,1,4,1.0,0,49.1,1,1,0,0,Direct,No Deposit,4,Resort Hotel,-0.6074794772908072,repeat guest,Weekend city getaways
+12871,7,2,0.2857142857142857,2,259.0,0,1,0,22,Direct,No Deposit,2,Resort Hotel,-0.6074080910551767,repeat guest,Premium families
+18756,7,3,0.2857142857142857,3,121.0,1,0,0,26,Direct,No Deposit,1,Resort Hotel,-0.6073952809362121,other,High-touch online leisure couples
+67232,4,3,0.5,0,83.83,1,0,0,186,Online TA,Non Refund,0,City Hotel,-0.6072411665681358,other,Early-booked long-stay holidaymakers
+22314,4,3,0.5,3,193.5,1,0,0,2,Online TA,No Deposit,1,Resort Hotel,-0.6072204597014943,other,High-touch online leisure couples
+34969,6,4,0.16666666666666666,3,166.0,1,0,0,14,Online TA,No Deposit,2,City Hotel,-0.6071194816193944,other,Premium families
+31856,14,3,0.2857142857142857,1,131.06,1,0,0,312,Offline TA/TO,No Deposit,0,Resort Hotel,-0.6070663063550507,"very long stay, very long lead time",Early-booked long-stay holidaymakers
+52490,1,1,1.0,2,65.0,0,1,1,16,Corporate,No Deposit,4,City Hotel,-0.6070533768991258,"prior cancellation, repeat guest",Weekend city getaways
+53782,3,10,0.6666666666666666,0,95.0,1,0,0,11,Corporate,No Deposit,2,City Hotel,-0.6070125441532069,large party,Premium families
+55291,3,1,0.0,0,80.0,0,0,1,146,Offline TA/TO,Non Refund,0,City Hotel,-0.606781078364455,prior cancellation,Early-booked long-stay holidaymakers
+3688,2,1,0.5,0,54.5,0,0,0,171,Groups,Non Refund,0,Resort Hotel,-0.6067500572273259,group non-refund,Early-booked long-stay holidaymakers
+3693,2,1,0.5,0,54.5,0,0,0,171,Groups,Non Refund,0,Resort Hotel,-0.6067500572273259,group non-refund,Early-booked long-stay holidaymakers
+3684,2,1,0.5,0,54.5,0,0,0,171,Groups,Non Refund,0,Resort Hotel,-0.6067500572273259,group non-refund,Early-booked long-stay holidaymakers
+3691,2,1,0.5,0,54.5,0,0,0,171,Groups,Non Refund,0,Resort Hotel,-0.6067500572273259,group non-refund,Early-booked long-stay holidaymakers
+55495,2,1,0.0,3,95.0,0,1,1,6,Corporate,No Deposit,1,City Hotel,-0.6067039093136252,"prior cancellation, repeat guest",High-touch online leisure couples
+14963,4,1,0.25,1,40.0,0,1,0,0,Corporate,No Deposit,3,Resort Hotel,-0.606609178144836,repeat guest,Last-minute business travellers
+11551,14,2,0.2857142857142857,1,84.8,0,1,0,321,Offline TA/TO,No Deposit,0,Resort Hotel,-0.6065900208967506,"very long stay, very long lead time, repeat guest",Early-booked long-stay holidaymakers
+3777,2,1,0.5,0,85.0,0,0,0,183,Groups,Non Refund,0,Resort Hotel,-0.6065878910135866,group non-refund,Early-booked long-stay holidaymakers
+55148,1,1,1.0,0,95.0,0,1,1,0,Corporate,No Deposit,4,City Hotel,-0.6065289990849211,"prior cancellation, repeat guest",Weekend city getaways
+18036,1,1,0.0,1,37.0,0,1,0,1,Offline TA/TO,No Deposit,3,Resort Hotel,-0.6063442175245777,repeat guest,Last-minute business travellers
+53825,2,1,1.0,1,65.0,0,1,0,3,Corporate,No Deposit,4,City Hotel,-0.6063120172907949,repeat guest,Weekend city getaways
+30175,3,2,0.3333333333333333,4,270.0,0,1,0,33,Online TA,No Deposit,1,Resort Hotel,-0.606297588003011,repeat guest,High-touch online leisure couples
+52390,2,2,0.5,0,48.0,0,0,1,199,Offline TA/TO,Non Refund,0,City Hotel,-0.6062263574447586,prior cancellation,Early-booked long-stay holidaymakers
+52474,3,1,0.6666666666666666,2,65.0,0,1,1,1,Corporate,No Deposit,4,City Hotel,-0.6062174741786391,"prior cancellation, repeat guest",Weekend city getaways
+14055,4,1,0.25,0,50.0,0,1,0,26,Corporate,No Deposit,0,Resort Hotel,-0.6061492155616152,repeat guest,Early-booked long-stay holidaymakers
+14129,4,1,0.25,0,50.0,0,1,0,26,Corporate,No Deposit,0,Resort Hotel,-0.6061492155616152,repeat guest,Early-booked long-stay holidaymakers
+55075,1,2,0.0,0,125.0,0,0,1,180,Offline TA/TO,Non Refund,0,City Hotel,-0.6061295868975051,prior cancellation,Early-booked long-stay holidaymakers
+52488,5,1,0.4,2,65.0,0,1,1,3,Corporate,No Deposit,3,City Hotel,-0.6061169024385704,"prior cancellation, repeat guest",Last-minute business travellers
+8593,14,1,0.2857142857142857,1,71.76,0,0,0,212,Offline TA/TO,Refundable,0,Resort Hotel,-0.6061014912248914,very long stay,Early-booked long-stay holidaymakers
+27056,1,1,1.0,1,55.0,0,1,0,1,Direct,No Deposit,4,Resort Hotel,-0.6060507436584767,repeat guest,Weekend city getaways
+53064,1,4,0.0,2,215.0,1,0,0,1,Online TA,No Deposit,2,City Hotel,-0.606020662295261,other,Premium families
+13530,4,1,0.25,0,76.0,0,0,0,7,Corporate,Non Refund,3,Resort Hotel,-0.6058830417111062,other,Last-minute business travellers
+52842,3,3,0.0,0,90.0,1,1,0,19,Offline TA/TO,No Deposit,0,City Hotel,-0.605875199725919,repeat guest,Early-booked long-stay holidaymakers
+26720,1,2,1.0,0,45.0,0,1,0,0,Direct,No Deposit,4,Resort Hotel,-0.6058427835410058,repeat guest,Weekend city getaways
+53495,1,1,1.0,2,67.0,0,1,1,17,Corporate,No Deposit,4,City Hotel,-0.6058241010296903,"prior cancellation, repeat guest",Weekend city getaways
+53280,3,1,0.0,0,65.45,0,1,1,8,Groups,No Deposit,3,City Hotel,-0.6058167041109377,"prior cancellation, repeat guest",Last-minute business travellers
+23100,7,2,0.2857142857142857,3,68.4,0,1,0,166,Offline TA/TO,No Deposit,1,Resort Hotel,-0.6058080970054831,repeat guest,High-touch online leisure couples
+24247,1,1,1.0,0,34.4,0,1,0,3,Online TA,No Deposit,4,Resort Hotel,-0.6058063701576563,repeat guest,Weekend city getaways
+15719,1,1,0.0,0,35.0,0,1,0,2,Offline TA/TO,No Deposit,3,Resort Hotel,-0.6056953360313072,repeat guest,Last-minute business travellers
+69899,3,1,0.0,3,65.0,0,1,1,6,Corporate,No Deposit,1,City Hotel,-0.6056617824948299,"prior cancellation, repeat guest",High-touch online leisure couples
+21047,5,1,0.0,3,158.0,0,1,1,49,Direct,No Deposit,1,Resort Hotel,-0.6055752404188977,"prior cancellation, repeat guest",High-touch online leisure couples
+11094,1,2,1.0,3,85.0,0,0,0,3,Direct,No Deposit,4,Resort Hotel,-0.605574929337096,other,Weekend city getaways
+66554,3,3,0.0,3,114.5,1,0,0,202,Direct,No Deposit,1,City Hotel,-0.6055740401880433,other,High-touch online leisure couples
+14166,2,1,0.0,0,30.0,0,1,0,1,Offline TA/TO,No Deposit,3,Resort Hotel,-0.6054976013954527,repeat guest,Last-minute business travellers
+55750,7,2,0.2857142857142857,1,7.8,1,0,1,13,Direct,No Deposit,0,City Hotel,-0.6054785995408699,prior cancellation,Early-booked long-stay holidaymakers
+35676,1,1,0.0,0,250.0,0,0,0,39,Groups,Non Refund,2,City Hotel,-0.6054418715053083,group non-refund,Premium families
+21876,4,4,0.5,0,209.1,1,0,0,145,Direct,No Deposit,2,Resort Hotel,-0.6053802454242404,other,Premium families
+19256,1,1,1.0,0,70.0,0,0,0,3,Direct,Refundable,4,Resort Hotel,-0.6053471617119572,other,Weekend city getaways
+25648,2,1,0.0,0,38.0,0,1,0,2,Offline TA/TO,No Deposit,3,Resort Hotel,-0.6053354990420579,repeat guest,Last-minute business travellers
+27760,7,1,0.2857142857142857,3,49.2,0,1,0,33,Offline TA/TO,No Deposit,1,Resort Hotel,-0.6052887399380651,repeat guest,High-touch online leisure couples
+15582,3,2,0.3333333333333333,2,38.33,0,1,0,3,Corporate,No Deposit,3,Resort Hotel,-0.6052747764318854,repeat guest,Last-minute business travellers
+18140,3,2,0.3333333333333333,1,150.0,0,1,0,143,Direct,No Deposit,1,Resort Hotel,-0.6052666774086469,repeat guest,High-touch online leisure couples
+27053,1,1,1.0,0,55.0,0,1,0,1,Direct,No Deposit,4,Resort Hotel,-0.6052207324678326,repeat guest,Weekend city getaways
+2944,3,3,0.0,3,47.6,1,0,0,155,Direct,No Deposit,1,Resort Hotel,-0.6051367977594523,other,High-touch online leisure couples
+14876,2,4,0.0,1,136.0,1,1,0,69,Online TA,No Deposit,2,Resort Hotel,-0.6051307935802706,repeat guest,Premium families
+33171,7,3,0.2857142857142857,2,184.54,1,0,0,215,Direct,No Deposit,2,Resort Hotel,-0.6051004198334056,other,Premium families
+48889,3,1,0.6666666666666666,0,80.0,0,0,0,420,Groups,Non Refund,0,City Hotel,-0.6050323235832382,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+26735,1,2,0.0,0,36.0,0,0,0,17,Groups,Non Refund,3,Resort Hotel,-0.6049415872106466,group non-refund,Last-minute business travellers
+26691,1,2,0.0,0,36.0,0,0,0,17,Groups,Non Refund,3,Resort Hotel,-0.6049415872106466,group non-refund,Last-minute business travellers
+7361,1,2,0.0,0,36.0,0,0,0,17,Groups,Non Refund,3,Resort Hotel,-0.6049415872106466,group non-refund,Last-minute business travellers
+58637,1,1,0.0,0,89.0,0,0,0,1,Direct,Non Refund,3,City Hotel,-0.6049301317373018,other,Last-minute business travellers
+52627,1,4,0.0,2,156.0,1,0,0,0,Online TA,No Deposit,2,City Hotel,-0.6048829878935739,other,Premium families
+14183,2,1,0.5,0,31.0,0,1,0,4,Offline TA/TO,No Deposit,3,Resort Hotel,-0.6048721678021084,repeat guest,Last-minute business travellers
+52481,10,1,0.3,0,65.0,0,1,1,3,Corporate,No Deposit,0,City Hotel,-0.6047444948491465,"prior cancellation, very long stay, repeat guest",Early-booked long-stay holidaymakers
+4406,7,3,0.2857142857142857,4,87.46,1,0,0,238,Offline TA/TO,No Deposit,1,Resort Hotel,-0.6046776772500848,other,High-touch online leisure couples
+2028,12,2,0.3333333333333333,0,44.5,0,0,0,170,Groups,Non Refund,0,Resort Hotel,-0.604663926054936,"group non-refund, very long stay",Early-booked long-stay holidaymakers
+22398,1,2,0.0,1,177.0,0,1,0,0,Direct,No Deposit,3,Resort Hotel,-0.6046532794463227,repeat guest,Last-minute business travellers
+6279,9,2,0.3333333333333333,0,80.0,0,0,0,339,Groups,Non Refund,0,Resort Hotel,-0.604505075580817,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+13839,1,1,1.0,0,35.0,0,1,1,0,Corporate,No Deposit,4,Resort Hotel,-0.6044990131299347,"prior cancellation, repeat guest",Weekend city getaways
+13841,1,1,1.0,0,35.0,0,1,1,0,Corporate,No Deposit,4,Resort Hotel,-0.6044990131299347,"prior cancellation, repeat guest",Weekend city getaways
+26319,1,2,1.0,0,96.0,0,1,0,0,Direct,No Deposit,4,Resort Hotel,-0.6044812674232498,repeat guest,Weekend city getaways
+20976,9,2,0.4444444444444444,3,104.85,0,1,0,171,Offline TA/TO,No Deposit,1,Resort Hotel,-0.6044659463544815,repeat guest,High-touch online leisure couples
+20974,9,2,0.4444444444444444,3,106.85,0,1,0,171,Offline TA/TO,No Deposit,1,Resort Hotel,-0.6044659463544815,repeat guest,High-touch online leisure couples
+8794,5,1,0.4,0,74.0,0,0,0,309,Groups,Non Refund,0,Resort Hotel,-0.6044086530978358,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+53971,4,4,0.5,3,129.3,1,0,1,30,Direct,No Deposit,1,City Hotel,-0.6043162233620434,prior cancellation,High-touch online leisure couples
+13199,7,3,0.2857142857142857,3,53.1,1,0,0,219,Offline TA/TO,No Deposit,1,Resort Hotel,-0.604210985984684,other,High-touch online leisure couples
+22067,3,3,0.3333333333333333,2,228.0,1,0,0,119,Direct,No Deposit,2,Resort Hotel,-0.6041945646221659,other,Premium families
+21576,7,3,0.2857142857142857,3,165.0,1,0,0,174,Offline TA/TO,No Deposit,1,Resort Hotel,-0.6041809649341494,other,High-touch online leisure couples
+11377,4,1,0.0,4,38.0,0,1,1,355,Online TA,No Deposit,1,Resort Hotel,-0.6041454644113387,"prior cancellation, very long lead time, repeat guest",High-touch online leisure couples
+11376,4,1,0.0,4,39.0,0,1,1,321,Online TA,No Deposit,1,Resort Hotel,-0.6041454644113387,"prior cancellation, very long lead time, repeat guest",High-touch online leisure couples
+21826,6,3,0.3333333333333333,2,204.1,1,0,0,83,Direct,No Deposit,2,Resort Hotel,-0.6041204083625963,other,Premium families
+55492,1,1,0.0,3,80.0,0,1,1,6,Corporate,No Deposit,1,City Hotel,-0.603960313156312,"prior cancellation, repeat guest",High-touch online leisure couples
+11518,14,2,0.2857142857142857,1,88.4,0,0,1,114,Offline TA/TO,No Deposit,0,Resort Hotel,-0.6039312811047494,"prior cancellation, very long stay",Early-booked long-stay holidaymakers
+16556,4,1,0.25,0,30.0,0,1,0,5,Offline TA/TO,No Deposit,3,Resort Hotel,-0.6038880020557718,repeat guest,Last-minute business travellers
+8795,5,1,0.4,0,60.0,0,0,0,304,Groups,Non Refund,0,Resort Hotel,-0.6038809606096578,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+16800,2,4,0.5,0,54.0,1,0,0,3,Complementary,No Deposit,4,Resort Hotel,-0.6038672200021442,other,Weekend city getaways
+63868,2,4,1.0,3,35.0,1,0,0,10,Complementary,No Deposit,4,City Hotel,-0.603865986689932,other,Weekend city getaways
+14095,3,2,0.3333333333333333,1,44.0,0,1,0,1,Direct,No Deposit,3,Resort Hotel,-0.6038517348227189,repeat guest,Last-minute business travellers
+11601,3,2,0.6666666666666666,2,49.67,0,1,0,0,Direct,No Deposit,4,Resort Hotel,-0.6038153077492924,repeat guest,Weekend city getaways
+32904,2,3,0.0,2,260.5,1,0,0,20,Direct,No Deposit,2,Resort Hotel,-0.6037925265273653,other,Premium families
+52180,1,2,0.0,4,0.0,0,1,0,0,Complementary,No Deposit,1,City Hotel,-0.603601179490036,repeat guest,High-touch online leisure couples
+8790,5,1,0.4,0,74.0,0,0,0,304,Groups,Non Refund,0,Resort Hotel,-0.6035913369606692,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+80889,1,2,1.0,4,153.0,0,0,0,6,Direct,No Deposit,4,City Hotel,-0.6035361935562381,other,Weekend city getaways
+34381,3,4,0.3333333333333333,3,115.67,1,0,0,9,Online TA,No Deposit,1,City Hotel,-0.6035123284890203,other,High-touch online leisure couples
+63245,3,3,0.3333333333333333,0,0.0,1,1,0,4,Complementary,No Deposit,3,City Hotel,-0.6034835660269805,repeat guest,Last-minute business travellers
+46747,1,1,1.0,0,90.0,0,0,0,25,Groups,Non Refund,4,City Hotel,-0.6032927886159738,group non-refund,Weekend city getaways
+32733,7,3,0.2857142857142857,3,133.07,1,0,0,176,Offline TA/TO,No Deposit,1,Resort Hotel,-0.6032737038911699,other,High-touch online leisure couples
+47915,2,2,1.0,0,90.0,0,0,0,184,Groups,Non Refund,4,City Hotel,-0.6032471427879375,group non-refund,Weekend city getaways
+55823,1,4,1.0,1,150.3,1,0,0,35,Online TA,No Deposit,2,City Hotel,-0.6031790765226653,other,Premium families
+13527,4,2,0.25,0,109.0,0,0,0,7,Corporate,Non Refund,3,Resort Hotel,-0.6030959508623308,other,Last-minute business travellers
+13528,4,2,0.25,0,109.0,0,0,0,7,Corporate,Non Refund,3,Resort Hotel,-0.6030959508623308,other,Last-minute business travellers
+26318,1,2,1.0,0,56.0,0,1,0,0,Direct,No Deposit,4,Resort Hotel,-0.60309177700085,repeat guest,Weekend city getaways
+21867,4,4,0.5,0,197.1,1,0,0,145,Direct,No Deposit,2,Resort Hotel,-0.6030845338651677,other,Premium families
+828,4,3,0.0,2,230.5,1,0,0,13,Direct,No Deposit,2,Resort Hotel,-0.6029890598072537,other,Premium families
+35202,3,4,0.6666666666666666,2,177.0,1,0,0,9,Online TA,No Deposit,2,City Hotel,-0.6029713355809966,other,Premium families
+29865,10,3,0.2,2,51.18,1,0,0,296,Offline TA/TO,No Deposit,0,Resort Hotel,-0.6029692679247325,very long stay,Early-booked long-stay holidaymakers
+27228,3,1,0.3333333333333333,0,35.0,0,1,0,7,Offline TA/TO,No Deposit,3,Resort Hotel,-0.6029252386810607,repeat guest,Last-minute business travellers
+3692,2,2,0.5,1,42.5,0,0,0,171,Groups,Non Refund,0,Resort Hotel,-0.6028753805942364,group non-refund,Early-booked long-stay holidaymakers
+20572,2,3,0.5,1,69.0,0,1,0,0,Direct,No Deposit,4,Resort Hotel,-0.602858377468818,repeat guest,Weekend city getaways
+55840,3,2,0.0,0,105.0,0,0,1,302,Offline TA/TO,Non Refund,0,City Hotel,-0.6028561173733641,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+53473,6,4,0.3333333333333333,2,224.5,1,0,0,8,Online TA,No Deposit,2,City Hotel,-0.6028229863724434,other,Premium families
+11578,2,2,0.0,2,0.0,0,1,1,2,Corporate,No Deposit,3,Resort Hotel,-0.6028203295681466,"prior cancellation, zero price (not complementary), repeat guest",Last-minute business travellers
+40429,2,1,0.0,0,130.0,0,0,0,350,Groups,Non Refund,0,City Hotel,-0.6027702752445315,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+21269,5,3,0.2,2,174.0,1,0,0,199,Direct,No Deposit,2,Resort Hotel,-0.6026455650316599,other,Premium families
+15778,1,3,0.0,2,36.25,1,0,0,2,Offline TA/TO,No Deposit,3,Resort Hotel,-0.6026094944657763,other,Last-minute business travellers
+38395,1,1,0.0,0,6.0,0,0,0,267,Groups,Non Refund,0,City Hotel,-0.6025654708634073,group non-refund,Early-booked long-stay holidaymakers
+38600,1,1,0.0,0,6.0,0,0,0,274,Groups,Non Refund,0,City Hotel,-0.6025654708634073,group non-refund,Early-booked long-stay holidaymakers
+19078,2,1,0.5,0,37.0,0,1,0,6,Offline TA/TO,No Deposit,4,Resort Hotel,-0.6024736871814214,repeat guest,Weekend city getaways
+11350,14,2,0.2857142857142857,1,67.58,0,0,1,139,Offline TA/TO,No Deposit,0,Resort Hotel,-0.602438474605385,"prior cancellation, very long stay",Early-booked long-stay holidaymakers
+28887,3,4,0.3333333333333333,3,173.0,1,0,0,18,Online TA,No Deposit,2,Resort Hotel,-0.6023634516053773,other,Premium families
+55602,3,2,0.0,0,135.0,0,0,1,192,Offline TA/TO,Non Refund,0,City Hotel,-0.6023508063414709,prior cancellation,Early-booked long-stay holidaymakers
+11545,14,2,0.2857142857142857,0,82.88,0,0,1,186,Offline TA/TO,No Deposit,0,Resort Hotel,-0.6023504227474255,"prior cancellation, very long stay",Early-booked long-stay holidaymakers
+45530,3,1,0.6666666666666666,0,67.0,0,0,0,205,Groups,Non Refund,0,City Hotel,-0.6023402130098666,group non-refund,Early-booked long-stay holidaymakers
+27403,1,4,1.0,2,50.0,1,0,0,31,Online TA,No Deposit,4,Resort Hotel,-0.6023275379622351,other,Weekend city getaways
+11514,4,2,0.5,4,91.35,0,1,1,46,Direct,No Deposit,1,Resort Hotel,-0.6022219771346174,"prior cancellation, repeat guest",High-touch online leisure couples
+17351,1,1,1.0,0,42.0,0,1,1,32,Corporate,No Deposit,4,Resort Hotel,-0.6021896933772006,"prior cancellation, repeat guest",Weekend city getaways
+65199,2,4,0.0,2,139.05,1,0,0,68,Direct,No Deposit,2,City Hotel,-0.6021454635277436,other,Premium families
+32403,5,3,0.4,3,273.56,1,0,0,25,Online TA,No Deposit,2,Resort Hotel,-0.6021007048085497,other,Premium families
+60194,1,2,0.0,1,56.8,1,0,1,312,Direct,No Deposit,0,City Hotel,-0.6020052948942739,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+55664,3,2,0.0,0,115.0,0,0,1,211,Offline TA/TO,Non Refund,0,City Hotel,-0.6018720536948078,prior cancellation,Early-booked long-stay holidaymakers
+4571,10,3,0.3,2,78.5,1,0,0,322,Offline TA/TO,No Deposit,1,Resort Hotel,-0.6018655547896186,"very long stay, very long lead time",High-touch online leisure couples
+32731,11,3,0.18181818181818182,1,133.07,1,0,0,233,Offline TA/TO,No Deposit,0,Resort Hotel,-0.6017981215001147,very long stay,Early-booked long-stay holidaymakers
+53182,9,1,0.2222222222222222,1,122.11,0,0,1,14,Online TA,No Deposit,0,City Hotel,-0.6017574241852147,prior cancellation,Early-booked long-stay holidaymakers
+47912,2,2,1.0,0,90.0,0,0,0,135,Groups,Non Refund,4,City Hotel,-0.6016659574574543,group non-refund,Weekend city getaways
+29156,4,1,0.25,0,82.0,0,1,0,4,Direct,No Deposit,3,Resort Hotel,-0.6016571945164353,repeat guest,Last-minute business travellers
+4424,1,1,0.0,0,60.0,0,0,0,227,Groups,Non Refund,0,Resort Hotel,-0.6016351895411537,group non-refund,Early-booked long-stay holidaymakers
+74159,1,1,0.0,1,94.0,0,1,0,4,Offline TA/TO,No Deposit,3,City Hotel,-0.6016217814616742,repeat guest,Last-minute business travellers
+53770,3,1,0.0,3,120.0,0,0,1,29,Online TA,No Deposit,1,City Hotel,-0.601604763777598,prior cancellation,High-touch online leisure couples
+44168,1,1,0.0,0,51.4,0,0,0,489,Groups,Non Refund,0,City Hotel,-0.6016029499973032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+44493,1,1,0.0,0,51.4,0,0,0,503,Groups,Non Refund,0,City Hotel,-0.6016029499973032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+44611,1,1,0.0,0,51.4,0,0,0,510,Groups,Non Refund,0,City Hotel,-0.6016029499973032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+44818,1,1,0.0,0,51.4,0,0,0,517,Groups,Non Refund,0,City Hotel,-0.6016029499973032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+44938,1,1,0.0,0,51.4,0,0,0,524,Groups,Non Refund,0,City Hotel,-0.6016029499973032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+45042,1,1,0.0,0,51.4,0,0,0,531,Groups,Non Refund,0,City Hotel,-0.6016029499973032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+45256,1,1,0.0,0,51.4,0,0,0,538,Groups,Non Refund,0,City Hotel,-0.6016029499973032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+44053,1,1,0.0,0,51.4,0,0,0,482,Groups,Non Refund,0,City Hotel,-0.6016029499973032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+44323,1,1,0.0,0,51.4,0,0,0,496,Groups,Non Refund,0,City Hotel,-0.6016029499973032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+34752,3,4,0.0,2,180.33,1,0,0,1,Online TA,No Deposit,2,City Hotel,-0.6015910049782823,other,Premium families
+60155,1,1,0.0,0,110.0,0,1,1,20,Aviation,No Deposit,3,City Hotel,-0.6015636409976803,"prior cancellation, repeat guest",Last-minute business travellers
+11363,3,3,0.0,1,85.0,1,1,0,31,Online TA,No Deposit,1,Resort Hotel,-0.6015350882692082,repeat guest,High-touch online leisure couples
+21578,1,4,1.0,1,269.0,1,0,0,53,Online TA,No Deposit,2,Resort Hotel,-0.6014822519956485,other,Premium families
+54650,4,4,0.0,3,150.45,1,0,0,29,Online TA,No Deposit,1,City Hotel,-0.6014565195227858,other,High-touch online leisure couples
+16740,2,1,0.5,1,42.0,0,1,0,0,Corporate,No Deposit,3,Resort Hotel,-0.6014515902094293,repeat guest,Last-minute business travellers
+26569,6,4,0.3333333333333333,0,60.0,1,0,0,0,Direct,No Deposit,3,Resort Hotel,-0.6014462208878706,other,Last-minute business travellers
+55660,3,2,0.6666666666666666,0,75.0,0,0,1,109,Offline TA/TO,Non Refund,4,City Hotel,-0.6013614843533828,prior cancellation,Weekend city getaways
+52178,1,1,0.0,4,0.0,0,1,0,0,Complementary,No Deposit,3,City Hotel,-0.6013216332563294,repeat guest,Last-minute business travellers
+65592,1,1,0.0,4,0.0,0,1,0,0,Complementary,No Deposit,3,City Hotel,-0.6013216332563294,repeat guest,Last-minute business travellers
+76180,2,1,0.5,0,85.0,0,1,0,4,Groups,No Deposit,4,City Hotel,-0.6012464699959145,repeat guest,Weekend city getaways
+52434,2,1,1.0,0,65.0,0,1,1,0,Corporate,No Deposit,4,City Hotel,-0.6011967721961116,"prior cancellation, repeat guest",Weekend city getaways
+43523,1,1,0.0,0,59.0,0,0,0,461,Groups,Non Refund,0,City Hotel,-0.6011937897106774,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+47134,1,1,0.0,0,59.0,0,0,0,629,Groups,Non Refund,0,City Hotel,-0.6011937897106774,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+46997,1,1,0.0,0,59.0,0,0,0,622,Groups,Non Refund,0,City Hotel,-0.6011937897106774,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+46825,1,1,0.0,0,59.0,0,0,0,615,Groups,Non Refund,0,City Hotel,-0.6011937897106774,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+46672,1,1,0.0,0,59.0,0,0,0,608,Groups,Non Refund,0,City Hotel,-0.6011937897106774,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+46502,1,1,0.0,0,59.0,0,0,0,601,Groups,Non Refund,0,City Hotel,-0.6011937897106774,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+46017,1,1,0.0,0,59.0,0,0,0,580,Groups,Non Refund,0,City Hotel,-0.6011937897106774,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+46342,1,1,0.0,0,59.0,0,0,0,594,Groups,Non Refund,0,City Hotel,-0.6011937897106774,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+45824,1,1,0.0,0,59.0,0,0,0,566,Groups,Non Refund,0,City Hotel,-0.6011937897106774,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+43671,1,1,0.0,0,59.0,0,0,0,468,Groups,Non Refund,0,City Hotel,-0.6011937897106774,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+43839,1,1,0.0,0,59.0,0,0,0,475,Groups,Non Refund,0,City Hotel,-0.6011937897106774,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+45917,1,1,0.0,0,59.0,0,0,0,573,Groups,Non Refund,0,City Hotel,-0.6011937897106774,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+45473,1,1,0.0,0,59.0,0,0,0,545,Groups,Non Refund,0,City Hotel,-0.6011937897106774,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+45570,1,1,0.0,0,59.0,0,0,0,552,Groups,Non Refund,0,City Hotel,-0.6011937897106774,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+46214,1,1,0.0,0,59.0,0,0,0,587,Groups,Non Refund,0,City Hotel,-0.6011937897106774,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+45706,1,1,0.0,0,59.0,0,0,0,559,Groups,Non Refund,0,City Hotel,-0.6011937897106774,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+7841,3,1,0.6666666666666666,0,39.33,0,0,0,102,Groups,Non Refund,4,Resort Hotel,-0.6011067838732084,group non-refund,Weekend city getaways
+3794,9,2,0.4444444444444444,0,50.85,0,0,0,206,Groups,Non Refund,0,Resort Hotel,-0.6011043639744804,group non-refund,Early-booked long-stay holidaymakers
+26279,1,1,1.0,1,50.0,0,1,0,61,Corporate,No Deposit,4,Resort Hotel,-0.6011033072944858,repeat guest,Weekend city getaways
+23930,1,1,0.0,0,35.0,0,1,0,0,Corporate,No Deposit,3,Resort Hotel,-0.6010957179646137,repeat guest,Last-minute business travellers
+52507,1,1,1.0,1,65.0,0,1,1,4,Corporate,No Deposit,4,City Hotel,-0.6010344983716175,"prior cancellation, repeat guest",Weekend city getaways
+26421,1,1,0.0,0,35.0,0,1,0,0,Direct,No Deposit,3,Resort Hotel,-0.6009741326751459,repeat guest,Last-minute business travellers
+34852,3,3,0.6666666666666666,3,165.0,1,0,0,16,Online TA,No Deposit,1,City Hotel,-0.600939414472776,other,High-touch online leisure couples
+35227,3,4,0.6666666666666666,1,186.33,1,0,0,4,Online TA,No Deposit,2,City Hotel,-0.6008649153274267,other,Premium families
+36408,3,1,0.6666666666666666,0,65.0,0,0,0,198,Groups,Non Refund,0,City Hotel,-0.6008562610067354,group non-refund,Early-booked long-stay holidaymakers
+52508,3,1,0.6666666666666666,2,65.0,0,1,1,4,Corporate,No Deposit,4,City Hotel,-0.6008058492881545,"prior cancellation, repeat guest",Weekend city getaways
+21804,11,3,0.2727272727272727,1,212.8,1,0,0,133,Direct,No Deposit,2,Resort Hotel,-0.600772498105582,very long stay,Premium families
+31375,7,4,0.2857142857142857,1,154.8,1,0,0,282,Direct,No Deposit,2,Resort Hotel,-0.6007570296445468,other,Premium families
+31367,7,4,0.2857142857142857,1,154.8,1,0,0,282,Direct,No Deposit,2,Resort Hotel,-0.6007570296445468,other,Premium families
+6952,3,2,0.6666666666666666,0,30.0,0,0,0,232,Groups,Non Refund,0,Resort Hotel,-0.600748470471208,group non-refund,Early-booked long-stay holidaymakers
+3641,3,3,0.0,0,83.5,1,0,0,169,Groups,Refundable,0,Resort Hotel,-0.6007207092898922,other,Early-booked long-stay holidaymakers
+11542,10,2,0.3,3,71.2,0,1,0,241,Offline TA/TO,No Deposit,1,Resort Hotel,-0.6007103155658557,"very long stay, repeat guest",High-touch online leisure couples
+54008,1,1,1.0,1,65.0,0,1,1,5,Corporate,No Deposit,4,City Hotel,-0.6006857170770292,"prior cancellation, repeat guest",Weekend city getaways
+21140,4,2,0.25,1,142.94,0,1,0,183,Direct,No Deposit,1,Resort Hotel,-0.6006678802831955,repeat guest,High-touch online leisure couples
+24480,2,1,0.0,0,30.0,0,1,0,5,Offline TA/TO,No Deposit,3,Resort Hotel,-0.6006512259881837,repeat guest,Last-minute business travellers
+11375,4,1,0.5,4,39.7,0,1,1,288,Online TA,No Deposit,1,Resort Hotel,-0.6006488713096937,"prior cancellation, repeat guest",High-touch online leisure couples
+3779,2,2,0.5,0,102.5,0,0,0,183,Groups,Non Refund,0,Resort Hotel,-0.6006399725042901,group non-refund,Early-booked long-stay holidaymakers
+15844,1,1,0.0,0,30.0,0,1,0,6,Offline TA/TO,No Deposit,3,Resort Hotel,-0.6006017820017024,repeat guest,Last-minute business travellers
+69339,1,2,1.0,2,0.0,0,1,0,0,Complementary,No Deposit,4,City Hotel,-0.6005973516400291,repeat guest,Weekend city getaways
+56261,4,1,0.5,1,40.0,0,1,1,202,Corporate,No Deposit,0,City Hotel,-0.6005800419715434,"prior cancellation, repeat guest",Early-booked long-stay holidaymakers
+66943,2,1,1.0,1,65.0,0,1,1,4,Corporate,No Deposit,4,City Hotel,-0.6005506622308815,"prior cancellation, repeat guest",Weekend city getaways
+33708,2,2,0.5,0,62.0,0,0,0,27,Groups,Non Refund,4,City Hotel,-0.6005109491593575,group non-refund,Weekend city getaways
+26768,45,1,0.28888888888888886,3,42.11,0,1,0,1,Direct,No Deposit,0,Resort Hotel,-0.6004787481945808,"very long stay, repeat guest",Early-booked long-stay holidaymakers
+6073,10,3,0.3,2,62.9,1,0,0,422,Offline TA/TO,No Deposit,0,Resort Hotel,-0.6004750607188358,"very long stay, very long lead time",Early-booked long-stay holidaymakers
+66936,4,1,0.25,1,67.0,0,1,1,0,Corporate,No Deposit,3,City Hotel,-0.6004696700478803,"prior cancellation, repeat guest",Last-minute business travellers
+56458,1,1,0.0,3,0.0,0,0,0,0,Complementary,No Deposit,3,City Hotel,-0.600450750594424,other,Last-minute business travellers
+8313,12,2,0.25,0,125.0,0,0,0,65,Groups,Non Refund,0,Resort Hotel,-0.6004353738664647,"group non-refund, very long stay",Early-booked long-stay holidaymakers
+13904,7,3,0.2857142857142857,3,61.73,1,0,0,88,Offline TA/TO,No Deposit,1,Resort Hotel,-0.6003724815333388,other,High-touch online leisure couples
+54225,1,1,0.0,2,67.0,0,1,0,3,Corporate,No Deposit,3,City Hotel,-0.6003605605043332,repeat guest,Last-minute business travellers
+49199,1,2,1.0,0,140.0,0,0,0,59,Groups,Non Refund,4,City Hotel,-0.6003288035864428,group non-refund,Weekend city getaways
+27102,2,3,0.0,2,163.0,1,0,0,3,Direct,No Deposit,2,Resort Hotel,-0.6002957783179401,other,Premium families
+34355,7,3,0.2857142857142857,4,88.38,1,0,0,120,Offline TA/TO,No Deposit,1,City Hotel,-0.6001742911245542,other,High-touch online leisure couples
+55643,4,2,0.0,0,75.0,0,0,1,182,Offline TA/TO,Non Refund,0,City Hotel,-0.6001436508176575,prior cancellation,Early-booked long-stay holidaymakers
+49415,1,2,0.0,0,90.0,0,0,0,437,Groups,Non Refund,0,City Hotel,-0.6000356648652022,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+65516,1,1,1.0,1,67.0,0,1,1,4,Corporate,No Deposit,4,City Hotel,-0.6000203591115245,"prior cancellation, repeat guest",Weekend city getaways
+21818,11,3,0.2727272727272727,0,216.66,1,0,0,133,Direct,No Deposit,2,Resort Hotel,-0.6000173184589385,very long stay,Premium families
+55061,3,3,0.6666666666666666,0,70.0,0,0,1,24,Corporate,No Deposit,4,City Hotel,-0.6000013450522226,prior cancellation,Weekend city getaways
+6161,14,3,0.2857142857142857,1,48.75,1,0,0,342,Offline TA/TO,No Deposit,0,Resort Hotel,-0.5999353087276244,"very long stay, very long lead time",Early-booked long-stay holidaymakers
+19598,14,2,0.2857142857142857,2,52.85,0,1,0,251,Offline TA/TO,No Deposit,0,Resort Hotel,-0.5999228164733179,"very long stay, repeat guest",Early-booked long-stay holidaymakers
+9676,5,3,0.2,3,245.0,1,0,0,23,Online TA,No Deposit,2,Resort Hotel,-0.5999176770335904,other,Premium families
+34312,2,3,0.0,3,97.0,1,0,0,0,Online TA,No Deposit,1,City Hotel,-0.5999083123883489,other,High-touch online leisure couples
+56149,1,1,0.0,2,45.0,0,1,0,0,Offline TA/TO,No Deposit,3,City Hotel,-0.5998742829990922,repeat guest,Last-minute business travellers
+54702,11,2,0.2727272727272727,2,89.45,0,1,1,3,Direct,No Deposit,1,City Hotel,-0.599848633886293,"prior cancellation, very long stay, repeat guest",High-touch online leisure couples
+56192,1,1,0.0,0,50.0,0,1,0,0,Direct,No Deposit,3,City Hotel,-0.5998150608014777,repeat guest,Last-minute business travellers
+7847,2,1,0.5,0,42.0,0,0,0,103,Groups,Non Refund,0,Resort Hotel,-0.5998031541305087,group non-refund,Early-booked long-stay holidaymakers
+20945,14,2,0.2857142857142857,1,151.5,0,1,0,274,Offline TA/TO,No Deposit,0,Resort Hotel,-0.5997767868833347,"very long stay, repeat guest",Early-booked long-stay holidaymakers
+46103,2,2,1.0,0,80.0,0,0,0,88,Groups,Non Refund,4,City Hotel,-0.5997346794539953,group non-refund,Weekend city getaways
+55304,4,1,0.25,0,69.0,0,1,0,3,Offline TA/TO,No Deposit,3,City Hotel,-0.5996821029292593,repeat guest,Last-minute business travellers
+11264,14,2,0.2857142857142857,0,67.58,0,0,1,152,Offline TA/TO,No Deposit,0,Resort Hotel,-0.5996627936824197,"prior cancellation, very long stay",Early-booked long-stay holidaymakers
+55471,4,3,0.5,2,81.6,1,0,0,4,Offline TA/TO,No Deposit,1,City Hotel,-0.5995785411032577,other,High-touch online leisure couples
+56663,1,2,0.0,1,139.0,0,1,0,1,Direct,No Deposit,3,City Hotel,-0.5995543335898765,repeat guest,Last-minute business travellers
+54723,2,2,0.0,0,67.5,0,1,1,1,Online TA,No Deposit,3,City Hotel,-0.5995425213588347,"prior cancellation, repeat guest",Last-minute business travellers
+52984,2,1,1.0,1,67.0,0,1,1,4,Corporate,No Deposit,4,City Hotel,-0.5995373393585784,"prior cancellation, repeat guest",Weekend city getaways
+27325,1,1,0.0,0,35.0,0,1,0,1,Direct,No Deposit,3,Resort Hotel,-0.5994957763475577,repeat guest,Last-minute business travellers
+52489,3,1,0.3333333333333333,2,65.0,0,1,1,2,Corporate,No Deposit,3,City Hotel,-0.5994902920451747,"prior cancellation, repeat guest",Last-minute business travellers
+8312,12,2,0.25,0,95.0,0,0,0,65,Groups,Non Refund,0,Resort Hotel,-0.5994850198758973,"group non-refund, very long stay",Early-booked long-stay holidaymakers
+68590,1,2,0.0,2,98.0,0,1,0,29,Direct,No Deposit,1,City Hotel,-0.5994533666969389,repeat guest,High-touch online leisure couples
+16278,3,1,0.0,0,30.0,0,1,0,26,Offline TA/TO,No Deposit,3,Resort Hotel,-0.5994484288989186,repeat guest,Last-minute business travellers
+819,5,4,0.2,0,220.55,1,0,0,13,Offline TA/TO,No Deposit,2,Resort Hotel,-0.599413896184765,other,Premium families
+32045,7,3,0.2857142857142857,3,198.0,0,0,0,121,Direct,No Deposit,1,Resort Hotel,-0.5993680067042024,other,High-touch online leisure couples
+45524,3,1,0.6666666666666666,0,67.0,0,0,0,129,Groups,Non Refund,4,City Hotel,-0.5993632017570436,group non-refund,Weekend city getaways
+53303,1,4,0.0,1,196.0,1,0,0,0,Online TA,No Deposit,2,City Hotel,-0.5993626361025569,other,Premium families
+55074,2,2,0.5,0,125.0,0,0,1,176,Offline TA/TO,Non Refund,0,City Hotel,-0.5993537291751502,prior cancellation,Early-booked long-stay holidaymakers
+4415,2,1,0.0,0,60.0,0,0,0,226,Groups,Non Refund,0,Resort Hotel,-0.5993496633058144,group non-refund,Early-booked long-stay holidaymakers
+55839,2,2,0.0,0,80.0,0,0,1,108,Offline TA/TO,Non Refund,0,City Hotel,-0.599347735414919,prior cancellation,Early-booked long-stay holidaymakers
+32342,4,3,0.25,2,269.0,1,0,0,0,Online TA,No Deposit,2,Resort Hotel,-0.5993270276873875,other,Premium families
+54508,3,2,0.3333333333333333,0,90.0,0,0,1,350,Offline TA/TO,Non Refund,0,City Hotel,-0.5993171796487274,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+52463,1,2,1.0,0,75.0,0,1,1,3,Corporate,No Deposit,4,City Hotel,-0.5992900444606586,"prior cancellation, repeat guest",Weekend city getaways
+13461,1,1,1.0,0,35.0,0,1,1,10,Corporate,No Deposit,4,Resort Hotel,-0.5992451774359063,"prior cancellation, repeat guest",Weekend city getaways
+79548,1,2,1.0,1,98.8,0,1,0,0,Online TA,No Deposit,4,City Hotel,-0.5992315549124756,repeat guest,Weekend city getaways
+35245,1,3,1.0,2,105.0,1,0,0,6,Online TA,No Deposit,4,City Hotel,-0.5991556295393863,other,Weekend city getaways
+11160,1,1,0.0,1,35.0,0,0,1,6,Corporate,No Deposit,3,Resort Hotel,-0.5991519876546986,prior cancellation,Last-minute business travellers
+15694,2,2,0.0,2,133.0,0,1,0,33,Direct,No Deposit,1,Resort Hotel,-0.5991512732903411,repeat guest,High-touch online leisure couples
+58921,3,4,0.3333333333333333,2,67.5,1,0,0,130,Offline TA/TO,No Deposit,1,City Hotel,-0.5991236623155307,other,High-touch online leisure couples
+48870,4,2,0.5,0,225.0,0,0,0,165,Groups,Non Refund,2,City Hotel,-0.5991232391519801,group non-refund,Premium families
+21327,2,3,1.0,1,248.0,1,1,0,19,Direct,No Deposit,2,Resort Hotel,-0.5991066718742049,repeat guest,Premium families
+46102,2,2,1.0,0,80.0,0,0,0,67,Groups,Non Refund,4,City Hotel,-0.5990863607119887,group non-refund,Weekend city getaways
+41944,2,4,0.0,3,186.3,1,0,0,161,Online TA,No Deposit,2,City Hotel,-0.5990653978444647,other,Premium families
+70902,1,2,0.0,0,84.0,0,1,0,0,Corporate,No Deposit,3,City Hotel,-0.5990436477170549,repeat guest,Last-minute business travellers
+54174,3,2,0.0,0,68.33,0,1,0,0,Groups,No Deposit,3,City Hotel,-0.5990018896363373,repeat guest,Last-minute business travellers
+23158,3,2,0.0,2,62.2,0,1,0,12,Direct,No Deposit,1,Resort Hotel,-0.5989061950239085,repeat guest,High-touch online leisure couples
+7450,2,1,0.0,0,47.0,0,0,0,238,Groups,Non Refund,0,Resort Hotel,-0.5988688932117778,group non-refund,Early-booked long-stay holidaymakers
+54948,1,1,0.0,0,79.0,0,1,1,8,Complementary,No Deposit,3,City Hotel,-0.5987594209219292,"prior cancellation, repeat guest",Last-minute business travellers
+30575,6,4,0.3333333333333333,1,175.0,1,0,0,119,Direct,No Deposit,2,Resort Hotel,-0.5987429950422832,other,Premium families
+55838,2,2,0.0,0,80.0,0,0,1,94,Offline TA/TO,Non Refund,0,City Hotel,-0.5987190674517027,prior cancellation,Early-booked long-stay holidaymakers
+52461,7,1,0.2857142857142857,1,65.0,0,1,1,8,Corporate,No Deposit,0,City Hotel,-0.5986861080821787,"prior cancellation, repeat guest",Early-booked long-stay holidaymakers
+6951,3,2,0.6666666666666666,0,30.0,0,0,0,222,Groups,Non Refund,0,Resort Hotel,-0.5986175185351147,group non-refund,Early-booked long-stay holidaymakers
+6809,3,2,0.6666666666666666,0,30.0,0,0,0,211,Groups,Non Refund,0,Resort Hotel,-0.5986175185351147,group non-refund,Early-booked long-stay holidaymakers
+42957,1,1,0.0,0,59.0,0,0,0,440,Groups,Non Refund,0,City Hotel,-0.5986073558177998,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+43338,1,1,0.0,0,59.0,0,0,0,454,Groups,Non Refund,0,City Hotel,-0.5986073558177998,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+43136,1,1,0.0,0,59.0,0,0,0,447,Groups,Non Refund,0,City Hotel,-0.5986073558177998,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+25834,7,2,0.2857142857142857,0,63.07,0,1,0,42,Direct,No Deposit,0,Resort Hotel,-0.5986024737100915,repeat guest,Early-booked long-stay holidaymakers
+61793,2,1,0.0,1,110.0,0,1,0,11,Offline TA/TO,No Deposit,3,City Hotel,-0.5985596162102427,repeat guest,Last-minute business travellers
+34186,5,4,0.4,2,162.0,1,0,0,5,Online TA,No Deposit,2,City Hotel,-0.5985506152087117,other,Premium families
+11509,3,2,0.0,4,115.0,0,1,1,5,Direct,No Deposit,1,Resort Hotel,-0.5985348997771102,"prior cancellation, repeat guest",High-touch online leisure couples
+62532,1,2,0.0,0,92.65,0,0,0,18,Groups,Non Refund,3,City Hotel,-0.5984653506402059,group non-refund,Last-minute business travellers
+19319,1,1,0.0,0,39.0,0,1,0,13,Offline TA/TO,No Deposit,3,Resort Hotel,-0.5984164646696372,repeat guest,Last-minute business travellers
+40722,1,1,0.0,0,59.0,0,0,0,358,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+42224,1,1,0.0,0,59.0,0,0,0,412,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+42614,1,1,0.0,0,59.0,0,0,0,426,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+42426,1,1,0.0,0,59.0,0,0,0,419,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+42007,1,1,0.0,0,59.0,0,0,0,405,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+41790,1,1,0.0,0,59.0,0,0,0,398,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+41582,1,1,0.0,0,59.0,0,0,0,391,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+41421,1,1,0.0,0,59.0,0,0,0,386,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+41255,1,1,0.0,0,59.0,0,0,0,379,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+40901,1,1,0.0,0,59.0,0,0,0,365,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+41093,1,1,0.0,0,59.0,0,0,0,372,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+40557,1,1,0.0,0,59.0,0,0,0,351,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+40407,1,1,0.0,0,59.0,0,0,0,344,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+40273,1,1,0.0,0,59.0,0,0,0,337,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+40139,1,1,0.0,0,59.0,0,0,0,330,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+39978,1,1,0.0,0,59.0,0,0,0,323,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+39802,1,1,0.0,0,59.0,0,0,0,316,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+39620,1,1,0.0,0,59.0,0,0,0,309,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+42773,1,1,0.0,0,59.0,0,0,0,433,Groups,Non Refund,0,City Hotel,-0.5984048852944032,"group non-refund, very long lead time",Early-booked long-stay holidaymakers
+24189,1,4,1.0,0,150.0,1,0,0,6,Online TA,No Deposit,4,Resort Hotel,-0.5983703863298628,other,Weekend city getaways
+11240,4,3,0.5,1,251.0,1,0,0,155,Direct,No Deposit,2,Resort Hotel,-0.598326573187462,other,Premium families
+3773,2,2,0.5,0,85.0,0,0,0,183,Groups,Non Refund,0,Resort Hotel,-0.598316356468333,group non-refund,Early-booked long-stay holidaymakers
+11354,2,1,1.0,0,46.4,0,1,0,23,Offline TA/TO,No Deposit,4,Resort Hotel,-0.5983096230666551,repeat guest,Weekend city getaways
+52493,3,1,0.6666666666666666,2,67.0,0,1,1,11,Corporate,No Deposit,4,City Hotel,-0.5982833538752608,"prior cancellation, repeat guest",Weekend city getaways
+11508,4,2,0.25,4,98.5,0,1,1,23,Direct,No Deposit,1,Resort Hotel,-0.5982673335186827,"prior cancellation, repeat guest",High-touch online leisure couples
+55758,3,2,0.3333333333333333,0,90.0,0,0,1,317,Offline TA/TO,Non Refund,0,City Hotel,-0.5982555079312679,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+75095,1,2,0.0,1,75.0,0,1,0,21,Corporate,No Deposit,3,City Hotel,-0.5982437592659567,repeat guest,Last-minute business travellers
+55667,3,2,0.0,0,120.0,0,0,1,178,Offline TA/TO,Non Refund,0,City Hotel,-0.5982428276732761,prior cancellation,Early-booked long-stay holidaymakers
+49940,3,1,0.6666666666666666,0,120.0,0,0,0,129,Groups,Non Refund,4,City Hotel,-0.5982317287527507,group non-refund,Weekend city getaways
+64407,1,1,1.0,0,65.0,0,1,1,55,Corporate,No Deposit,4,City Hotel,-0.5982247636093533,"prior cancellation, repeat guest",Weekend city getaways
+52845,3,1,0.0,0,80.0,0,1,1,19,Offline TA/TO,No Deposit,3,City Hotel,-0.5982045653655925,"prior cancellation, repeat guest",Last-minute business travellers
+53491,1,1,1.0,1,65.0,0,1,1,18,Corporate,No Deposit,4,City Hotel,-0.5982043576950344,"prior cancellation, repeat guest",Weekend city getaways
+54893,2,2,0.0,0,110.0,0,0,1,33,Offline TA/TO,Non Refund,3,City Hotel,-0.5981634809104742,prior cancellation,Last-minute business travellers
+52482,4,1,0.25,1,65.0,0,1,1,3,Corporate,No Deposit,3,City Hotel,-0.5980559933975367,"prior cancellation, repeat guest",Last-minute business travellers
+52504,4,1,0.25,1,65.0,0,1,1,3,Corporate,No Deposit,3,City Hotel,-0.5980559933975367,"prior cancellation, repeat guest",Last-minute business travellers
+19504,1,2,1.0,3,85.0,0,0,0,2,Corporate,No Deposit,4,Resort Hotel,-0.5980548209244618,other,Weekend city getaways
+56116,3,2,0.3333333333333333,0,95.0,0,0,1,325,Offline TA/TO,Non Refund,0,City Hotel,-0.5980219347821574,"prior cancellation, very long lead time",Early-booked long-stay holidaymakers
+6811,3,2,0.6666666666666666,0,30.0,0,0,0,201,Groups,Non Refund,0,Resort Hotel,-0.5980103020814854,group non-refund,Early-booked long-stay holidaymakers
+52433,2,1,1.0,0,65.0,0,1,1,3,Corporate,No Deposit,4,City Hotel,-0.5979976625527529,"prior cancellation, repeat guest",Weekend city getaways
+35004,4,4,0.0,1,195.0,1,0,0,0,Online TA,No Deposit,2,City Hotel,-0.5979891651173467,other,Premium families
+68502,2,4,1.0,1,248.49,1,0,0,35,Online TA,No Deposit,2,City Hotel,-0.5979743691159086,other,Premium families
