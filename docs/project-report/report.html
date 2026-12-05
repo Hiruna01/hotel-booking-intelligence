@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hotel Booking Intelligence — Project Report</title>
+<style>
+@font-face { font-family: "NY"; src: url("file:///System/Library/Fonts/NewYork.ttf"); }
+@font-face { font-family: "NY"; font-style: italic; src: url("file:///System/Library/Fonts/NewYorkItalic.ttf"); }
+@font-face { font-family: "SFMono"; src: url("file:///System/Library/Fonts/SFNSMono.ttf"); }
+
+:root {
+  --ink: #16181C; --ink-2: #3A3D43; --muted: #6B6F76; --line: #DCDDE1; --soft: #F4F4F2;
+  --accent: #1757ac; --accent-2: #257de0; --accent-soft: #EEF4FC;
+  --serif: "NY", Georgia, serif; --sans: "Helvetica Neue", Helvetica, Arial, sans-serif; --mono: "SFMono", Menlo, monospace;
+}
+@page {
+  size: A4; margin: 22mm 20mm 20mm 20mm;
+  @top-left { content: "Hotel Booking Intelligence"; font: 7.5pt var(--sans); color: #8A8D93; letter-spacing: 0.04em; vertical-align: bottom; padding-bottom: 6mm; }
+  @top-right { content: "Project report · December 2026"; font: 7.5pt var(--sans); color: #8A8D93; vertical-align: bottom; padding-bottom: 6mm; }
+  @bottom-right { content: counter(page); font: 8pt var(--mono); color: #8A8D93; vertical-align: top; padding-top: 6mm; }
+}
+@page cover { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-right { content: none; } }
+@page toc { @top-left { content: none; } @top-right { content: none; } }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: var(--sans); font-size: 9.4pt; line-height: 1.55; color: var(--ink-2); background: #fff; }
+
+/* ---------- cover ---------- */
+.cover { page: cover; height: 297mm; position: relative; overflow: hidden; background: #F5F4F0; padding: 30mm 22mm 0; }
+.cover .kicker { font: 500 8pt var(--mono); letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; }
+.cover h1 { font: 500 44pt/1.02 var(--serif); color: var(--ink); letter-spacing: -0.01em; margin-top: 10mm; }
+.cover .sub { font-size: 12.5pt; line-height: 1.5; color: var(--ink-2); max-width: 135mm; margin-top: 7mm; }
+.cover .meta { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 0 12mm; margin-top: 11mm; padding-top: 5mm; border-top: 1px solid var(--line); }
+.cover .meta div { font-size: 8.5pt; color: var(--ink); }
+.cover .meta b { display: block; font: 400 7pt var(--mono); color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1.2mm; }
+.cover .window { position: absolute; left: 22mm; right: -18mm; bottom: 26mm; border-radius: 3mm; overflow: hidden; background: #1b1c20;
+  box-shadow: 0 1mm 3mm rgba(0,0,0,0.10), 0 8mm 20mm rgba(0,0,0,0.16); }
+.cover .bar { height: 7mm; display: flex; align-items: center; gap: 1.6mm; padding: 0 4mm; background: #2a2b30; }
+.cover .bar i { width: 2.2mm; height: 2.2mm; border-radius: 50%; background: #55575d; }
+.cover .bar span { margin-left: 3mm; font: 7pt var(--mono); color: #a4a6ab; }
+.cover .window img { display: block; width: 100%; }
+.cover .foot { position: absolute; left: 22mm; bottom: 10mm; font: 7.5pt var(--mono); color: var(--muted); }
+
+/* ---------- headings ---------- */
+section.chapter { break-before: page; }
+.chapter-head { margin-bottom: 7mm; padding-bottom: 5mm; border-bottom: 1px solid var(--ink); }
+.chapter-head .num { font: 500 8pt var(--mono); color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+.chapter-head h1 { font: 500 25pt/1.1 var(--serif); color: var(--ink); margin-top: 2.5mm; letter-spacing: -0.005em; }
+.chapter-head p { font-size: 10.5pt; color: var(--muted); margin-top: 2.5mm; max-width: 140mm; line-height: 1.5; }
+h2 { font: 500 14pt/1.25 var(--serif); color: var(--ink); margin: 8mm 0 2.5mm; break-after: avoid; }
+h3 { font: 600 9.6pt var(--sans); color: var(--ink); margin: 5mm 0 1.5mm; break-after: avoid; }
+h2 + h3 { margin-top: 2mm; }
+p { margin: 0 0 2.6mm; }
+p, li { orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 3mm 4.5mm; }
+li { margin-bottom: 1.2mm; padding-left: 1mm; }
+b, strong { color: var(--ink); font-weight: 600; }
+code { font: 8.2pt var(--mono); background: var(--soft); padding: 0.2mm 1.1mm; border-radius: 1mm; color: var(--ink); }
+.lead { font-size: 10.6pt; line-height: 1.55; color: var(--ink-2); }
+
+/* ---------- tables ---------- */
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 8.5pt; line-height: 1.42; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { text-align: left; font: 500 7pt var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);
+     padding: 0 2.5mm 1.8mm 0; border-bottom: 1px solid var(--ink); vertical-align: bottom; }
+td { padding: 1.9mm 2.5mm 1.9mm 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; font-family: var(--mono); font-size: 8pt; white-space: nowrap; }
+th.n { font-size: 7pt; }
+tr.hl td { background: var(--accent-soft); color: var(--ink); font-weight: 500; }
+tr.hl td:first-child { box-shadow: inset 0.7mm 0 0 var(--accent); padding-left: 2mm; }
+td:first-child, th:first-child { padding-left: 0; }
+table.compact td { padding-top: 1.4mm; padding-bottom: 1.4mm; }
+
+/* ---------- figures ---------- */
+figure { margin: 4mm 0 5mm; break-inside: avoid; }
+figure img { display: block; width: 100%; }
+figcaption { font-size: 7.8pt; color: var(--muted); margin-top: 2mm; line-height: 1.45; }
+figcaption b { font: 500 7.2pt var(--mono); color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; margin-right: 1.5mm; }
+.shot { border: 1px solid var(--line); border-radius: 2mm; overflow: hidden; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; align-items: start; }
+.side { display: grid; grid-template-columns: 76mm 1fr; gap: 7mm; align-items: center; }
+
+/* ---------- callouts ---------- */
+.callout { break-inside: avoid; margin: 4mm 0; padding: 3.6mm 4.5mm; background: var(--soft); border-radius: 1.5mm; }
+.callout .t { display: block; font: 500 7.2pt var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.4mm; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout.decision { background: var(--accent-soft); }
+.callout.decision .t { color: var(--accent); }
+.callout.theory { background: #fff; border: 1px solid var(--line); }
+.callout.warn { background: #FFF6EC; }
+.callout.warn .t { color: #A4520B; }
+.formula { font: 9pt var(--mono); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 1mm; padding: 2mm 3mm; margin: 2mm 0; display: block; }
+
+/* ---------- stat tiles ---------- */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 4mm 0 5mm; break-inside: avoid; }
+.stat { border: 1px solid var(--line); border-radius: 2mm; padding: 4mm 4.5mm; }
+.stat .k { font: 500 7pt var(--mono); color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; }
+.stat .v { font: 500 24pt/1.05 var(--serif); color: var(--ink); margin: 2.5mm 0 1.5mm; letter-spacing: -0.01em; }
+.stat .d { font-size: 8pt; color: var(--muted); line-height: 1.4; }
+
+/* ---------- code ---------- */
+pre { break-inside: avoid; font: 7.7pt/1.55 var(--mono); background: #18191D; color: #E6E6E6; border-radius: 1.8mm; padding: 3.5mm 4.5mm; margin: 3mm 0 4mm; white-space: pre-wrap; }
+pre .c { color: #8C9099; } pre .k { color: #8DB8F5; } pre .s { color: #B5D99C; } pre .f { color: #F1C27D; }
+.codecap { font: 500 7pt var(--mono); color: var(--muted); letter-spacing: 0.04em; margin: 3mm 0 -1.5mm; }
+
+/* ---------- diagrams ---------- */
+.flow { display: flex; align-items: stretch; gap: 0; margin: 4mm 0 2mm; break-inside: avoid; }
+.flow .node { flex: 1; border: 1px solid var(--line); border-radius: 1.8mm; padding: 2.8mm 3mm; background: #fff; }
+.flow .node.main { border-color: var(--accent); background: var(--accent-soft); }
+.flow .node .s { font: 500 6.8pt var(--mono); color: var(--accent); letter-spacing: 0.05em; }
+.flow .node .h { font-weight: 600; color: var(--ink); font-size: 8.6pt; margin: 1mm 0 0.8mm; }
+.flow .node .x { font-size: 7.4pt; color: var(--muted); line-height: 1.38; }
+.flow .arr { width: 6mm; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 10pt; }
+
+.funnel { margin: 3mm 0 5mm; break-inside: avoid; }
+.funnel .row { display: grid; grid-template-columns: 50mm 1fr 22mm; align-items: center; gap: 4mm; padding: 1.6mm 0; border-bottom: 1px solid var(--line); font-size: 8.4pt; }
+.funnel .bar { height: 4.2mm; background: var(--accent-2); border-radius: 0 1mm 1mm 0; }
+.funnel .bar.cut { background: #E9A77E; }
+.funnel .row .v { font: 8pt var(--mono); text-align: right; color: var(--ink); }
+.funnel .row.total { border-bottom: 1px solid var(--ink); }
+.funnel .row.total .bar { background: var(--accent); }
+.funnel .row.total span, .funnel .row.total .v { font-weight: 600; color: var(--accent); }
+
+.arch { display: grid; grid-template-columns: 34mm 7mm 1fr 7mm 36mm; align-items: center; margin: 4mm 0; break-inside: avoid; }
+.arch .box { border: 1px solid var(--line); border-radius: 1.8mm; padding: 2.8mm 3mm; font-size: 7.6pt; color: var(--muted); line-height: 1.4; background: #fff; }
+.arch .box b { display: block; font-size: 8.6pt; margin-bottom: 0.8mm; }
+.arch .box.main { border-color: var(--accent); background: var(--accent-soft); }
+.arch .stack { display: grid; gap: 2.5mm; }
+.arch .a { text-align: center; color: var(--muted); }
+
+/* ---------- toc ---------- */
+.toc { page: toc; }
+.toc h1 { font: 500 25pt var(--serif); color: var(--ink); margin: 6mm 0 8mm; }
+.toc ol { list-style: none; margin: 0; }
+.toc li { display: grid; grid-template-columns: 12mm 1fr; padding: 3mm 0; border-bottom: 1px solid var(--line); margin: 0; }
+.toc li .n { font: 500 8.5pt var(--mono); color: var(--accent); padding-top: 0.6mm; }
+.toc li .t { font: 500 12pt var(--serif); color: var(--ink); }
+.toc li .d { display: block; font: 8.3pt var(--sans); color: var(--muted); margin-top: 0.8mm; }
+
+.tag { display: inline-block; font: 500 6.6pt var(--mono); letter-spacing: 0.04em; padding: 0.4mm 1.4mm; border-radius: 0.8mm; background: var(--soft); color: var(--muted); text-transform: uppercase; white-space: nowrap; }
+.tag.ok { background: #E7F4EE; color: #13744A; }
+.tag.no { background: #F6EAEA; color: #A13A3A; }
+.tag.main { background: var(--accent-soft); color: var(--accent); }
+.sw { display: inline-block; width: 2.4mm; height: 2.4mm; border-radius: 50%; margin-right: 1.8mm; vertical-align: -0.2mm; }
+.small { font-size: 7.8pt; color: var(--muted); }
+.avoid { break-inside: avoid; }
+.pb { break-before: page; }
+</style>
+</head>
+<body>
+
+<!-- ======================= COVER ======================= -->
+<section class="cover">
+  <div class="kicker">Machine learning project report</div>
+  <h1>Hotel Booking<br>Intelligence</h1>
+  <p class="sub">Predicting the nightly price, the cancellation risk and the guest type of a hotel booking from 119,390 real reservations, with an explanation for every prediction.</p>
+  <div class="meta">
+    <div><b>Author</b>Hiruna</div>
+    <div><b>Date</b>December 2026</div>
+    <div><b>Stack</b>Python · scikit-learn · SHAP · Streamlit</div>
+    <div><b>Code</b>github.com/Hiruna01/hotel-booking-intelligence</div>
+  </div>
+  <div class="window">
+    <div class="bar"><i></i><i></i><i></i><span>streamlit_app.py · Cancellation Risk</span></div>
+    <img src="assets/cover-ui.png" alt="">
+  </div>
+  <div class="foot">Data: Antonio, de Almeida &amp; Nunes, “Hotel booking demand datasets”, Data in Brief 22 (2019)</div>
+</section>
+
+<!-- ======================= CONTENTS ======================= -->
+<section class="toc" style="break-before: page;">
+  <h1>Contents</h1>
+  <ol>
+    <li><span class="n">00</span><span class="t">Executive summary<span class="d">The problem, the solution and the headline results on one page</span></span></li>
+    <li><span class="n">01</span><span class="t">Project overview<span class="d">Business problem, objectives, success criteria, data and workflow</span></span></li>
+    <li><span class="n">02</span><span class="t">Data audit, cleaning and features<span class="d">What was wrong with the raw data and what was done about it</span></span></li>
+    <li><span class="n">03</span><span class="t">Price Advisor — regression<span class="d">14 model variants, tuning, final evaluation and price drivers</span></span></li>
+    <li><span class="n">04</span><span class="t">Cancellation Risk — classification<span class="d">19 model variants, a cost-based threshold, calibration and a data leak</span></span></li>
+    <li><span class="n">05</span><span class="t">Guest Insights — unsupervised learning<span class="d">PCA, K-Means, validation with hierarchical clustering and DBSCAN, anomalies</span></span></li>
+    <li><span class="n">06</span><span class="t">The application<span class="d">Architecture, features and engineering decisions of the Streamlit app</span></span></li>
+    <li><span class="n">07</span><span class="t">Problems and fixes<span class="d">Every significant issue found during the project, its cause and its fix</span></span></li>
+    <li><span class="n">08</span><span class="t">Lessons, limitations and next steps</span></li>
+    <li><span class="n">A</span><span class="t">Appendices<span class="d">Metric glossary, full model inventory, reproducibility</span></span></li>
+  </ol>
+</section>
+
+<!-- ======================= 00 EXECUTIVE SUMMARY ======================= -->
+<section class="chapter">
+  <div class="chapter-head" style="margin-bottom:5mm"><div class="num">00 — Executive summary</div><h1>One booking in, three answers out.</h1></div>
+
+  <p class="lead">Hotels lose revenue in three places: rooms priced too low or too high, bookings that cancel too late to resell, and guests treated the same although they behave very differently. This project builds one machine learning model for each problem and serves all three behind a single booking form, with an explanation for every prediction.</p>
+
+  <div class="stats">
+    <div class="stat"><div class="k">Price Advisor</div><div class="v">±€9.20</div><div class="d">Typical error of the suggested nightly price on unseen bookings (R² 0.915), 4× smaller than guessing the average.</div></div>
+    <div class="stat"><div class="k">Cancellation Risk</div><div class="v">0.901</div><div class="d">ROC-AUC on unseen bookings. At the cost-based threshold it catches 78% of cancellations with 66% precision.</div></div>
+    <div class="stat"><div class="k">Guest Insights</div><div class="v">5 segments</div><div class="d">Guest types whose cancellation rates range from 14% to 43%; 1% of bookings flagged as unusual.</div></div>
+  </div>
+
+  <h3>What was done</h3>
+  <ul>
+    <li><b>Data.</b> 119,390 bookings from two Portuguese hotels (2015–2017) were audited and cleaned to 86,371. Removing 32,192 exact duplicates mattered most, since copies split across train and test would inflate every score.</li>
+    <li><b>Modelling.</b> 14 regression variants, 19 classification variants and 5 unsupervised methods were compared under one protocol: the same stratified 80/20 split, 5-fold cross-validation on the training set and a test set used once.</li>
+    <li><b>Delivery.</b> A Streamlit app scores a booking with all three models and explains each result with SHAP waterfalls, what-if scenarios, comparable past bookings and the decision math behind the threshold.</li>
+  </ul>
+
+  <h3>Three findings that shaped the project</h3>
+  <ol>
+    <li><b>Leakage is not only the obvious column.</b> Besides <code>reservation_status</code>, three fields are filled in after booking. The last, parking, was found through the app’s what-if feature (none of 7,290 bookings with parking ever cancelled). Removing it gave an honest ROC-AUC of 0.901 instead of 0.914.</li>
+    <li><b>The threshold is a business decision.</b> A missed cancellation costs about twice a false alarm, so acting pays from a probability of about 0.33. The cost sweep on real data picked 0.35, which raised recall from 0.64 to 0.78 in cross-validation.</li>
+    <li><b>Guests form a spectrum, not crisp groups.</b> Silhouette scores stayed low (0.14–0.16) and DBSCAN found no density gaps, yet the segments’ very different cancellation rates show they carry real signal.</li>
+  </ol>
+
+  <div class="callout decision"><span class="t">Final models</span>
+    <table class="compact" style="margin:0;">
+      <tr><td style="width:34mm"><b>Price</b></td><td>Tuned <code>HistGradientBoostingRegressor</code>, 29 booking-time columns</td><td class="n">MAE €9.20 · R² 0.915</td></tr>
+      <tr><td><b>Cancellation</b></td><td>Tuned <code>HistGradientBoostingClassifier</code> without parking, threshold 0.35</td><td class="n">AUC 0.901 · recall 0.78</td></tr>
+      <tr><td style="border:0"><b>Guest type</b></td><td style="border:0"><code>KMeans</code> (k = 5) and <code>IsolationForest</code> (1% contamination)</td><td class="n" style="border:0">silhouette 0.163</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ======================= 01 OVERVIEW ======================= -->
+<section class="chapter">
+  <div class="chapter-head"><div class="num">01 — Project overview</div><h1>The problem and the plan</h1>
+  <p>Three business questions, one dataset and one rule: use only what is known at the moment a booking is made.</p></div>
+
+  <h2>Business problem</h2>
+  <table>
+    <thead><tr><th style="width:30mm">Problem</th><th>Why it costs money</th><th style="width:47mm">Question for the model</th></tr></thead>
+    <tr><td><b>Pricing</b></td><td>Too low leaves money on the table; too high and the room stays empty. Prices swing strongly with season, hotel and room type.</td><td>What should this room cost per night?</td></tr>
+    <tr><td><b>Cancellations</b></td><td>27.5% of the clean bookings were cancelled, often too late to resell the room.</td><td>Will this guest cancel, and is it worth acting?</td></tr>
+    <tr><td><b>Not knowing the guest</b></td><td>A family on holiday and a last-minute business traveller need different offers, deposits and service.</td><td>What type of guest is this, and is the booking unusual?</td></tr>
+  </table>
+
+  <h2>Objectives and success criteria</h2>
+  <table>
+    <thead><tr><th style="width:30mm">Module</th><th>Learning task</th><th>Main metric</th><th>Success criterion</th></tr></thead>
+    <tr><td><b>Price Advisor</b></td><td>Regression on <code>adr</code> (average daily rate)</td><td>MAE in €</td><td>Clearly beat the mean baseline (€38.83) and a linear model</td></tr>
+    <tr><td><b>Cancellation Risk</b></td><td>Binary classification on <code>is_canceled</code></td><td>ROC-AUC, then cost</td><td>Beat the majority baseline on ROC-AUC and F1; choose the threshold by cost</td></tr>
+    <tr><td><b>Guest Insights</b></td><td>Clustering and anomaly detection</td><td>Silhouette, stability</td><td>Segments that are stable, nameable and differ in behaviour</td></tr>
+  </table>
+
+  <h2>Dataset</h2>
+  <p>The <i>Hotel booking demand</i> dataset (Antonio, de Almeida &amp; Nunes, 2019) holds <b>119,390 bookings</b> from a city hotel and a resort hotel in Portugal with arrivals between July 2015 and August 2017, in <b>32 columns</b>: hotel, dates, length of stay, party size, meal plan, country, market segment and channel, room types, deposit type, agent, customer type, price (<code>adr</code>), special requests, and the outcome (<code>is_canceled</code>, <code>reservation_status</code>). There is no booking ID.</p>
+
+  <h2>Workflow</h2>
+  <div class="flow">
+    <div class="node"><div class="s">NB 01</div><div class="h">Explore and clean</div><div class="x">Audit, EDA, leakage, duplicates, features, shared split</div></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="s">NB 02</div><div class="h">Price model</div><div class="x">Linear → regularised → KNN, SVR → trees, boosting</div></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="s">NB 03–04</div><div class="h">Cancellation model</div><div class="x">LogReg, NB, KNN, SVM, trees, RF, GB, MLP; threshold; SHAP</div></div>
+    <div class="arr">→</div>
+    <div class="node"><div class="s">NB 05</div><div class="h">Guest segments</div><div class="x">PCA, K-Means, hierarchical, DBSCAN, Isolation Forest</div></div>
+    <div class="arr">→</div>
+    <div class="node main"><div class="s">APP</div><div class="h">Explain and ship</div><div class="x">Streamlit, SHAP, what-if, deployed to Community Cloud</div></div>
+  </div>
+  <p class="small">One cleaning and feature module (<code>src/_01_code/features.py</code>) is shared by the notebooks and the app, so a new booking is prepared exactly like the training rows.</p>
+
+  <h2>Evaluation protocol</h2>
+  <ul>
+    <li><b>One split for every module:</b> stratified 80/20 on <code>is_canceled</code>, <code>random_state = 42</code> (69,096 train / 17,275 test). All models are judged on the same test rows.</li>
+    <li><b>Model selection on the training set only</b>, with 5-fold cross-validation. Preprocessing sits inside a scikit-learn <code>Pipeline</code>, so scaling and encoding are re-fitted inside every fold.</li>
+    <li><b>The test set is scored once,</b> at the end, for the chosen model. Thresholds are tuned on out-of-fold training predictions, never on the test set.</li>
+    <li><b>Slow models</b> (KNN, SVR/SVM) were trained on a 20,000-row sample; the best tree models were re-scored on the same sample so the comparison stayed fair.</li>
+  </ul>
+
+  <h3>Tools</h3>
+  <p>Python 3.14 · pandas · NumPy · scikit-learn 1.9.1 (pinned: pickles only load reliably with the version that saved them) · SHAP 0.54 · Matplotlib · Seaborn · Streamlit 1.68 · Jupyter · uv for environments.</p>
+</section>
+
+<!-- ======================= 02 DATA ======================= -->
+<section class="chapter">
+  <div class="chapter-head"><div class="num">02 — Data</div><h1>Audit, cleaning and features</h1>
+  <p>Every issue was logged with its evidence and the decision taken, before any model was trained.</p></div>
+
+  <h2>Data-quality audit</h2>
+  <table>
+    <thead><tr><th style="width:30mm">Finding</th><th>Evidence</th><th style="width:58mm">Decision</th></tr></thead>
+    <tr><td><b>Target leakage</b></td><td><code>reservation_status</code> and its date record the outcome itself</td><td>Drop both columns</td></tr>
+    <tr><td><b>Missing values</b></td><td><code>company</code> 94% missing; <code>agent</code> 16,340; <code>country</code> 488; <code>children</code> 4</td><td>Drop <code>company</code>; children → 0; country and agent → “Unknown” (agent IDs as text)</td></tr>
+    <tr><td><b>Duplicate label</b></td><td><code>meal</code> has both “Undefined” and “SC” (no meal package)</td><td>Merge into “SC”</td></tr>
+    <tr><td><b>Impossible values</b></td><td>Negative price, one price of €5,400 (next highest €510), 0 guests, 0 nights</td><td>Remove 827 rows; price cut-off €1,000 sits inside the gap</td></tr>
+    <tr><td><b>Duplicate rows</b></td><td>32,192 rows identical in every column (after dropping leaky columns)</td><td>Drop, and measure the effect on the target</td></tr>
+    <tr><td><b>Suspicious label</b></td><td>Non-refundable deposits cancel 99.4% of the time — the opposite of what a deposit should do</td><td>Keep, but check its effect on models</td></tr>
+    <tr><td><b>Zero prices</b></td><td>1,052 bookings with <code>adr</code> = 0, mostly complimentary stays</td><td>Keep in the data; exclude from the price model</td></tr>
+  </table>
+
+  <h2>Cleaning result</h2>
+  <div class="funnel">
+    <div class="row"><span>Raw bookings</span><div class="bar" style="width:100%"></div><span class="v">119,390</span></div>
+    <div class="row"><span>Missing values fixed</span><div class="bar" style="width:100%"></div><span class="v">0 removed</span></div>
+    <div class="row"><span>Impossible rows removed</span><div class="bar cut" style="width:0.69%; min-width:1mm"></div><span class="v">−827</span></div>
+    <div class="row"><span>Exact duplicates removed</span><div class="bar cut" style="width:26.97%"></div><span class="v">−32,192</span></div>
+    <div class="row total"><span>Clean bookings</span><div class="bar" style="width:72.34%"></div><span class="v">86,371</span></div>
+  </div>
+  <div class="callout warn"><span class="t">Why the duplicates mattered</span>
+    <p>The removed copies cancelled 63.5% of the time, so the cancellation rate fell from 37.3% to 27.5%. Kept, a copy landing in both train and test would let a flexible model “remember” the answer and inflate every score. Some duplicates may be genuine identical bookings (there is no booking ID), but an honest estimate was worth more than the extra rows.</p>
+  </div>
+
+  <h2>Exploratory analysis: what drives cancellations</h2>
+  <figure>
+    <img src="figures/eda-lead-time.svg" alt="Cancellation rate by lead time for all bookings and for no-deposit bookings">
+    <figcaption><b>Figure 1</b>Cancellation rate by lead time (raw data). The rise is real, but the jump for bookings made more than a year ahead comes from non-refundable group bookings: without them the 365+ bucket falls to 21%.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Deposit type looks like the strongest signal but is misleading.</b> 63% of non-refundable bookings are Groups. Inside no-deposit bookings, Groups cancel at the average rate (28%). The label probably reflects how group blocks were recorded.</li>
+    <li><b>Hotel and season.</b> The city hotel cancels 41.7% of bookings against 27.8% for the resort. Cancellation varies little by month (30–41%), but price is highly seasonal: resort rates move from about €50 in winter to €187 in August.</li>
+    <li><b>Country.</b> Portuguese guests cancel more (38.9% vs 23.2% inside no-deposit bookings), likely because domestic bookings are cheap to cancel and rebook.</li>
+    <li><b>Accuracy is a trap.</b> A model that always predicts “not cancelled” is 72.5% accurate on the clean data, so models are compared on ROC-AUC and F1.</li>
+  </ul>
+
+  <h2>Feature engineering</h2>
+  <table>
+    <thead><tr><th style="width:30mm">Feature</th><th style="width:45mm">Definition</th><th>Business reason</th></tr></thead>
+    <tr><td><code>total_nights</code></td><td>weekend + week nights</td><td>Length of stay as one meaningful number</td></tr>
+    <tr><td><code>total_guests</code></td><td>adults + children + babies</td><td>Party size drives room type and price</td></tr>
+    <tr><td><code>is_family</code></td><td>children or babies present</td><td>Families plan and cancel differently; one flag instead of two sparse columns</td></tr>
+    <tr><td><code>weekend_ratio</code></td><td>weekend nights / total nights</td><td>Separates leisure (weekend) from business (weekday) stays</td></tr>
+    <tr><td><code>season</code></td><td>month → winter, spring, summer, autumn</td><td>Months with similar demand behave alike; 12 categories become 4</td></tr>
+    <tr><td><code>has_prev_cancel</code></td><td>previous cancellations &gt; 0</td><td>The raw count is 0 for almost everyone with a few extreme values; a flag is more robust (segment model)</td></tr>
+  </table>
+
+  <h2>Preprocessing pipeline</h2>
+  <p>One shared <code>ColumnTransformer</code>: numeric columns are median-imputed and standardised; categorical columns are imputed and one-hot encoded. <code>min_frequency=100</code> groups rare countries and agents into an “infrequent” bucket, and <code>handle_unknown</code> sends unseen categories there instead of crashing the app. The result is 171 model columns.</p>
+  <div class="codecap">src/_01_code/features.py — shared by notebooks and app</div>
+<pre><span class="k">def</span> <span class="f">add_features</span>(df):
+    df = df.copy()
+    df[<span class="s">"total_nights"</span>] = df[<span class="s">"stays_in_week_nights"</span>] + df[<span class="s">"stays_in_weekend_nights"</span>]
+    df[<span class="s">"total_guests"</span>] = df[<span class="s">"adults"</span>] + df[<span class="s">"babies"</span>] + df[<span class="s">"children"</span>]
+    <span class="k">if</span> (df[<span class="s">"total_nights"</span>] &lt;= 0).any():          <span class="c"># training excluded 0-night stays,</span>
+        <span class="k">raise</span> ValueError(<span class="s">"A booking must have at least 1 night"</span>)   <span class="c"># so reject, don't return NaN</span>
+    df[<span class="s">"is_family"</span>] = ((df[<span class="s">"children"</span>] &gt; 0) | (df[<span class="s">"babies"</span>] &gt; 0)).astype(int)
+    df[<span class="s">"weekend_ratio"</span>] = df[<span class="s">"stays_in_weekend_nights"</span>] / df[<span class="s">"total_nights"</span>]
+    df[<span class="s">"season"</span>] = df[<span class="s">"arrival_date_month"</span>].map(SEASON_MAP)
+    df[<span class="s">"has_prev_cancel"</span>] = (df[<span class="s">"previous_cancellations"</span>] &gt; 0).astype(int)
+    <span class="k">return</span> df</pre>
+</section>
+
+<!-- ======================= 03 PRICE ======================= -->
+<section class="chapter">
+  <div class="chapter-head"><div class="num">03 — Module A</div><h1>Price Advisor</h1>
+  <p>Regression: predict the average daily rate (<code>adr</code>, € per night) of a booking from what is known when it is made.</p></div>
+
+  <h2>Setup</h2>
+  <ul>
+    <li><b>Target:</b> <code>adr</code>. Bookings with a price of 0 (about 1%, mostly complimentary stays) are excluded: they are not market prices. 68,280 training and 17,039 test bookings remain.</li>
+    <li><b>Metric:</b> MAE in euros (easy to explain: “typically within €9”), with RMSE and R² alongside.</li>
+    <li><b>Order of work:</b> from simple to flexible, so each step shows what the previous one could not capture.</li>
+  </ul>
+
+  <h2>Methods compared</h2>
+  <table>
+    <thead><tr><th style="width:34mm">Method</th><th>Idea in one line</th><th class="n">CV MAE</th><th style="width:46mm">What it showed</th></tr></thead>
+    <tr><td>Mean baseline</td><td>Always predict the average price</td><td class="n">€38.83</td><td>The floor to beat</td></tr>
+    <tr><td>Linear regression</td><td>Price as a weighted sum of the features</td><td class="n">€21.27</td><td>Explains ⅔ of the variance; strong seasonality</td></tr>
+    <tr><td>Polynomial (degree 2)</td><td>Adds squares and pairwise products of numeric features</td><td class="n">€20.68</td><td>210 extra columns for €0.6 gain</td></tr>
+    <tr><td>Ridge / Lasso / ElasticNet</td><td>Linear with an L2 / L1 / mixed penalty on large weights</td><td class="n">€21.28</td><td>No overfitting to remove; Lasso zeroed 15 weights</td></tr>
+    <tr><td>KNN (k = 10)*</td><td>Average price of the 10 most similar bookings</td><td class="n">€18.95</td><td>Distances blur over 171 columns</td></tr>
+    <tr><td>SVR, RBF kernel*</td><td>Fits a smooth curved function, ignoring errors below ε</td><td class="n">€12.59</td><td>Non-linearity is the key; slow to train</td></tr>
+    <tr><td>Decision tree (depth 8)</td><td>A sequence of yes/no splits on features</td><td class="n">€18.32</td><td>Captures interactions but is noisy</td></tr>
+    <tr><td>Random forest</td><td>Averages many deep trees on bootstrapped rows</td><td class="n">€9.97</td><td>Averaging halves the single tree’s error</td></tr>
+    <tr><td>Hist gradient boosting</td><td>Adds small trees, each correcting the previous errors</td><td class="n">€11.41</td><td>Under-fitted with defaults</td></tr>
+    <tr><td>Random forest, tuned</td><td><code>RandomizedSearchCV</code>, 12 candidates</td><td class="n">€9.50</td><td>−5%: already strong by default</td></tr>
+    <tr><td>Hist gradient boosting, tuned</td><td><code>RandomizedSearchCV</code>, 12 candidates</td><td class="n">€9.39</td><td>−18%: smaller steps, 654 rounds</td></tr>
+    <tr class="hl"><td>Final: tuned HGB, booking-time columns</td><td>Same model without 3 after-booking columns</td><td class="n">€9.46</td><td>Honest score for how the app is used</td></tr>
+  </table>
+  <p class="small">* Trained and scored on a 20,000-row sample because of training time. On the same sample, random forest (€12.46) and gradient boosting (€11.98) still beat SVR (€12.59), so the ranking holds.</p>
+
+  <figure>
+    <img src="figures/reg-leaderboard.svg" alt="Cross-validated MAE of every regression model">
+    <figcaption><b>Figure 2</b>Every regression variant, 5-fold CV on the training set. Tree ensembles cut the linear model’s error by more than half; regularisation changed nothing.</figcaption>
+  </figure>
+
+  <div class="callout theory"><span class="t">Theory in brief — why trees won</span>
+    <p>Linear models add up one effect per feature. Price depends on <i>combinations</i>: a sea-view room in August at the resort is priced very differently from the same room in January or at the city hotel. A tree splits on season, then room type, then hotel, so it learns interactions without being told. A <b>random forest</b> reduces the variance of single trees by averaging many of them; <b>gradient boosting</b> reduces bias by adding small trees that each correct the remaining error, with a learning rate controlling the step size.</p>
+  </div>
+
+  <h2>Tuning</h2>
+  <table class="compact">
+    <thead><tr><th style="width:42mm">Model</th><th>Best settings (RandomizedSearchCV, 3-fold, MAE)</th><th class="n">Before</th><th class="n">After</th></tr></thead>
+    <tr class="hl"><td>Hist gradient boosting</td><td>learning rate 0.066, 654 rounds, 58 leaf nodes, min leaf 17, L2 0.55</td><td class="n">€11.41</td><td class="n">€9.39</td></tr>
+    <tr><td>Random forest</td><td>249 trees, max depth 40, min leaf 3, all features per split</td><td class="n">€9.97</td><td class="n">€9.50</td></tr>
+  </table>
+  <div class="callout decision"><span class="t">Decision</span>
+    <p>Tuned histogram gradient boosting: the lowest error, a smaller model file than the forest, and about 3× faster predictions (0.18 s vs 0.55 s for 17,039 bookings), which matters in an interactive app.</p>
+  </div>
+
+  <h2>Final evaluation on the test set</h2>
+  <p>The test set, used once, gives <b>MAE €9.20, RMSE €14.54, R² 0.915</b> for the final model, close to its cross-validated MAE of €9.46: no sign of leakage or an optimistic CV.</p>
+  <figure>
+    <img src="figures/price-test.svg" alt="Predicted against actual price and test MAE by price band">
+    <figcaption><b>Figure 3</b>Left: predictions follow the diagonal, with a fan shape at high prices. Right: the error grows from about €7 for mid-range rooms to about €18 above €200 a night — the bookings with the most revenue at stake.</figcaption>
+  </figure>
+
+  <h2>What drives the price</h2>
+  <figure>
+    <img src="figures/price-shap.svg" alt="Mean absolute SHAP value per feature for the price model">
+    <figcaption><b>Figure 4</b>Average impact of each original column on the predicted price (SHAP, 2,000 test bookings; one-hot columns summed back to their source column). Time of year, room type, party size and hotel dominate.</figcaption>
+  </figure>
+
+  <h3>Insights</h3>
+  <ul>
+    <li><b>Seasonality is strong and non-linear.</b> Season, week number and month together carry the largest share of the price signal, which is why month works better as a category than as a number.</li>
+    <li><b>Room type and party size come next</b>, followed by the hotel and the booking channel (agent). Meal plan matters because more is included in the rate.</li>
+    <li><b><code>arrival_date_year</code> ranks high:</b> the model learned 2015–2017 price levels, so it acts as a time proxy and the app only accepts arrivals in that period.</li>
+    <li><b>Three columns were dropped after the fact.</b> Parking, assigned room and booking changes are only known after booking. Removing them cost €0.16 of MAE (9.04 → 9.20), almost all at the price extremes.</li>
+    <li><b>Where it fails:</b> a few very cheap actual prices (special deals) are predicted at €100–200, and cheap bookings are the hardest in relative terms (error ≥ 13% below €60).</li>
+  </ul>
+</section>
+
+<!-- ======================= 04 CANCELLATION ======================= -->
+<section class="chapter">
+  <div class="chapter-head"><div class="num">04 — Module B</div><h1>Cancellation Risk</h1>
+  <p>Classification: estimate the probability that a booking will be cancelled, then decide when it is worth acting on it.</p></div>
+
+  <h2>Setup</h2>
+  <ul>
+    <li><b>Target:</b> <code>is_canceled</code> (27.5% positive). Leaky columns are removed before anything else, and an <code>assert</code> stops the notebook if they come back.</li>
+    <li><b>Model selection metric:</b> cross-validated ROC-AUC, because it measures how well risky bookings are ranked above safe ones and does not depend on the 0.5 threshold, which is tuned separately.</li>
+    <li><b>Two notebooks:</b> Part 1 compared classical models; Part 2 added gradient boosting and a neural network, tuned the top two, set the threshold and explained the final model.</li>
+  </ul>
+
+  <h2>Methods compared</h2>
+  <table>
+    <thead><tr><th style="width:36mm">Method</th><th>Idea in one line</th><th class="n">CV AUC</th><th style="width:48mm">What it showed</th></tr></thead>
+    <tr><td>Majority baseline</td><td>Always predict “not cancelled”</td><td class="n">0.500</td><td>72.5% accurate and useless</td></tr>
+    <tr><td>Logistic regression</td><td>Linear score passed through a sigmoid</td><td class="n">0.855</td><td>Good ranking, under-fits; readable weights</td></tr>
+    <tr><td>Gaussian Naive Bayes</td><td>Bayes’ rule assuming independent, bell-shaped features</td><td class="n">0.749</td><td>Assumptions break on 171 one-hot columns</td></tr>
+    <tr><td>KNN (k = 51, tuned)</td><td>Vote of the 51 most similar bookings</td><td class="n">0.835</td><td>k = 5 overfits (gap 0.11)</td></tr>
+    <tr><td>SVM, RBF kernel*</td><td>Maximum-margin curved boundary</td><td class="n">0.868</td><td>Best of the classical models; too slow</td></tr>
+    <tr><td>Decision trees, depth 3–∞</td><td>Yes/no splits; depth controls complexity</td><td class="n">0.747–0.881</td><td>A textbook under-to-over-fitting curve</td></tr>
+    <tr><td>Random forest</td><td>Average of many decorrelated deep trees</td><td class="n">0.905</td><td>Best of Part 1</td></tr>
+    <tr><td>MLP (64, 32)</td><td>Two-layer neural network, early stopping</td><td class="n">0.901</td><td>Competitive, but trees fit tabular data better</td></tr>
+    <tr><td>Gradient boosting, tuned</td><td>Sequential small trees, 310 rounds</td><td class="n">0.912</td><td>Tied with the tuned forest (0.910)</td></tr>
+    <tr class="hl"><td>Final: tuned GB without parking</td><td>Same model, leaky parking column removed</td><td class="n">0.900</td><td>Honest score; test AUC 0.901</td></tr>
+  </table>
+
+  <figure>
+    <img src="figures/cls-leaderboard.svg" alt="Cross-validated ROC-AUC of all 19 classification variants">
+    <figcaption><b>Figure 5</b>All 19 classification variants, 5-fold CV ROC-AUC. Rows other than the final model still contained the parking column, which was later found to leak (section 4.5), so they are slightly optimistic. * 20,000-row sample. † reference row with leaky columns.</figcaption>
+  </figure>
+
+  <div class="callout theory"><span class="t">Theory in brief — bias and variance in practice</span>
+    <p>A <b>depth-3 tree</b> and <b>Naive Bayes</b> under-fit: training and validation scores are equally low. An <b>unlimited tree</b> over-fits: training F1 0.99 against 0.63 in validation. A <b>random forest</b> keeps deep trees (low bias) and averages away their noise (lower variance); <b>gradient boosting</b> starts from simple trees and lowers bias step by step. Both ensembles end near 0.91, well above any single model.</p>
+  </div>
+
+  <h2>Choosing between the finalists</h2>
+  <p>After tuning, gradient boosting (0.912) and random forest (0.910) were tied on ROC-AUC, average precision (0.80 vs 0.79) and calibration (Brier 0.106 vs 0.107). Tie-breakers decided:</p>
+  <div class="callout decision"><span class="t">Decision: gradient boosting</span>
+    <ul><li>Less overfitting: train/CV F1 gap 0.047 against 0.089 for the forest.</li>
+    <li>About 300 shallow trees make a much smaller model file than 200 deep trees — important for GitHub and Streamlit Cloud.</li>
+    <li>Faster SHAP explanations in the app.</li></ul>
+  </div>
+
+  <h2>Threshold by business cost</h2>
+  <p>The default threshold of 0.5 assumes a missed cancellation and a false alarm cost the same. They don’t: a miss leaves a room empty, while a false alarm costs a reminder or a deposit request. With a miss estimated at <b>2×</b> a false alarm:</p>
+  <span class="formula">total cost(t) = 2 × missed(t) + false alarms(t)<br>optimal t ≈ C_FP / (C_FP + C_FN) = 1 / (1 + 2) ≈ 0.33</span>
+  <figure>
+    <img src="figures/cost-sweep.svg" alt="Total cost against decision threshold for three cost ratios">
+    <figcaption><b>Figure 6</b>Cost of every threshold on out-of-fold training predictions of the final model. The cheapest threshold at 2× is 0.35, next to the theoretical 0.33; the curve is flat from about 0.25 to 0.45, so the choice is robust. 5× and 10× are shown as a sensitivity check.</figcaption>
+  </figure>
+
+  <div class="side">
+    <figure style="margin:0"><img src="figures/calibration.svg" alt="Calibration curve of the final model">
+      <figcaption><b>Figure 7</b>Predicted probability against the actual cancellation rate, in 10 equal-sized groups.</figcaption></figure>
+    <div>
+      <h3 style="margin-top:0">Why the theory matched</h3>
+      <p>The formula only holds when probabilities are <b>calibrated</b>: a booking scored 0.30 should cancel about 30% of the time. The final model sits close to the diagonal (Brier score 0.112), so its probabilities can be used directly for decisions. Logistic regression was the miscalibrated one (Brier 0.135).</p>
+      <p>Thresholds were tuned on out-of-fold <i>training</i> predictions. Tuning on the test set would leak it into a decision and make the final score optimistic.</p>
+    </div>
+  </div>
+
+  <h2>A leak found through the app</h2>
+  <p>While testing the app’s what-if feature, adding one parking space dropped the risk of <i>any</i> booking to about 0%. The evidence:</p>
+  <ul>
+    <li><b>None of the 7,290 clean bookings with parking was cancelled</b>, against 30% of the other 79,081 — in both hotels and every year. In the raw file, all 7,416 such bookings ended as Check-Out; not one was even a no-show.</li>
+    <li>Real commitment signals work gradually: special requests lower the rate from 33% to 16%, never to zero. If parking guests cancelled at even 2%, seeing 0 of 7,290 would have a probability of about 10⁻⁶⁴.</li>
+    <li>Most likely, the field is filled in at check-in, when the guest arrives with a car. At booking time the app cannot know it.</li>
+  </ul>
+  <table class="compact avoid">
+    <thead><tr><th>Test set (held out)</th><th class="n">With parking</th><th class="n">Without parking</th></tr></thead>
+    <tr><td>Cheapest threshold at 2×</td><td class="n">0.32</td><td class="n">0.35</td></tr>
+    <tr><td>ROC-AUC</td><td class="n">0.914</td><td class="n">0.901</td></tr>
+    <tr><td>Precision</td><td class="n">0.652</td><td class="n">0.655</td></tr>
+    <tr><td>Recall</td><td class="n">0.828</td><td class="n">0.776</td></tr>
+    <tr><td>F1</td><td class="n">0.730</td><td class="n">0.710</td></tr>
+  </table>
+  <div class="callout decision"><span class="t">Decision: drop parking, accept the lower score</span>
+    <p>On test bookings <i>without</i> parking both models rank equally well (0.903 vs 0.902). The leaky model was not better at real predictions — it got the 8% of bookings with parking right for free. The final model drops parking; 0.901 is the honest number.</p>
+  </div>
+
+  <h2>Final result and explanations</h2>
+  <div class="stats">
+    <div class="stat"><div class="k">Test ROC-AUC</div><div class="v">0.901</div><div class="d">Within about 0.01 of cross-validation</div></div>
+    <div class="stat"><div class="k">Recall at 0.35</div><div class="v">78%</div><div class="d">Share of real cancellations caught (0.64 at 0.5 in CV)</div></div>
+    <div class="stat"><div class="k">Precision at 0.35</div><div class="v">66%</div><div class="d">Share of flagged bookings that really cancel</div></div>
+  </div>
+  <figure>
+    <img src="figures/cancel-shap.svg" alt="Mean absolute SHAP value per feature for the cancellation model">
+    <figcaption><b>Figure 8</b>Average impact of each original column on the cancellation log-odds (SHAP, 2,000 test bookings, one-hot columns summed). Country, agent, market segment, special requests and lead time lead — the same business logic that logistic regression found.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Country (Portugal) pushes toward cancelling:</b> domestic bookings are cheap to cancel and rebook.</li>
+    <li><b>Some agents and online travel agencies</b> push toward cancelling — probably group blocks and guests holding several options.</li>
+    <li><b>Special requests are the main commitment signal</b> now that parking is gone: known at booking time, and they lower the risk gradually.</li>
+    <li><b>Long lead times raise the risk</b>, non-linearly: there is more time for plans to change.</li>
+  </ul>
+</section>
+
+<!-- ======================= 05 SEGMENTS ======================= -->
+<section class="chapter">
+  <div class="chapter-head"><div class="num">05 — Module C</div><h1>Guest Insights</h1>
+  <p>Unsupervised learning: group bookings into guest types and flag unusual bookings, without using the outcome.</p></div>
+
+  <h2>Setup</h2>
+  <p>Twelve behavioural features describe each booking: lead time, nights, guests, price, family flag, weekend ratio, special requests, previous cancellations (as a flag), repeat guest, market segment, deposit type and customer type — 23 columns after encoding. <code>hotel</code> and <code>is_canceled</code> were <b>never</b> clustering inputs; they are only used afterwards to describe the segments.</p>
+  <ul>
+    <li><b>Lead time</b> gets <code>log1p</code> before scaling: its long tail (up to ~700 days) would otherwise dominate every distance.</li>
+    <li><b><code>log1p</code> was tried on price and rejected:</b> it turned 1,052 zero-price bookings into extreme outliers (−6.5 SD). Plain scaling keeps them at about −2 SD. Lesson: plot before and after every transform.</li>
+  </ul>
+
+  <h2>Methods compared</h2>
+  <table>
+    <thead><tr><th style="width:34mm">Method</th><th>Idea in one line</th><th style="width:50mm">Result</th><th style="width:20mm">Role</th></tr></thead>
+    <tr><td>PCA</td><td>Rotates the data into uncorrelated directions ordered by variance</td><td>6 components hold 80% of variance; PC1 + PC2 = 42%</td><td><span class="tag">View</span></td></tr>
+    <tr class="hl"><td>K-Means (k = 2–10)</td><td>Assigns bookings to the nearest of k centroids, then moves the centroids</td><td>k = 5, silhouette 0.163; stable across seeds (ARI ≥ 0.998)</td><td><span class="tag main">Chosen</span></td></tr>
+    <tr><td>Hierarchical (Ward)</td><td>Repeatedly merges the two closest clusters into a tree</td><td>ARI 0.356 vs K-Means; 3 of 5 segments recovered</td><td><span class="tag ok">Validates</span></td></tr>
+    <tr><td>DBSCAN</td><td>Clusters dense regions; isolated points become noise</td><td>26 fragments with 34% noise, or one giant cluster</td><td><span class="tag no">Rejected</span></td></tr>
+    <tr class="hl"><td>Isolation Forest</td><td>Unusual points are isolated by fewer random splits</td><td>864 bookings (1%) flagged for review</td><td><span class="tag main">Chosen</span></td></tr>
+    <tr><td>Gaussian mixture</td><td>Soft, probabilistic clusters</td><td>Not run (time)</td><td><span class="tag">Next step</span></td></tr>
+  </table>
+
+  <h2>Choosing k</h2>
+  <figure>
+    <img src="figures/k-selection.svg" alt="Inertia and silhouette for k from 2 to 10">
+    <figcaption><b>Figure 9</b>Inertia falls smoothly with no clear elbow; silhouette (10,000-row sample) peaks at k = 5. Every silhouette is low (0.14–0.16): K-Means is partitioning a continuous spectrum into useful groups rather than discovering separated ones.</figcaption>
+  </figure>
+
+  <h2>The five guest types</h2>
+  <figure>
+    <img src="figures/segments-pca.svg" alt="Bookings on the first two principal components coloured by segment">
+    <figcaption><b>Figure 10</b>8,000 bookings on the first two principal components, coloured by K-Means segment. Clustering used all 23 columns; this 2-D view keeps 42% of the variance, so overlap here is partly a projection effect.</figcaption>
+  </figure>
+  <table>
+    <thead><tr><th style="width:52mm">Segment</th><th class="n">Share</th><th>Profile</th><th class="n">Cancel</th><th style="width:40mm">Suggested action</th></tr></thead>
+    <tr><td><span class="sw" style="background:#257de0"></span><b>Early-booked long-stay holidaymakers</b></td><td class="n">29%</td><td>~115 days ahead, ~5.4 nights, few requests, agents</td><td class="n">34%</td><td>Deposits or early reminders</td></tr>
+    <tr><td><span class="sw" style="background:#f47230"></span><b>High-touch online leisure couples</b></td><td class="n">25%</td><td>Most special requests (~1.65), online agencies, city hotel</td><td class="n">25%</td><td>Prepare requests; upsell packages</td></tr>
+    <tr><td><span class="sw" style="background:#00b894"></span><b>Last-minute business travellers</b></td><td class="n">20%</td><td>~4 days ahead, ~1.8 weekday nights, corporate and direct</td><td class="n">14%</td><td>Corporate rates, loyalty offers</td></tr>
+    <tr><td><span class="sw" style="background:#f2a600"></span><b>Premium families</b></td><td class="n">13%</td><td>54% families, ~3.2 guests, highest price (~€189)</td><td class="n">43%</td><td>Deposit or flexible-rate policy</td></tr>
+    <tr><td><span class="sw" style="background:#ee7fac"></span><b>Weekend city getaways</b></td><td class="n">13%</td><td>~16 days ahead, ~2 nights, 79% weekend nights, city hotel</td><td class="n">22%</td><td>Weekend packages; midweek promotions</td></tr>
+  </table>
+  <figure>
+    <img src="figures/segment-cancel.svg" alt="Cancellation rate by segment">
+    <figcaption><b>Figure 11</b>Cancellation rate per segment. The outcome was not a clustering input, so a 3× spread (14% to 43%) is independent evidence that the segments capture real behaviour.</figcaption>
+  </figure>
+
+  <h2>Do the segments hold up?</h2>
+  <ul>
+    <li><b>Stability:</b> refitting K-Means with three other random seeds gives an Adjusted Rand Index of 0.998–0.999 — the segments do not depend on the start.</li>
+    <li><b>Hierarchical clustering (Ward, 15,000-row sample)</b> agrees moderately (ARI 0.356). Premium families (83% in one cluster) and business travellers (72%) are clearly recovered; the weekend pattern is partly recovered; holidaymakers and couples overlap.</li>
+    <li><b>DBSCAN found no density gaps.</b> The k-distance plot had no knee: eps = 1.20 gave 26 fragments with 34% noise, eps ≥ 1.52 one giant cluster. With 14 of 23 columns one-hot, distances carry little density information.</li>
+  </ul>
+  <div class="callout decision"><span class="t">Decision</span>
+    <p>K-Means with k = 5: the best silhouette, stable, nameable, and — unlike hierarchical clustering and DBSCAN — it has <code>predict</code>, so the app can assign a new booking to a segment.</p>
+  </div>
+
+  <h2>Unusual bookings</h2>
+  <p>Isolation Forest (200 trees, <code>contamination = 0.01</code>) flags the 864 most unusual bookings. The 1% is a <b>choice</b> about how many bookings a manager can review, not something the model learns.</p>
+  <ul>
+    <li>Flags are spread over all segments (0.5–1.5% each). 47.6% of flagged bookings have a previous cancellation against 1.9% overall: the method partly flags <i>rare combinations of flags</i>.</li>
+    <li>The top 19 flags are one pattern: a group booking the same stay for many consecutive weeks (lead times step by exactly 7 days). The count overstates the number of distinct issues.</li>
+    <li>To make the list actionable, each flagged booking gets rule-based <b>reason tags</b> (group non-refund, prior cancellation, zero price outside complimentary, very long stay …) and the list is exported for review.</li>
+  </ul>
+</section>
+
+<!-- ======================= 06 APP ======================= -->
+<section class="chapter">
+  <div class="chapter-head"><div class="num">06 — Delivery</div><h1>The application</h1>
+  <p>A Streamlit app turns the three models into one tool: enter a booking once and see the price, the risk and the guest type, each with its reasons.</p></div>
+
+  <figure><div class="shot"><img src="assets/app-overview.png" alt="The Streamlit app with the booking form and the Price Advisor tab"></div>
+  <figcaption><b>Figure 12</b>The app. The sidebar form is shared by all three tabs; here the Price Advisor compares the suggestion with similar past bookings.</figcaption></figure>
+
+  <h2>Architecture</h2>
+  <div class="arch">
+    <div class="box"><b>Booking form</b>Only fields known at booking time; dates validated to the training period</div>
+    <div class="a">→</div>
+    <div class="box main"><b>clean_booking → add_features</b>The same functions that prepared the training data (<code>features.py</code>). Each model then receives only its own columns, read from the saved model.</div>
+    <div class="a">→</div>
+    <div class="stack">
+      <div class="box"><b>Price model</b>Suggested €/night</div>
+      <div class="box"><b>Cancellation model</b>Probability → action at 0.35</div>
+      <div class="box"><b>Segment model</b>Uses the <i>predicted</i> price</div>
+    </div>
+  </div>
+
+  <h2>What each tab shows</h2>
+  <table>
+    <thead><tr><th style="width:32mm">Tab</th><th>Prediction</th><th>How it is explained</th></tr></thead>
+    <tr><td><b>Price Advisor</b></td><td>Suggested nightly price and stay revenue</td><td>SHAP waterfall in euros; histogram of comparable past bookings (same hotel, month and room, falling back to any room if fewer than 30)</td></tr>
+    <tr><td><b>Cancellation Risk</b></td><td>Probability, flag at 0.35, risk band, suggested action</td><td>The decision math (expected cost of acting vs not acting); what-if table (deposit type, +1 special request, booked direct); SHAP waterfall in log-odds</td></tr>
+    <tr><td><b>Guest Insights</b></td><td>Segment, fit (clear vs borderline), anomaly flag</td><td>Distance to every segment centroid; rarity of each input compared with the training data; segment profiles</td></tr>
+  </table>
+
+  <div class="two">
+    <figure class="avoid"><div class="shot"><img src="assets/price-advisor.png" alt="Price Advisor tab"></div><figcaption><b>Figure 13</b>Price Advisor: metrics, comparable bookings and the SHAP waterfall.</figcaption></figure>
+    <figure class="avoid"><div class="shot"><img src="assets/cancellation-risk.png" alt="Cancellation Risk tab"></div><figcaption><b>Figure 14</b>Cancellation Risk: probability, flag, risk band, suggested action and the decision math.</figcaption></figure>
+  </div>
+
+  <h2>Engineering decisions</h2>
+  <ul>
+    <li><b>No training–serving skew:</b> one shared feature module; each model’s input columns come from the saved model (<code>feature_names_in_</code> or the bundle’s list), never typed by hand.</li>
+    <li><b>Caching:</b> models, the training data and SHAP explainers are loaded once with <code>st.cache_resource</code>; form options and segment profiles use <code>st.cache_data</code>.</li>
+    <li><b>Explanations never crash the page:</b> if SHAP fails, the app shows a warning and keeps the predictions.</li>
+    <li><b>Reproducible deployment:</b> dependencies managed with uv and pinned (scikit-learn 1.9.1); the app warns if the installed version differs from the one that saved the models. Deployed on Streamlit Community Cloud.</li>
+  </ul>
+  <div class="codecap">app/streamlit_app.py — the dataset's own week numbering</div>
+<pre><span class="k">def</span> <span class="f">dataset_week_number</span>(day: dt.date) -&gt; int:
+    <span class="c">"""Weeks start on Sunday; week 1 contains 1 January. (ISO weeks matched only
+    45% of training rows; this rule matches all 793 arrival dates.)"""</span>
+    jan1_offset = (dt.date(day.year, <span class="s">1</span>, <span class="s">1</span>).weekday() + <span class="s">1</span>) % <span class="s">7</span>   <span class="c"># Sunday = 0</span>
+    <span class="k">return</span> (day.timetuple().tm_yday - <span class="s">1</span> + jan1_offset) // <span class="s">7</span> + <span class="s">1</span></pre>
+</section>
+
+<!-- ======================= 07 PROBLEMS ======================= -->
+<section class="chapter">
+  <div class="chapter-head"><div class="num">07 — Problems and fixes</div><h1>What went wrong, and how it was fixed</h1>
+  <p>Most of the project’s value came from catching these. Each row lists the symptom, the cause and the fix.</p></div>
+
+  <h2>Data and modelling</h2>
+  <table>
+    <thead><tr><th style="width:36mm">Problem</th><th>Symptom and cause</th><th style="width:56mm">Fix and effect</th></tr></thead>
+    <tr><td><b>Outcome leakage</b></td><td><code>reservation_status</code> records whether the booking was cancelled</td><td>Dropped before any analysis</td></tr>
+    <tr><td><b>Duplicate rows</b></td><td>32,192 identical rows; copies in both train and test would inflate scores</td><td>Dropped; cancel rate 37.3% → 27.5%, effect documented</td></tr>
+    <tr><td><b>Impossible values</b></td><td>A €5,400 price, negative prices, 0 guests or 0 nights</td><td>827 rows removed; cut-off placed inside the gap above €510</td></tr>
+    <tr><td><b>After-booking columns</b></td><td><code>assigned_room_type</code> and <code>booking_changes</code> are only known later; they inflated GB AUC to 0.918</td><td>Dropped and guarded by an <code>assert</code>; honest AUC 0.910</td></tr>
+    <tr><td><b>Parking leak</b></td><td>Found via the app’s what-if: 0 of 7,290 bookings with parking cancelled</td><td>Cancellation model retrained (AUC 0.914 → 0.901); price model retrained without all three columns (MAE 9.04 → 9.20)</td></tr>
+    <tr><td><b>Zero-price bookings</b></td><td>Free stays are not market prices and distort a price model</td><td>Excluded from the price model only</td></tr>
+    <tr><td><b>Unfair comparison</b></td><td>KNN and SVR ran on 20k rows, trees on 68k</td><td>Re-scored the tree models on the same 20k sample; ranking held</td></tr>
+    <tr><td><b>Misleading metric</b></td><td>F1 at 0.5 favoured the most over-fitted models (KNN k = 5, unlimited tree)</td><td>Select on ROC-AUC; tune the threshold separately by cost</td></tr>
+    <tr><td><b>Threshold leakage risk</b></td><td>Tuning the threshold on the test set would make the final score optimistic</td><td>Tuned on out-of-fold training probabilities</td></tr>
+    <tr><td><b>Harmful transform</b></td><td><code>log1p</code> on price made zero prices extreme outliers for clustering</td><td>Plain scaling for price; <code>log1p</code> kept for lead time</td></tr>
+    <tr><td><b>Extreme counts</b></td><td><code>previous_cancellations</code> is 0 for almost all rows, with a few huge values</td><td>Replaced by the flag <code>has_prev_cancel</code></td></tr>
+    <tr><td><b>Under-trained boosting</b></td><td>Early stopping never fired: all 200 trees used, score still rising</td><td>Tuned with a lower learning rate; 310 rounds kept</td></tr>
+    <tr><td><b>Misleading anomaly count</b></td><td>The top 19 flags were one repeated weekly group booking</td><td>Reason tags per flagged booking; caveat documented</td></tr>
+  </table>
+
+  <h2>Application and engineering</h2>
+  <table>
+    <thead><tr><th style="width:36mm">Problem</th><th>Symptom and cause</th><th style="width:56mm">Fix and effect</th></tr></thead>
+    <tr><td><b>Training–serving skew risk</b></td><td>Re-implementing cleaning in the app could silently differ from the notebooks</td><td>Shared <code>clean_booking</code> and <code>add_features</code> in one module</td></tr>
+    <tr><td><b>Wrong week numbers</b></td><td>ISO week numbers matched only 45% of training rows</td><td>Derived the dataset’s Sunday-start rule; matches all 793 dates</td></tr>
+    <tr><td><b>0-night bookings</b></td><td><code>weekend_ratio</code> divides by zero; training never saw such rows</td><td><code>add_features</code> raises an error; the app shows a friendly message</td></tr>
+    <tr><td><b>Shared SHAP cache</b></td><td>Streamlit does not hash arguments starting with <code>_</code>, so all models got the first cached explainer</td><td>Cache keyed by <code>model_name</code></td></tr>
+    <tr><td><b>Missing input</b></td><td>The segment model needs a price, but a new booking has none</td><td>Uses the price model’s prediction and says so in the UI</td></tr>
+    <tr><td><b>Misleading what-if</b></td><td>“Add parking” always gave ~0% risk</td><td>Removed from the levers, and triggered the leak investigation</td></tr>
+    <tr><td><b>Comparables chart</b></td><td>Included zero-price bookings the price model never trained on</td><td>Filtered to price &gt; 0</td></tr>
+    <tr><td><b>Pickle compatibility</b></td><td>Models only load reliably with the scikit-learn version that saved them</td><td>Version pinned to 1.9.1; mismatch warning in the app</td></tr>
+  </table>
+</section>
+
+<!-- ======================= 08 LESSONS ======================= -->
+<section class="chapter">
+  <div class="chapter-head"><div class="num">08 — Reflection</div><h1>Lessons, limitations and next steps</h1></div>
+
+  <h2>Lessons learned</h2>
+  <ol>
+    <li><b>The strongest feature deserves the most suspicion.</b> Parking looked like the best commitment signal. SHAP and the what-if view pointed at it before any metric did — explanations are a debugging tool, not only a presentation tool.</li>
+    <li><b>Ask “is this known when the prediction is made?” for every column.</b> Leakage came in four forms: an outcome column, two after-booking columns and one field filled in at check-in.</li>
+    <li><b>Choose the decision, not just the model.</b> Moving the threshold from 0.5 to 0.35 changed recall more than any tuning did.</li>
+    <li><b>Simple to complex, one protocol.</b> Starting with baselines and linear models showed <i>why</i> trees won: interactions, not regularisation or more data.</li>
+    <li><b>An honest lower score beats an inflated one.</b> 0.901 and €9.20 describe how the models will actually behave in the app.</li>
+    <li><b>Not all data has clean clusters.</b> Low silhouettes and a failed DBSCAN are results too; the segments are presented as tendencies.</li>
+  </ol>
+
+  <h2>Limitations</h2>
+  <ul>
+    <li><b>Time proxy:</b> <code>arrival_date_year</code> ranks high in both supervised models. They learned 2015–2017 levels, so the app only accepts arrivals in that period.</li>
+    <li><b>Random split:</b> the train/test split is random, not by time. Scores for truly future bookings are likely a little lower.</li>
+    <li><b>Price error grows with price:</b> expensive peak bookings are the hardest to predict, and one MAE does not describe them.</li>
+    <li><b>Patterns, not causes:</b> non-refundable deposits cancelled <i>more</i> in this data (group blocks), so the model raises risk for them. A causal policy change needs an experiment.</li>
+    <li><b>The 2× cost ratio is an assumption;</b> 5× and 10× give thresholds of 0.17 and 0.10.</li>
+    <li><b>Two hotels, one country:</b> the results may not transfer to other markets without retraining.</li>
+  </ul>
+
+  <h2>Next steps</h2>
+  <table class="compact">
+    <thead><tr><th>Step</th><th style="width:28mm">Status</th></tr></thead>
+    <tr><td>Retrain the cancellation model without parking</td><td><span class="tag ok">Done</span></td></tr>
+    <tr><td>Retrain the price model without the after-booking columns</td><td><span class="tag ok">Done</span></td></tr>
+    <tr><td>Time-based validation: train on 2015–2016, test on 2017</td><td><span class="tag">Planned</span></td></tr>
+    <tr><td>Prediction intervals for price (for example quantile gradient boosting)</td><td><span class="tag">Planned</span></td></tr>
+    <tr><td>Gaussian mixture model for soft segment membership</td><td><span class="tag">Planned</span></td></tr>
+    <tr><td>Agree the cost ratio with the hotel and monitor the flag rate after deployment</td><td><span class="tag">Planned</span></td></tr>
+  </table>
+</section>
+
+<!-- ======================= APPENDICES ======================= -->
+<section class="chapter">
+  <div class="chapter-head"><div class="num">A — Appendices</div><h1>Reference</h1></div>
+
+  <h2>A.1 Metric glossary</h2>
+  <table class="compact">
+    <thead><tr><th style="width:34mm">Metric</th><th>Meaning</th><th style="width:30mm">Better</th></tr></thead>
+    <tr><td><b>MAE</b></td><td>Average absolute error, in the target’s unit (€)</td><td>Lower</td></tr>
+    <tr><td><b>RMSE</b></td><td>Square root of the average squared error; punishes large errors more than MAE</td><td>Lower</td></tr>
+    <tr><td><b>R²</b></td><td>Share of the target’s variance the model explains (0 = mean baseline)</td><td>Higher, max 1</td></tr>
+    <tr><td><b>ROC-AUC</b></td><td>Probability that a random cancelled booking is scored above a random kept one; threshold-free</td><td>Higher; 0.5 = random</td></tr>
+    <tr><td><b>Precision</b></td><td>Of the bookings flagged, the share that really cancel</td><td>Higher</td></tr>
+    <tr><td><b>Recall</b></td><td>Of the real cancellations, the share that were flagged</td><td>Higher</td></tr>
+    <tr><td><b>F1</b></td><td>Harmonic mean of precision and recall at one threshold</td><td>Higher</td></tr>
+    <tr><td><b>Average precision</b></td><td>Area under the precision–recall curve; honest under class imbalance</td><td>Higher</td></tr>
+    <tr><td><b>Brier score</b></td><td>Mean squared error of predicted probabilities; measures calibration</td><td>Lower</td></tr>
+    <tr><td><b>Silhouette</b></td><td>How much closer a point is to its own cluster than to the next one (−1 to 1)</td><td>Higher</td></tr>
+    <tr><td><b>ARI</b></td><td>Agreement between two clusterings, corrected for chance (1 = identical)</td><td>Higher</td></tr>
+    <tr><td><b>SHAP value</b></td><td>A feature’s contribution to one prediction; contributions add up to the prediction</td><td>—</td></tr>
+  </table>
+
+  <h2>A.2 Full model inventory</h2>
+  <table class="compact">
+    <thead><tr><th style="width:28mm">Module</th><th>Variants tried</th><th class="n">Count</th></tr></thead>
+    <tr><td><b>Price</b></td><td>Mean baseline · linear · polynomial (deg 2) · Ridge · Lasso · ElasticNet · KNN · SVR · decision tree · random forest · hist gradient boosting · tuned random forest · tuned HGB · <b>tuned HGB without after-booking columns</b></td><td class="n">14</td></tr>
+    <tr><td><b>Cancellation</b></td><td>Majority baseline · logistic regression (leaky, safe) · Gaussian NB · KNN (k = 15, k = 51) · SVM · decision trees (depth 3, 6, 9, 12, none) · random forest (unlimited, depth 12, tuned) · gradient boosting (default, tuned) · MLP · <b>tuned GB without parking</b></td><td class="n">19</td></tr>
+    <tr><td><b>Guest</b></td><td>PCA · <b>K-Means</b> · hierarchical (Ward) · DBSCAN · <b>Isolation Forest</b></td><td class="n">5</td></tr>
+  </table>
+
+  <div class="avoid"><h2>A.3 Reproducibility</h2>
+  <table class="compact">
+    <thead><tr><th style="width:52mm">Artefact</th><th>Contents</th></tr></thead>
+    <tr><td><code>notebooks/01–05</code></td><td>EDA and cleaning, regression, classification (2 parts), unsupervised</td></tr>
+    <tr><td><code>src/_01_code/features.py</code></td><td>Shared cleaning, feature engineering and preprocessing</td></tr>
+    <tr><td><code>models/price_model.pkl</code></td><td>Pipeline: preprocessing + HistGradientBoostingRegressor</td></tr>
+    <tr><td><code>models/cancel_model.pkl</code></td><td>Pipeline, threshold 0.35, cost ratio 2, feature list, dropped leaky columns</td></tr>
+    <tr><td><code>models/segment_model.pkl</code></td><td>Preprocessor, K-Means, Isolation Forest, segment names</td></tr>
+    <tr><td><code>reports/</code></td><td>Model leaderboards (CSV)</td></tr>
+    <tr><td><code>app/streamlit_app.py</code></td><td>The Streamlit application</td></tr>
+  </table>
+<pre>git clone https://github.com/Hiruna01/hotel-booking-intelligence.git
+cd hotel-booking-intelligence
+uv sync
+uv run streamlit run app/streamlit_app.py</pre>
+  <p class="small">All randomness is seeded (<code>random_state = 42</code>). Figures in this report were drawn from the cleaned data and the saved models; cross-validation numbers come from the notebooks.</p></div>
+</section>
+
+</body>
+</html>
