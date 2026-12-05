@@ -13,18 +13,20 @@ go through the same clean_booking -> add_features path.
 Run locally:  uv run streamlit run app/streamlit_app.py
 """
 import datetime as dt
+import faulthandler
 import sys
+import threading
 from pathlib import Path
 
 import joblib
 import matplotlib
 
 matplotlib.use("Agg")  # headless backend: there is no display on a server
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import sklearn
 import streamlit as st
+from matplotlib.figure import Figure
 
 # ---------- Paths (relative to this file, so they work locally and on Streamlit Cloud) ----------
 ROOT = Path(__file__).resolve().parent.parent
@@ -56,6 +58,28 @@ NUM_FIELDS = ["lead_time", "stays_in_weekend_nights", "stays_in_week_nights",
               "total_of_special_requests"]
 
 st.set_page_config(page_title="Hotel Booking Intelligence", page_icon="🏨", layout="wide")
+
+# If native code ever crashes the process, print the Python stack of every thread to the
+# server log first (Streamlit Cloud only shows "Aborted" or "Segmentation fault" otherwise).
+if not faulthandler.is_enabled():
+    faulthandler.enable(all_threads=True)
+
+
+@st.cache_resource
+def plot_lock() -> threading.Lock:
+    """One lock shared by every session on the server, so only one chart is rendered at a time.
+
+    Streamlit runs each visitor's script in its own thread. Charts are built as standalone
+    `Figure` objects (never through pyplot, whose global "current figure" is shared by all
+    threads and is wiped by Streamlit with plt.close("all") after every run). The lock is
+    an extra guard around the native Agg renderer, which is not designed for parallel use."""
+    return threading.Lock()
+
+
+def show_figure(make_figure) -> None:
+    """Build a figure with `make_figure()` and send it to the page, holding the lock."""
+    with plot_lock():
+        st.pyplot(make_figure())
 
 
 # ---------- Loading (cached: runs once per server, not on every widget change) ----------
@@ -232,8 +256,6 @@ def shap_waterfall(model_name: str, pipeline, X: pd.DataFrame, max_display: int 
     (SHAP values are additive, so the total is unchanged) and shown with the raw
     form value, e.g. 'deposit_type = Non Refund' instead of 30 one-hot bars.
     """
-    import shap
-
     prep, model = pipeline.named_steps["prep"], pipeline.named_steps["model"]
     X_t = prep.transform(X)
     explanation = get_tree_explainer(model_name, model)(X_t)
@@ -247,12 +269,47 @@ def shap_waterfall(model_name: str, pipeline, X: pd.DataFrame, max_display: int 
     shown = np.array([round(raw[c], 2) if isinstance(raw[c], float) else raw[c]
                       for c in per_column.index], dtype=object)
 
-    exp = shap.Explanation(values=per_column.to_numpy(), base_values=float(np.ravel(base)[0]),
-                           data=shown, feature_names=list(per_column.index))
-    fig = plt.figure()
-    shap.plots.waterfall(exp, max_display=max_display, show=False)
-    fig = plt.gcf()
-    fig.set_size_inches(8, 6)
+    labels = [f"{v} = {c}" for c, v in zip(per_column.index, shown)]
+    return waterfall_figure(per_column.to_numpy(), labels, float(np.ravel(base)[0]), max_display)
+
+
+def waterfall_figure(values: np.ndarray, labels: list[str], base: float, max_display: int = 12) -> Figure:
+    """Draw a SHAP-style waterfall: start at the average prediction E[f(X)], then add each
+    column's push (red = up, blue = down) until reaching this booking's prediction f(x).
+
+    Drawn with plain matplotlib on its own Figure instead of shap.plots.waterfall, because
+    that function only works through pyplot's shared global state, which is not safe when
+    several visitors use the app at the same time."""
+    order = np.argsort(-np.abs(values))
+    rows = [(labels[i], values[i]) for i in order[: max_display - 1]]
+    if len(order) > max_display - 1:  # fold the smallest ones into one row, like SHAP does
+        rest = order[max_display - 1:]
+        rows.append((f"{len(rest)} other features", values[rest].sum()))
+    rows = rows[::-1]  # biggest at the top; the chart is read bottom (E[f(X)]) to top (f(x))
+
+    fig = Figure(figsize=(8, 6))
+    ax = fig.add_subplot()
+    start = base
+    for y, (label, v) in enumerate(rows):
+        color = "#ff0051" if v > 0 else "#008bfb"
+        ax.barh(y, v, left=start, color=color, height=0.6)
+        ax.text(start + v, y, f" {v:+.2f} ", va="center", ha="left" if v > 0 else "right",
+                color=color, fontsize=9)
+        start += v
+    prediction = start
+
+    ax.set_yticks(range(len(rows)), [label for label, _ in rows], fontsize=9)
+    ax.axvline(base, color="#999999", lw=0.8, ls="--")
+    ax.axvline(prediction, color="#333333", lw=0.8, ls="--")
+    path = np.cumsum([base] + [v for _, v in rows])  # every bar edge, base ... prediction
+    low, high = path.min(), path.max()
+    pad = (high - low) * 0.18 or 1
+    ax.set_xlim(low - pad, high + pad)
+    ax.set_ylim(-0.7, len(rows) - 0.3)
+    ax.set_xlabel(f"E[f(X)] = {base:.3f}   →   f(x) = {prediction:.3f}")
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.tick_params(axis="y", length=0)
+    fig.tight_layout()
     return fig
 
 
@@ -273,8 +330,9 @@ def comparable_adrs(train: pd.DataFrame, booking: pd.Series) -> tuple[np.ndarray
             f"type {booking['reserved_room_type']})")
 
 
-def comparable_price_chart(adrs: np.ndarray, predicted: float):
-    fig, ax = plt.subplots(figsize=(8, 3.2))
+def comparable_price_chart(adrs: np.ndarray, predicted: float) -> Figure:
+    fig = Figure(figsize=(8, 3.2))
+    ax = fig.add_subplot()
     upper = max(np.percentile(adrs, 99.5), predicted + 2 * PRICE_MAE)
     ax.hist(adrs, bins=40, range=(min(adrs.min(), 0), upper), color="#8c9bb0")
     ax.axvspan(predicted - PRICE_MAE, predicted + PRICE_MAE, color="tab:orange", alpha=0.25,
@@ -419,18 +477,14 @@ with tab_price:
     st.subheader("Is this price reasonable?")
     st.markdown(f"The prediction is higher than **{pct(share_below)}** of {len(adrs):,} past bookings "
                 f"for {compared_with}.")
-    fig = comparable_price_chart(adrs, predicted_adr)
-    st.pyplot(fig)
-    plt.close(fig)
+    show_figure(lambda: comparable_price_chart(adrs, predicted_adr))
     st.caption("Paid past bookings (ADR > 0) from all years (2015–2017), cancelled ones included: the "
                "same kind of rows the price model was trained on. A prediction far into either tail "
                "is worth a second look.")
 
     st.subheader("Why this price?")
     try:
-        fig = shap_waterfall("price", price_model, X_price)
-        st.pyplot(fig)
-        plt.close(fig)
+        show_figure(lambda: shap_waterfall("price", price_model, X_price))
         st.caption("Bars are in **€ per night**. The model starts from the average prediction E[f(x)] "
                    "and each input adds or removes euros to reach this booking's price f(x). "
                    "One-hot columns are combined back into their original field.")
@@ -497,9 +551,7 @@ with tab_cancel:
     # --- SHAP ---
     st.subheader("Why this prediction?")
     try:
-        fig = shap_waterfall("cancel", cancel_bundle["pipeline"], X_cancel)
-        st.pyplot(fig)
-        plt.close(fig)
+        show_figure(lambda: shap_waterfall("cancel", cancel_bundle["pipeline"], X_cancel))
         st.caption("Each bar shows how much one input pushes this booking's score (in log-odds) "
                    "away from the average booking E[f(x)]. Red bars push toward cancelling, "
                    "blue toward showing up. One-hot columns are combined back into their original field.")
